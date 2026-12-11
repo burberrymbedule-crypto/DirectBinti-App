@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirectBinti.com — Wasifu, Picha, Matangazo & Video</title>
+  <style>
+    :root {
+      --bg: #0c0e13;
+      --card: #151922;
+      --card-2: #1c212d;
+      --text: #f4f6f9;
+      --muted: #9aa3b2;
+      --accent: #ec4899;
+      --accent-2: #f59e0b;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(12, 14, 19, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .topbar {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 800;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.96rem;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    select.lang-select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    button.gold {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    button.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    button.small {
+      padding: 6px 10px;
+      font-size: 0.78rem;
+    }
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 16px 52px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, rgba(236,72,153,0.14), rgba(245,158,11,0.1));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+    .hero-box h1 {
+      margin: 0 0 6px;
+      font-size: 1.18rem;
+    }
+    .hero-box p {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: #d7dce5;
+    }
+    .rules-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+    .rules-box h2 {
+      margin: 0 0 6px;
+      font-size: 0.95rem;
+      color: #fcd34d;
+    }
+    .rules-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .rules-box li {
+      margin-bottom: 4px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.featured {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+    }
+    .media-box {
+      position: relative;
+      background: #090b0f;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    .media-box img, .media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .placeholder-media {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 12px;
+      text-align: center;
+    }
+    .tags-top {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(12, 14, 19, 0.84);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .pill.ad {
+      background: rgba(245, 158, 11, 0.92);
+      color: #111;
+      border: none;
+    }
+    .pill.pending {
+      background: rgba(236, 72, 153, 0.92);
+      color: #fff;
+      border: none;
+    }
+    .pill.approved {
+      background: rgba(16, 185, 129, 0.92);
+      color: #06281e;
+      border: none;
+    }
+    .card-body {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .title-row h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      font-size: 0.74rem;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 7px;
+      color: #e5e7eb;
+    }
+    .bio {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #d1d5db;
+    }
+    .contact-row {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      gap: 8px;
+    }
+    .contact-row .btn-link, .contact-row button {
+      flex: 1;
+      justify-content: center;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .field {
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .checks label {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.83rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .checks input[type="checkbox"] {
+      width: auto;
+    }
+    .pay-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.85rem;
+    }
+    .admin-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .admin-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <span class="logo-badge">DirectBinti.com</span>
+        <span id="tTagline" class="brand-sub">Watazamaji bure • Wadada wanalipia picha, matangazo &amp; video</span>
+      </div>
+      <div class="actions">
+        <select id="langSelect" class="lang-select" onchange="changeLanguage(this.value)" aria-label="Language">
+          <option value="sw">Kiswahili</option>
+          <option value="en">English</option>
+          <option value="world">Lugha Nyingine / All Languages (FR / ES / AR / PT / ZH / DE)</option>
+        </select>
+        <button id="tBtnJoin" class="primary" onclick="openModal('registerModal')">+ Jisajili / Pakia Wasifu</button>
+        <button id="tBtnPay" class="gold" onclick="openModal('paymentModal')">Malipo (TZS 20,000)</button>
+        <button id="tBtnAdmin" onclick="openAdminGate()">Admin Mkuu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-box">
+      <h1 id="tHeroTitle">Karibu DirectBinti.com</h1>
+      <p id="tHeroDesc">Unapofungua tovuti hii unaweza kuangalia wasifu wa wengine moja kwa moja bila kujisajili wala kulipa. Ukitaka kujisajili na kuweka wasifu/picha (kuanzia miaka 18+), jaza fomu; wadada wanalipia picha zao, huku wanaotaka kukaa kwenye Matangazo na Video wakilipia kifurushi maalum. Admin pekee ndiye anayekagua mafaili na malipo na kutoa approval.</p>
+      <div id="tPaySummary" class="muted">Airtel Money: <strong>0699493579</strong> (Sarah Chalo) • Vodacom M-Pesa: <strong>0724789893</strong></div>
+    </section>
+
+    <section class="rules-box">
+      <h2 id="tRulesTitle">Sheria na Maelezo ya Msingi (18+)</h2>
+      <ul id="tRulesList">
+        <li><strong>Umri wa Kujisajili:</strong> Lazima uwe na umri wa <strong>miaka 18 au zaidi</strong> ili kujisajili au kuweka wasifu.</li>
+        <li><strong>Kutazama Wasifu:</strong> Watazamaji wote wenye link wanaweza kuona wasifu na picha bure bila kulazimishwa kujisajili.</li>
+        <li><strong>Malipo na Matangazo/Video:</strong> Wadada wanalipia picha zao (<strong>TZS 20,000/mwezi</strong>) kupitia Airtel Money <strong>0699493579</strong> (Sarah Chalo) au Vodacom M-Pesa <strong>0724789893</strong>, na kifurushi cha Matangazo &amp; Video kwa wanaotaka mwonekano wa juu na video.</li>
+        <li><strong>Ukaguzi wa Admin:</strong> Admin pekee ndiye anayekagua mafaili ya waliojisajili, kuthibitisha malipo, na ku-<em>approve</em> kabla ya kuchapishwa kikamilifu.</li>
+        <li><strong>Heshima na Usalama:</strong> Weka taarifa za ukweli na heshima; taarifa zisizofaa zinaweza kufutwa na Admin.</li>
+      </ul>
+    </section>
+
+    <div class="filters">
+      <button id="tFilterAll" class="small" onclick="setFilter('all')">Wote Waliothibitishwa</button>
+      <button id="tFilterAds" class="small gold" onclick="setFilter('ads')">Matangazo &amp; Video</button>
+      <button id="tFilterVideoCall" class="small" onclick="setFilter('videocall')">Video Call</button>
+      <button id="tFilterMeetup" class="small" onclick="setFilter('meetup')">Kukutana</button>
+    </div>
+
+    <div id="profilesGrid" class="grid"></div>
+  </main>
+
+  <!-- Modal: Usajili (18+, Mwaka wa Kuzaliwa, Jinsia, Sifa na Huduma za Hiari) -->
+  <div id="registerModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="tRegTitle">Jisajili / Pakia Wasifu (18+)</h2>
+        <button class="small" onclick="closeModal('registerModal')">Funga</button>
+      </div>
+      <p id="tRegHint" class="muted">Lazima uwe na miaka 18+ na uweke mwaka wa kuzaliwa na jinsia. Sehemu nyingine (kimo, mwili, rangi, mitindo/nguo, hobi, na huduma) ni za hiari — jaza unavyotaka tu. Admin atakagua malipo na mafaili yako kabla ya ku-approve.</p>
+      <form id="profileForm" onsubmit="saveProfile(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>Jina la Wasifu *</label>
+            <input type="text" id="pName" required placeholder="Mfano: Neema" />
+          </div>
+          <div class="field">
+            <label>Mwaka wa Kuzaliwa (YYYY) *</label>
+            <input type="number" id="pBirthYear" min="1940" max="2008" required placeholder="Mfano: 2001" oninput="syncAgeFromBirthYear()" />
+          </div>
+          <div class="field">
+            <label>Umri (lazima 18+) *</label>
+            <input type="number" id="pAge" min="18" max="99" required placeholder="Mfano: 25" />
+          </div>
+          <div class="field">
+            <label>Jinsia *</label>
+            <select id="pGender" required>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Bisexual">Bisexual</option>
+              <option value="Other">Nyingine / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Eneo (hiari)</label>
+            <input type="text" id="pLocation" placeholder="Mfano: Sinza / Kariakoo" />
+          </div>
+          <div class="field">
+            <label>Namba ya Simu / WhatsApp *</label>
+            <input type="text" id="pPhone" required placeholder="Mfano: 07XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label>Kimo (hiari)</label>
+            <input type="text" id="pHeight" placeholder="Mfano: 1.66m" />
+          </div>
+          <div class="field">
+            <label>Aina ya Mwili / Body Type (hiari)</label>
+            <input type="text" id="pBody" placeholder="Mfano: Curvy, Slim, Athletic" />
+          </div>
+          <div class="field">
+            <label>Rangi (hiari)</label>
+            <input type="text" id="pColor" placeholder="Mfano: Majimaji, Mweusi" />
+          </div>
+          <div class="field">
+            <label>Mitindo na Nguo Anazopenda (hiari)</label>
+            <input type="text" id="pStyle" placeholder="Mfano: Dresses, Casual, Streetwear" />
+          </div>
+          <div class="field">
+            <label>Hobi Yake (hiari)</label>
+            <input type="text" id="pHobby" placeholder="Mfano: Muziki, Kusafiri, Kupika" />
+          </div>
+          <div class="field">
+            <label>Kifurushi Kinachoombwa</label>
+            <select id="pPackage">
+              <option value="photos">Picha za Wasifu (TZS 20,000/mwezi)</option>
+              <option value="ads_video">Matangazo + Video + Picha (TZS 20,000/mwezi)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Huduma Anazofanya (hiari — chagua zozote)</label>
+          <div class="checks">
+            <label><input type="checkbox" id="srvVideoCall" /> Video Call</label>
+            <label><input type="checkbox" id="srvMeetup" /> Kukutana</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Huduma Nyingine / Maelezo ya Ziada (hiari)</label>
+          <input type="text" id="pExtraService" placeholder="Mfano: Mazungumzo, uongozaji kwenye hafla..." />
+        </div>
+
+        <div class="field">
+          <label>Maelezo Mafupi ya Wasifu (hiari)</label>
+          <textarea id="pBio" rows="2" placeholder="Andika chochote unachotaka watazamaji wajue..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Picha ya Wasifu (hiari)</label>
+            <input type="file" id="pPhoto" accept="image/*" />
+          </div>
+          <div class="field">
+            <label>Video ya Wasifu (hiari — kwa kifurushi cha Video/Matangazo)</label>
+            <input type="file" id="pVideo" accept="video/*" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="checks">
+            <label>
+              <input type="checkbox" id="pConfirm18" required />
+              Ninathibitisha kuwa nina umri wa miaka 18 au zaidi na ninakubali sheria za DirectBinti.com.
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Wasilisha Wasifu Kwa Ukaguzi wa Admin</button>
+          <button type="button" class="gold" onclick="closeModal('registerModal'); openModal('paymentModal');">Angalia Namba za Malipo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Malipo -->
+  <div id="paymentModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Malipo ya Wadada — TZS 20,000 / Mwezi</h2>
+        <button class="small" onclick="closeModal('paymentModal')">Funga</button>
+      </div>
+      <div class="pay-box">
+        <p style="margin-top:0"><strong>Watazamaji:</strong> Kuangalia wasifu na picha ni <strong>BURE</strong> bila kujisajili.</p>
+        <p><strong>Wadada:</strong> Ili kuweka picha zako au kuingia kwenye <strong>Matangazo</strong> na <strong>Video</strong>, lipa <strong>TZS 20,000/mwezi</strong> kupitia njia zilizo hapa chini kisha Admin atakagua na ku-<em>approve</em> akaunti yako:</p>
+        <ul style="margin:6px 0 0; padding-left:18px;">
+          <li><strong>Airtel Money:</strong> <code>0699493579</code> — Jina: <strong>Sarah Chalo</strong></li>
+          <li><strong>Vodacom M-Pesa:</strong> <code>0724789893</code></li>
+        </ul>
+      </div>
+      <button class="primary" onclick="closeModal('paymentModal'); openModal('registerModal');">Rudi Kujaza Wasifu (18+)</button>
+    </div>
+  </div>
+
+  <!-- Modal: Admin Mkuu (PIN 1234) -->
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 780px;">
+      <div class="modal-head">
+        <h2>Admin Mkuu — Ukaguzi wa Mafaili, Malipo &amp; Approval</h2>
+        <button class="small" onclick="closeModal('adminModal')">Funga</button>
+      </div>
+      <p class="muted">Admin pekee ndiye anayeweza kupitia mafaili ya waliojisajili wote, kuona mwaka wa kuzaliwa/umri na jinsia, kuthibitisha malipo ya <strong>TZS 20,000/mwezi</strong>, ku-<em>approve</em>, kuweka kwenye Matangazo/Video, au kufuta.</p>
+      <div id="adminList"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'directbinti_profiles_v3';
+    const LANG_KEY = 'directbinti_lang_v1';
+    const ADMIN_PIN = '1234';
+    const CURRENT_YEAR = new Date().getFullYear();
+    let currentFilter = 'all';
+    let currentLang = localStorage.getItem(LANG_KEY) || 'sw';
+
+    const i18n = {
+      sw: {
+        tagline: 'Watazamaji bure • Wadada wanalipia picha, matangazo & video',
+        join: '+ Jisajili / Pakia Wasifu',
+        pay: 'Malipo (TZS 20,000)',
+        admin: 'Admin Mkuu',
+        heroTitle: 'Karibu DirectBinti.com',
+        heroDesc: 'Unapofungua tovuti hii unaweza kuangalia wasifu wa wengine moja kwa moja bila kujisajili wala kulipa. Ukitaka kujisajili na kuweka wasifu/picha (kuanzia miaka 18+), jaza fomu; wadada wanalipia picha zao, huku wanaotaka kukaa kwenye Matangazo na Video wakilipia kifurushi maalum. Admin pekee ndiye anayekagua mafaili na malipo na kutoa approval.',
+        paySummary: 'Airtel Money: <strong>0699493579</strong> (Sarah Chalo) • Vodacom M-Pesa: <strong>0724789893</strong>',
+        rulesTitle: 'Sheria na Maelezo ya Msingi (18+)',
+        rules: [
+          '<strong>Umri wa Kujisajili:</strong> Lazima uwe na umri wa <strong>miaka 18 au zaidi</strong> ili kujisajili au kuweka wasifu.',
+          '<strong>Kutazama Wasifu:</strong> Watazamaji wote wenye link wanaweza kuona wasifu na picha bure bila kulazimishwa kujisajili.',
+          '<strong>Malipo na Matangazo/Video:</strong> Wadada wanalipia picha zao (<strong>TZS 20,000/mwezi</strong>) kupitia Airtel Money <strong>0699493579</strong> (Sarah Chalo) au Vodacom M-Pesa <strong>0724789893</strong>, na kifurushi cha Matangazo &amp; Video kwa wanaotaka mwonekano wa juu na video.',
+          '<strong>Ukaguzi wa Admin:</strong> Admin pekee ndiye anayekagua mafaili ya waliojisajili, kuthibitisha malipo, na ku-<em>approve</em> kabla ya kuchapishwa kikamilifu.',
+          '<strong>Heshima na Usalama:</strong> Weka taarifa za ukweli na heshima; taarifa zisizofaa zinaweza kufutwa na Admin.'
+        ],
+        filterAll: 'Wote Waliothibitishwa',
+        filterAds: 'Matangazo & Video',
+        filterVideoCall: 'Video Call',
+        filterMeetup: 'Kukutana'
+      },
+      en: {
+        tagline: 'Free viewers • Creators pay for photos, ads & video',
+        join: '+ Join / Upload Profile',
+        pay: 'Payments (TZS 20,000)',
+        admin: 'Master Admin',
+        heroTitle: 'Welcome to DirectBinti.com',
+        heroDesc: 'When you open this site you can browse profiles right away without signing up or paying. To register a profile/photos (18+ only), fill the form; female creators pay for photo listings, while featured ads and video placement have a dedicated package. Only the Admin reviews files, checks payments, and approves.',
+        paySummary: 'Airtel Money: <strong>0699493579</strong> (Sarah Chalo) • Vodacom M-Pesa: <strong>0724789893</strong>',
+        rulesTitle: 'Site Rules & Key Info (18+)',
+        rules: [
+          '<strong>Age Requirement:</strong> You must be at least <strong>18 years old</strong> to register or submit a profile.',
+          '<strong>Free Browsing:</strong> Anyone with the link can view profiles and photos for free without signing up.',
+          '<strong>Payments, Ads &amp; Video:</strong> Female creators pay <strong>TZS 20,000/month</strong> via Airtel Money <strong>0699493579</strong> (Sarah Chalo) or Vodacom M-Pesa <strong>0724789893</strong>, including featured ads &amp; video options.',
+          '<strong>Admin Approval:</strong> Only the Admin reviews submitted files, verifies payments, and approves profiles.',
+          '<strong>Respect &amp; Conduct:</strong> Keep details accurate and respectful; inappropriate entries may be removed by Admin.'
+        ],
+        filterAll: 'All Approved',
+        filterAds: 'Ads & Video',
+        filterVideoCall: 'Video Call',
+        filterMeetup: 'Meetup'
+      },
+      world: {
+        tagline: 'All Languages • Free Viewers • 18+ Profiles, Ads & Video',
+        join: '+ Join / S\'inscrire / Registrarse / 注册',
+        pay: 'Pay / Payer / Pagar (TZS 20,000)',
+        admin: 'Admin (1234)',
+        heroTitle: 'DirectBinti.com — Global Access (18+)',
+        heroDesc: 'Browse profiles immediately for free without registering or paying. Registration requires age 18+, birth year, and gender selection. Creators pay TZS 20,000/month (Airtel Money 0699493579 - Sarah Chalo / Vodacom M-Pesa 0724789893) for photo listings, featured ads, and video, subject to Admin review & approval.',
+        paySummary: 'Airtel Money: <strong>0699493579</strong> (Sarah Chalo) • Vodacom M-Pesa: <strong>0724789893</strong>',
+        rulesTitle: 'Rules & Guidelines (18+ / 18 ans+ / 18+)',
+        rules: [
+          '<strong>18+ Only:</strong> Users registering a profile must be <strong>18+</strong> and provide birth year and gender (Female, Male, Bisexual, Other).',
+          '<strong>Free Viewing:</strong> Visitors with the link can browse profiles and photos without registration or payment.',
+          '<strong>Creator &amp; Ad/Video Fees:</strong> TZS 20,000/month via Airtel Money <strong>0699493579</strong> (Sarah Chalo) or Vodacom M-Pesa <strong>0724789893</strong>.',
+          '<strong>Admin Review:</strong> Only the Admin inspects all submitted files, verifies payment, and approves visibility.',
+          '<strong>Tip for Other Languages:</strong> You can also use your browser\'s built-in page translate tool for any world language.'
+        ],
+        filterAll: 'All Approved',
+        filterAds: 'Ads & Video',
+        filterVideoCall: 'Video Call',
+        filterMeetup: 'Meetup'
+      }
+    };
+
+    const seedProfiles = [
+      {
+        id: 'seed-1',
+        name: 'Amina',
+        birthYear: '2001',
+        age: '25',
+        gender: 'Female',
+        location: 'Kinondoni, Dar es Salaam',
+        phone: '0724789893',
+        height: '1.65m',
+        body: 'Curvy',
+        color: 'Majimaji',
+        style: 'Dresses & Smart Casual',
+        hobby: 'Muziki na Kusafiri',
+        packageType: 'ads_video',
+        services: ['Video Call', 'Kukutana'],
+        extraService: '',
+        bio: 'Mchangamfu na napenda mazungumzo mazuri.',
+        photo: '',
+        video: '',
+        status: 'approved',
+        paid: true,
+        isAd: true,
+        hasVideoAccess: true
+      }
+    ];
+
+    function changeLanguage(lang) {
+      currentLang = i18n[lang] ? lang : 'sw';
+      localStorage.setItem(LANG_KEY, currentLang);
+      document.documentElement.lang = currentLang === 'en' ? 'en' : 'sw';
+      applyTranslations();
+    }
+
+    function applyTranslations() {
+      const d = i18n[currentLang] || i18n.sw;
+      document.getElementById('langSelect').value = currentLang;
+      document.getElementById('tTagline').textContent = d.tagline;
+      document.getElementById('tBtnJoin').textContent = d.join;
+      document.getElementById('tBtnPay').textContent = d.pay;
+      document.getElementById('tBtnAdmin').textContent = d.admin;
+      document.getElementById('tHeroTitle').textContent = d.heroTitle;
+      document.getElementById('tHeroDesc').textContent = d.heroDesc;
+      document.getElementById('tPaySummary').innerHTML = d.paySummary;
+      document.getElementById('tRulesTitle').textContent = d.rulesTitle;
+      document.getElementById('tRulesList').innerHTML = d.rules.map((r) => `<li>${r}</li>`).join('');
+      document.getElementById('tFilterAll').textContent = d.filterAll;
+      document.getElementById('tFilterAds').textContent = d.filterAds;
+      document.getElementById('tFilterVideoCall').textContent = d.filterVideoCall;
+      document.getElementById('tFilterMeetup').textContent = d.filterMeetup;
+    }
+
+    function syncAgeFromBirthYear() {
+      const by = parseInt(document.getElementById('pBirthYear').value, 10);
+      if (!Number.isNaN(by) && by > 1920 && by <= CURRENT_YEAR) {
+        const calcAge = CURRENT_YEAR - by;
+        document.getElementById('pAge').value = calcAge;
+      }
+    }
+
+    function loadProfiles() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(seedProfiles));
+        return [...seedProfiles];
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...seedProfiles];
+      } catch {
+        return [...seedProfiles];
+      }
+    }
+
+    function saveProfiles(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openAdminGate() {
+      const entered = prompt('Ingiza PIN ya Admin Mkuu:');
+      if (entered === null) return;
+      if (entered.trim() === ADMIN_PIN) {
+        renderAdmin();
+        openModal('adminModal');
+      } else {
+        alert('PIN si sahihi.');
+      }
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      renderProfiles();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+
+      const birthYearVal = parseInt(document.getElementById('pBirthYear').value, 10);
+      const ageVal = parseInt(document.getElementById('pAge').value, 10);
+      const confirmed18 = document.getElementById('pConfirm18').checked;
+
+      if (Number.isNaN(ageVal) || ageVal < 18 || (!Number.isNaN(birthYearVal) && (CURRENT_YEAR - birthYearVal) < 18) || !confirmed18) {
+        alert('Usajili ni kuanzia miaka 18+ pekee. Hakiki mwaka wa kuzaliwa, umri (18+), na uthibitisho wa 18+.');
+        return;
+      }
+
+      const photoFile = document.getElementById('pPhoto').files[0];
+      const videoFile = document.getElementById('pVideo').files[0];
+
+      const photoData = await readFileAsDataUrl(photoFile);
+      const videoData = await readFileAsDataUrl(videoFile);
+
+      const services = [];
+      if (document.getElementById('srvVideoCall').checked) services.push('Video Call');
+      if (document.getElementById('srvMeetup').checked) services.push('Kukutana');
+
+      const item = {
+        id: 'p-' + Date.now(),
+        name: document.getElementById('pName').value.trim(),
+        birthYear: Number.isNaN(birthYearVal) ? '' : String(birthYearVal),
+        age: String(ageVal),
+        gender: document.getElementById('pGender').value,
+        location: document.getElementById('pLocation').value.trim(),
+        phone: document.getElementById('pPhone').value.trim(),
+        height: document.getElementById('pHeight').value.trim(),
+        body: document.getElementById('pBody').value.trim(),
+        color: document.getElementById('pColor').value.trim(),
+        style: document.getElementById('pStyle').value.trim(),
+        hobby: document.getElementById('pHobby').value.trim(),
+        packageType: document.getElementById('pPackage').value,
+        services,
+        extraService: document.getElementById('pExtraService').value.trim(),
+        bio: document.getElementById('pBio').value.trim(),
+        photo: photoData,
+        video: videoData,
+        status: 'pending',
+        paid: false,
+        isAd: false,
+        hasVideoAccess: false
+      };
+
+      const list = loadProfiles();
+      list.unshift(item);
+      saveProfiles(list);
+
+      document.getElementById('profileForm').reset();
+      closeModal('registerModal');
+      renderProfiles();
+      alert('Wasifu umewasilishwa (18+). Admin atakagua mafaili na malipo ya TZS 20,000 ili ku-approve.');
+    }
+
+    function cleanPhone(phone) {
+      const digits = (phone || '').replace(/\D/g, '');
+      if (digits.startsWith('0') && digits.length === 10) return '255' + digits.slice(1);
+      return digits;
+    }
+
+    function renderProfiles() {
+      const grid = document.getElementById('profilesGrid');
+      const list = loadProfiles();
+
+      let visible = list.filter((p) => p.status === 'approved');
+
+      if (currentFilter === 'ads') {
+        visible = visible.filter((p) => p.isAd || p.hasVideoAccess);
+      } else if (currentFilter === 'videocall') {
+        visible = visible.filter((p) => (p.services || []).includes('Video Call'));
+      } else if (currentFilter === 'meetup') {
+        visible = visible.filter((p) => (p.services || []).includes('Kukutana'));
+      }
+
+      visible.sort((a, b) => Number(Boolean(b.isAd)) - Number(Boolean(a.isAd)));
+
+      if (!visible.length) {
+        grid.innerHTML = '<p class="muted">Hakuna wasifu uliothibitishwa katika kundi hili bado. Wasifu mpya husubiri approval ya Admin.</p>';
+        return;
+      }
+
+      grid.innerHTML = visible.map((p) => {
+        const chips = [];
+        if (p.gender) chips.push('Jinsia: ' + p.gender);
+        if (p.birthYear) chips.push('Mwaka: ' + p.birthYear);
+        if (p.height) chips.push('Kimo: ' + p.height);
+        if (p.body) chips.push('Mwili: ' + p.body);
+        if (p.color) chips.push('Rangi: ' + p.color);
+        if (p.style) chips.push('Mitindo/Nguo: ' + p.style);
+        if (p.hobby) chips.push('Hobi: ' + p.hobby);
+        (p.services || []).forEach((s) => chips.push('Huduma: ' + s));
+        if (p.extraService) chips.push('Ziada: ' + p.extraService);
+
+        let mediaHtml = '<div class="placeholder-media">Picha ya Wasifu</div>';
+        if (p.hasVideoAccess && p.video) {
+          mediaHtml = `<video src="${p.video}" controls playsinline preload="metadata"></video>`;
+        } else if (p.photo) {
+          mediaHtml = `<img src="${p.photo}" alt="${p.name}" />`;
+        }
+
+        const waNum = cleanPhone(p.phone);
+
+        return `
+          <article class="card ${p.isAd ? 'featured' : ''}">
+            <div class="media-box">
+              ${mediaHtml}
+              <div class="tags-top">
+                ${p.isAd ? '<span class="pill ad">Tangazo / Featured</span>' : ''}
+                ${p.hasVideoAccess && p.video ? '<span class="pill">Video</span>' : ''}
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="title-row">
+                <h3>${p.name}${p.age ? ', ' + p.age : ''}</h3>
+                <span class="muted">${p.location || ''}</span>
+              </div>
+              ${chips.length ? `<div class="chip-row">${chips.map((c) => `<span class="chip">${c}</span>`).join('')}</div>` : ''}
+              ${p.bio ? `<p class="bio">${p.bio}</p>` : ''}
+              <div class="contact-row">
+                <a class="btn-link" href="tel:${p.phone}">Piga</a>
+                ${waNum ? `<a class="btn-link ok" target="_blank" rel="noopener" href="https://wa.me/${waNum}">WhatsApp</a>` : ''}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAdmin() {
+      const container = document.getElementById('adminList');
+      const list = loadProfiles();
+
+      if (!list.length) {
+        container.innerHTML = '<p class="muted">Hakuna mafaili yaliyowasilishwa bado.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map((p) => {
+        const statusLabel = p.status === 'approved'
+          ? '<span class="pill approved">Approved</span>'
+          : '<span class="pill pending">Inasubiri Approval</span>';
+
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <div>
+                <strong>${p.name}</strong> ${p.age ? '(' + p.age + ' yrs' + (p.birthYear ? ', ' + p.birthYear : '') + ')' : ''} •
+                <span>${p.gender || ''}</span> — <span class="muted">${p.phone}</span>
+              </div>
+              <div>
+                ${statusLabel}
+                ${p.isAd ? '<span class="pill ad">Tangazo</span>' : ''}
+                ${p.hasVideoAccess ? '<span class="pill">Video</span>' : ''}
+              </div>
+            </div>
+            <div class="muted">
+              Kifurushi: <strong>${p.packageType === 'ads_video' ? 'Matangazo + Video + Picha' : 'Picha za Wasifu'}</strong> •
+              Malipo (TZS 20,000): <strong>${p.paid ? 'Yamelipwa' : 'Hayajathibitishwa'}</strong> •
+              Picha: <strong>${p.photo ? 'Ipo' : 'Hakuna'}</strong> •
+              Video: <strong>${p.video ? 'Ipo' : 'Hakuna'}</strong>
+            </div>
+            ${p.bio ? `<p class="bio" style="margin-top:6px">${p.bio}</p>` : ''}
+            <div class="admin-btns">
+              <button class="small ok" onclick="adminTogglePaid('${p.id}')">${p.paid ? 'Batilisha Malipo' : 'Thibitisha TZS 20,000'}</button>
+              <button class="small primary" onclick="adminToggleApprove('${p.id}')">${p.status === 'approved' ? 'Ondoa Approval' : 'Approve Wasifu'}</button>
+              <button class="small gold" onclick="adminToggleAd('${p.id}')">${p.isAd ? 'Ondoa Tangazo' : 'Weka Matangazo'}</button>
+              <button class="small" onclick="adminToggleVideo('${p.id}')">${p.hasVideoAccess ? 'Funga Video' : 'Ruhusu Video'}</button>
+              <button class="small danger" onclick="adminDelete('${p.id}')">Futa Faili</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateItem(id, fn) {
+      const list = loadProfiles().map((item) => (item.id === id ? fn({ ...item }) : item));
+      saveProfiles(list);
+      renderAdmin();
+      renderProfiles();
+    }
+
+    function adminTogglePaid(id) {
+      updateItem(id, (p) => { p.paid = !p.paid; return p; });
+    }
+
+    function adminToggleApprove(id) {
+      updateItem(id, (p) => {
+        p.status = p.status === 'approved' ? 'pending' : 'approved';
+        if (p.status === 'approved') p.paid = true;
+        return p;
+      });
+    }
+
+    function adminToggleAd(id) {
+      updateItem(id, (p) => { p.isAd = !p.isAd; return p; });
+    }
+
+    function adminToggleVideo(id) {
+      updateItem(id, (p) => { p.hasVideoAccess = !p.hasVideoAccess; return p; });
+    }
+
+    function adminDelete(id) {
+      if (!confirm('Una uhakika unataka kufuta faili hili?')) return;
+      const list = loadProfiles().filter((p) => p.id !== id);
+      saveProfiles(list);
+      renderAdmin();
+      renderProfiles();
+    }
+
+    applyTranslations();
+    renderProfiles();
+  </script>
+</body>
+</html>
