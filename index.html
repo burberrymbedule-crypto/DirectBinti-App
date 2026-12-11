@@ -1,0 +1,2322 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirectBinti.com — Warembo, Vifurushi, Bluetick, Buti & Mikoa Yote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080f;
+      --card: #121524;
+      --card-2: #1b2035;
+      --text: #f8fafc;
+      --muted: #a7b1c8;
+      --accent: #f43f5e;
+      --accent-2: #ec4899;
+      --gold: #f59e0b;
+      --ok: #10b981;
+      --blue: #3b82f6;
+      --boost: #a855f7;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 10% 6%, rgba(244, 63, 94, 0.28), transparent 36%),
+        radial-gradient(circle at 90% 12%, rgba(168, 85, 247, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.16), transparent 45%),
+        linear-gradient(180deg, #080a12 0%, #05060b 100%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.42;
+      min-height: 100vh;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 11, 19, 0.93);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .logo-top-box {
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .logo-top-box img {
+      max-height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .top-right-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .top-lang-select {
+      background: #1a1e30;
+      border: 1px solid var(--border);
+      color: #fff;
+      border-radius: 10px;
+      padding: 8px 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-packages-top {
+      background: rgba(245, 158, 11, 0.20);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-admin-top {
+      background: rgba(59, 130, 246, 0.22);
+      border: 1px solid rgba(59, 130, 246, 0.55);
+      color: #93c5fd;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-post-ad {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      box-shadow: 0 6px 22px rgba(244, 63, 94, 0.38);
+    }
+    .btn-menu {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      color: #fff;
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: #101320;
+      border-left: 1px solid var(--border);
+      padding: 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .drawer-head h3 { margin: 0; font-size: 1rem; }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 10px 64px;
+    }
+
+    .vibe-banner {
+      background: linear-gradient(125deg, rgba(244,63,94,0.25), rgba(168,85,247,0.18), rgba(245,158,11,0.18));
+      border: 1px solid rgba(244,63,94,0.38);
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .vibe-banner h1 {
+      margin: 0 0 4px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.24rem;
+      letter-spacing: 0.2px;
+    }
+    .vibe-banner p {
+      margin: 0;
+      font-size: 0.81rem;
+      color: #e2e8f0;
+    }
+
+    .quick-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .chip-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip-btn.active {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      border-color: transparent;
+      color: #fff;
+    }
+    .zone-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #93c5fd;
+      margin: 6px 0 5px;
+    }
+    .region-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .reg-pill {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      color: #d1d5db;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .reg-pill.active {
+      background: #f43f5e;
+      border-color: #f43f5e;
+      color: #fff;
+      font-weight: 700;
+    }
+    .regions-panel {
+      background: rgba(18, 21, 36, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 680px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1020px) {
+      .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      main { padding: 14px 16px 64px; }
+    }
+
+    .showcase-card {
+      background: linear-gradient(180deg, #141829 0%, #0d101d 100%);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .showcase-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(244, 63, 94, 0.55);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+    }
+    .showcase-card.vip-glow {
+      border-color: rgba(245, 158, 11, 0.75);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25), 0 12px 26px rgba(245, 158, 11, 0.12);
+    }
+    .showcase-card.boosted-glow {
+      border-color: rgba(168, 85, 247, 0.82);
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.3), 0 12px 26px rgba(168, 85, 247, 0.16);
+    }
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3.2;
+      background: #090b12;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .showcase-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+      display: block;
+    }
+    .trial-pill-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(16, 185, 129, 0.94);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .boost-pill-top {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .media-pill-bottom {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(245, 158, 11, 0.96);
+      color: #111827;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .showcase-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+    .showcase-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .showcase-name {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .showcase-area {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #f59e0b;
+      white-space: nowrap;
+    }
+    .showcase-bio {
+      margin: 0;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .showcase-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .badge-vip {
+      background: rgba(159, 18, 57, 0.94);
+      color: #ffe4e6;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-blue {
+      background: rgba(37, 99, 235, 0.96);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .badge-pkg {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .card-quick-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-like-pill {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.42);
+      color: #fda4af;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-like-pill.liked {
+      background: #e11d48;
+      border-color: #e11d48;
+      color: #fff;
+    }
+    .btn-boost-pill {
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      color: #e9d5ff;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-boost-pill.active-boost {
+      background: linear-gradient(135deg, #9333ea, #ec4899);
+      border-color: transparent;
+      color: #fff;
+    }
+    .showcase-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phone-wa-link {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #6ee7b7;
+      text-decoration: none;
+    }
+    .phone-wa-link:hover { text-decoration: underline; }
+    .footer-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-call-card {
+      background: #1e2436;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .btn-wa-card {
+      background: #10b981;
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .gallery-strip {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .gallery-thumb {
+      width: 58px;
+      height: 76px;
+      border-radius: 8px;
+      object-fit: cover;
+      object-position: center 18%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .gallery-thumb.active { border-color: #f43f5e; }
+
+    .chat-box {
+      background: #0c0e16;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+    }
+    .chat-thread {
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .chat-bubble {
+      background: var(--card-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+    .chat-bubble.me {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(244, 63, 94, 0.35);
+      align-self: flex-end;
+      max-width: 88%;
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .stat-num { font-size: 1.15rem; font-weight: 900; color: #fff; }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button.primary {
+      background: linear-gradient(135deg, #f43f5e, #ec4899);
+      border-color: transparent;
+      color: #fff;
+    }
+    button.gold {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+    button.ok {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+    }
+    button.blue {
+      background: rgba(59, 130, 246, 0.22);
+      border-color: rgba(59, 130, 246, 0.55);
+      color: #93c5fd;
+    }
+    button.boost {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(168, 85, 247, 0.55);
+      color: #e9d5ff;
+    }
+    button.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+    button.small { padding: 6px 10px; font-size: 0.76rem; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(4px);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 840px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    .modal-head h2 { margin: 0; font-size: 1.05rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .checks label {
+      margin: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .checks input[type="checkbox"] { width: auto; }
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .tier-card, .pay-channel-card, .admin-panel-box, .admin-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .tier-title, .pay-channel-title {
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: #fcd34d;
+    }
+    .tier-price {
+      font-weight: 900;
+      font-size: 1rem;
+      margin: 4px 0 8px;
+      color: #fff;
+    }
+    .tier-card ul {
+      margin: 0 0 10px;
+      padding-left: 16px;
+      font-size: 0.78rem;
+      color: #d7dce5;
+    }
+    .admin-contact-photo {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .admin-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .admin-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .muted { color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo-top-box" title="DirectBinti.com">
+          <img id="customLogoUploadImg" alt="DirectBinti.com Logo" style="display:none;" />
+          <svg id="defaultLogoSvg" viewBox="0 0 245 58" width="160" height="36" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="dbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f43f5e" />
+                <stop offset="60%" stop-color="#ec4899" />
+                <stop offset="100%" stop-color="#f59e0b" />
+              </linearGradient>
+            </defs>
+            <path d="M26 48 C10 36 6 23 15 17 C20 14 24 16 26 20 C28 16 32 14 37 17 C46 23 42 36 26 48 Z" fill="none" stroke="url(#dbGrad)" stroke-width="3.6" stroke-linejoin="round"/>
+            <text x="48" y="34" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="20">DIRECT<tspan fill="#f43f5e">BINTI</tspan></text>
+            <text x="129" y="45" fill="#9ca3af" font-family="Arial, sans-serif" font-weight="700" font-size="11">.com</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="top-right-actions">
+        <select id="topLangSelect" class="top-lang-select" onchange="changeLanguage(this.value)" title="Badilisha Lugha">
+          <option value="sw">SW • Kiswahili</option>
+          <option value="en">EN • English</option>
+          <option value="fr">FR • Français</option>
+          <option value="es">ES • Español</option>
+          <option value="ar">AR • العربية</option>
+          <option value="pt">PT • Português</option>
+          <option value="zh">ZH • 中文</option>
+          <option value="de">DE • Deutsch</option>
+        </select>
+        <button class="btn-packages-top" onclick="openModal('paymentSeparateModal')">Vifurushi / Bluetick / Buti</button>
+        <button id="tBtnAdminTop" class="btn-admin-top" onclick="openModal('adminLoginModal')">Admin</button>
+        <button id="tBtnPostAd" class="btn-post-ad" onclick="openModal('registerModal')">+ Jiunge / Tangazo</button>
+        <button class="btn-menu" onclick="openDrawer()" aria-label="Menu">≡</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="menuDrawerBackdrop" class="drawer-backdrop" onclick="if(event.target===this) closeDrawer()">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <h3>Menyu ya DirectBinti.com</h3>
+        <button class="small" onclick="closeDrawer()">Funga ✕</button>
+      </div>
+
+      <div class="field">
+        <label>Chagua Lugha / Language</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="sw">Kiswahili</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="ar">العربية</option>
+          <option value="pt">Português</option>
+          <option value="zh">中文</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </div>
+
+      <button class="primary" onclick="closeDrawer(); openModal('registerModal');">+ Jiunge Sasa (Wiki 1 Bure)</button>
+      <button class="gold" onclick="closeDrawer(); openModal('paymentSeparateModal');">Vifurushi, Bluetick &amp; Buti</button>
+      <button class="ok" onclick="closeDrawer(); openModal('messageAdminModal');">Wasiliana / Ujumbe Kwa Admin</button>
+      <button class="blue" onclick="closeDrawer(); openModal('adminLoginModal');">Admin Login (Waliojiunga, Waliolipa, Bluetick &amp; Buti)</button>
+
+      <div class="muted">
+        <strong>Wiki 1 Bure (Siku 7) Kama Kawaida:</strong> Wadada wanaonekana mbele moja kwa moja; ukibonyeza namba unapelekwa WhatsApp, na ukipenda picha unaweza ku-like au kumpa Buti.
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <div class="vibe-banner">
+      <div>
+        <h1 id="tBannerTitle">DirectBinti.com — Warembo, Vifurushi, Bluetick, Buti &amp; Mikoa Yote</h1>
+        <p id="tBannerSub"><strong>Wiki 1 (siku 7) bure</strong> kama kawaida! Gusa namba ya mdada kwenda moja kwa moja <strong>WhatsApp</strong>, gusa <strong>♥ Like</strong> ukipenda picha, au gusa <strong>🚀 Buti</strong> kumpa mdada buti.</p>
+      </div>
+      <div class="actions" style="margin-top:0;">
+        <button class="gold small" onclick="openModal('paymentSeparateModal')">Vifurushi, Bluetick &amp; Buti</button>
+        <button id="tBannerBtn" class="primary small" onclick="openModal('registerModal')">+ Jiunge (Wiki 1 Bure)</button>
+      </div>
+    </div>
+
+    <div class="quick-strip">
+      <button id="tFAll" class="chip-btn active" onclick="setFilter('all', this)">Wote</button>
+      <button id="tFPriority" class="chip-btn" onclick="setFilter('priority', this)">★ VIP / Gold</button>
+      <button id="tFVerified" class="chip-btn" onclick="setFilter('verified', this)">✓ Bluetick</button>
+      <button id="tFBoosted" class="chip-btn" onclick="setFilter('boosted', this)">🚀 Waliopewa Buti</button>
+      <button id="tFVideoCall" class="chip-btn" onclick="setFilter('videocall', this)">Video Call</button>
+      <button id="tFMeetup" class="chip-btn" onclick="setFilter('meetup', this)">Kukutana</button>
+      <button id="tFLiked" class="chip-btn" onclick="setFilter('liked', this)">♥ Niliowapenda</button>
+      <button class="chip-btn" onclick="toggleRegionsPanel()">📍 Mikoa (TZ &amp; ZNZ)</button>
+    </div>
+
+    <section id="regionsPanel" class="regions-panel">
+      <div class="zone-title">Tanzania Bara (Mikoa 26) &amp; Zanzibar (Mikoa 5)</div>
+      <div id="mainlandRegionButtonsBox" class="region-wrap"></div>
+      <div id="zanzibarRegionButtonsBox" class="region-wrap" style="margin-top:6px;"></div>
+    </section>
+
+    <div id="profilesGrid" class="grid"></div>
+  </main>
+
+  <div id="detailModal" class="modal-backdrop">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal-head">
+        <h2 id="detailModalTitle">Profile ya Mdada</h2>
+        <button class="small" onclick="closeModal('detailModal')">Funga</button>
+      </div>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <div id="adminLoginModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal-head">
+        <h2>Admin Login (Kiongozi)</h2>
+        <button class="small" onclick="closeModal('adminLoginModal')">Funga</button>
+      </div>
+      <p class="muted">Password chaguo-msingi ni <strong>1234</strong>. Ukishaingia unaweza kuona <strong>walio-join</strong>, <strong>waliolipa pesa</strong>, kuwapa <strong>Bluetick</strong>, kuwapa <strong>Buti (Boost)</strong>, na ku-approve.</p>
+      <form onsubmit="submitAdminLogin(event)">
+        <div class="field">
+          <label>Password ya Admin *</label>
+          <input type="password" id="loginAdminPassword" required placeholder="Weka 1234 au password yako..." />
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Ingia Kama Admin</button>
+          <button type="button" class="small ok" onclick="quickLeaderEnter()">Ingia Moja Kwa Moja (Kiongozi)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="paymentSeparateModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 900px;">
+      <div class="modal-head">
+        <h2>VIFURUSHI VYA USHUGHULIKIWAAJI, BLUETICK &amp; BUTI — DirectBinti.com</h2>
+        <button class="small" onclick="closeModal('paymentSeparateModal')">Funga</button>
+      </div>
+      <p class="muted"><strong>Wiki 1 (Siku 7) Bure Kama Kawaida:</strong> Kila mdada anapata wiki 1 bure. Chagua kifurushi, <strong>Bluetick</strong>, au <strong>Buti (Boost)</strong> ili profile iwe juu na ing'ae zaidi.</p>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <div class="tier-title">BRONZE</div>
+          <div class="tier-price">TSh 15,000 / Mwezi</div>
+          <ul>
+            <li>Wiki 1 Bure Kama Kawaida</li>
+            <li>3 Picha Pekee</li>
+            <li>Maelezo Mafupi (Umri, Eneo)</li>
+            <li>Direct WhatsApp Chat Button</li>
+            <li>Inaonekana Siku 30</li>
+          </ul>
+          <button class="small gold" onclick="selectPackageForJoin('BRONZE (TSh 15,000/Mwezi)', false, false)">Chagua Bronze</button>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-title">SILVER</div>
+          <div class="tier-price">TSh 25,000 / Mwezi</div>
+          <ul>
+            <li>Wiki 1 Bure Kama Kawaida</li>
+            <li>Hadi 7 Picha</li>
+            <li>Inaonekana Zaidi ya Bronze</li>
+            <li>Maelezo ya Kina (Hobby, Kazi)</li>
+            <li>Direct WhatsApp Chat Button</li>
+            <li>Inaonekana Siku 30</li>
+          </ul>
+          <button class="small gold" onclick="selectPackageForJoin('SILVER (TSh 25,000/Mwezi)', false, false)">Chagua Silver</button>
+        </div>
+
+        <div class="tier-card">
+          <div class="tier-title">GOLD / VIP</div>
+          <div class="tier-price">TSh 33,000 / Mwezi</div>
+          <ul>
+            <li>Wiki 1 Bure Kama Kawaida</li>
+            <li>Hadi 12 Picha / Video Fupi</li>
+            <li>Featured SEHEMU YA JUU KABISA</li>
+            <li>Kiwango cha Juu cha Visibility</li>
+            <li>WhatsApp + Instagram/TikTok Link</li>
+            <li>Inaonekana Siku 30</li>
+          </ul>
+          <button class="small primary" onclick="selectPackageForJoin('GOLD / VIP (TSh 33,000/Mwezi)', true, false)">Chagua Gold / VIP</button>
+        </div>
+
+        <div class="tier-card" style="border-color: rgba(59,130,246,0.55);">
+          <div class="tier-title" style="color:#93c5fd;">✓ BLUETICK &amp; 🚀 BUTI</div>
+          <div class="tier-price">Uthibitisho + Boost</div>
+          <ul>
+            <li>Alama rasmi ya <strong>✓ Bluetick</strong> kwenye jina</li>
+            <li><strong>🚀 Buti (Boost)</strong> ya kumpandisha juu</li>
+            <li>Muonekano wa kipaumbele mbele ya wengi</li>
+            <li>Inafanya wasifu uaminike na kuvutia zaidi</li>
+          </ul>
+          <button class="small blue" onclick="selectPackageForJoin('GOLD / VIP + BLUETICK (TSh 33,000/Mwezi)', true, true)">Omba Bluetick</button>
+        </div>
+      </div>
+
+      <div class="pay-channel-card">
+        <div class="pay-channel-title">AIRTEL MONEY</div>
+        <div>Namba: <strong>0699493579</strong> • Jina: <strong>SARAH CHARLO</strong></div>
+      </div>
+      <div class="pay-channel-card">
+        <div class="pay-channel-title">M-MPESA</div>
+        <div>Namba: <strong>0724789873</strong> • Jina: <strong>LOVENESS FUNDI</strong></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" onclick="closeModal('paymentSeparateModal'); openModal('registerModal');">Jiunge Sasa (Wiki 1 Bure)</button>
+        <button class="ok" onclick="closeModal('paymentSeparateModal'); openModal('messageAdminModal');">Wasiliana / Tuma Ujumbe Kwa Admin</button>
+        <span class="muted" style="margin-left:auto;">TENGENEZA NA MEDAH</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="messageAdminModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Wasiliana / Ujumbe Kwa Admin Mkuu</h2>
+        <button class="small" onclick="closeModal('messageAdminModal')">Funga</button>
+      </div>
+      <div class="pay-channel-card" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <img id="contactModalAdminPhoto" class="admin-contact-photo" alt="Admin Mkuu" style="display:none;" />
+        <div id="contactModalAdminFallback" class="admin-contact-photo" style="display:flex;align-items:center;justify-content:center;font-weight:900;">DB</div>
+        <div>
+          <div><strong>Admin Mkuu</strong> <span class="badge-blue">✓ Bluetick</span></div>
+          <div id="adminDirectContactBox" class="muted">Namba: <strong>0699493579</strong> / <strong>0724789873</strong></div>
+        </div>
+      </div>
+      <form id="adminMsgForm" onsubmit="sendMessageToAdmin(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>Jina Lako *</label>
+            <input type="text" id="mSender" required placeholder="Mfano: Neema" />
+          </div>
+          <div class="field">
+            <label>Namba Yako ya Simu / WhatsApp *</label>
+            <input type="text" id="mPhone" required placeholder="Mfano: 07XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label>Kifurushi / Bluetick / Buti</label>
+            <select id="mTopic">
+              <option value="BRONZE — TSh 15,000/Mwezi">BRONZE — TSh 15,000/Mwezi</option>
+              <option value="SILVER — TSh 25,000/Mwezi">SILVER — TSh 25,000/Mwezi</option>
+              <option value="GOLD / VIP — TSh 33,000/Mwezi">GOLD / VIP — TSh 33,000/Mwezi</option>
+              <option value="Ombi la Bluetick & Buti (Boost)">Ombi la Bluetick &amp; Buti (Boost)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Ujumbe Wako Kwa Admin *</label>
+          <textarea id="mText" rows="2" required placeholder="Andika ujumbe au taarifa ya malipo..."></textarea>
+        </div>
+        <div class="actions">
+          <button type="submit" class="primary">Tuma Ujumbe Kwa Admin</button>
+          <a id="adminWaDirectBtn" class="btn-link ok" target="_blank" rel="noopener" href="https://wa.me/255699493579">WhatsApp Admin</a>
+          <a id="adminCallDirectBtn" class="btn-link" href="tel:0699493579">Piga Admin</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="registerModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Jiunge DirectBinti.com (18+ • Wiki 1 Bure Kama Kawaida)</h2>
+        <button class="small" onclick="closeModal('registerModal')">Funga</button>
+      </div>
+      <p class="muted">Unapata <strong>wiki 1 (siku 7) bure</strong> kama kawaida. Chagua kifurushi, <strong>Bluetick</strong>, au <strong>Buti</strong> unavyotaka. Video haipaswi kuzidi <strong>sekunde 30</strong>.</p>
+      <form id="profileForm" onsubmit="saveProfile(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>Jina la Wasifu *</label>
+            <input type="text" id="pName" required placeholder="Mfano: Belinda" />
+          </div>
+          <div class="field">
+            <label>Mwaka wa Kuzaliwa (YYYY) *</label>
+            <input type="number" id="pBirthYear" min="1940" max="2008" required placeholder="Mfano: 1998" oninput="syncAgeFromBirthYear()" />
+          </div>
+          <div class="field">
+            <label>Umri (lazima 18+) *</label>
+            <input type="number" id="pAge" min="18" max="99" required placeholder="Mfano: 28" />
+          </div>
+          <div class="field">
+            <label>Jinsia *</label>
+            <select id="pGender" required>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+              <option value="Bisexual">Bisexual</option>
+              <option value="Other">Nyingine / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Mkoa (Tanzania Bara / Zanzibar) *</label>
+            <select id="pRegion" required>
+              <option value="">-- Chagua Mkoa --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Eneo / Mtaa (hiari)</label>
+            <input type="text" id="pArea" placeholder="Mfano: Ubungo, Kijitonyama" />
+          </div>
+          <div class="field">
+            <label>Namba ya Simu / WhatsApp *</label>
+            <input type="text" id="pPhone" required placeholder="Mfano: 2557XXXXXXXX" />
+          </div>
+          <div class="field">
+            <label>Kifurushi Chako</label>
+            <select id="pPackage">
+              <option value="BRONZE (TSh 15,000/Mwezi)">BRONZE — TSh 15,000 / Mwezi</option>
+              <option value="SILVER (TSh 25,000/Mwezi)">SILVER — TSh 25,000 / Mwezi</option>
+              <option value="GOLD / VIP (TSh 33,000/Mwezi)">GOLD / VIP — TSh 33,000 / Mwezi</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Kazi / Shughuli (hiari)</label>
+            <input type="text" id="pJob" placeholder="Mfano: Model, Host" />
+          </div>
+          <div class="field">
+            <label>Hobi Yake (hiari)</label>
+            <input type="text" id="pHobby" placeholder="Mfano: Muziki, Kusafiri" />
+          </div>
+          <div class="field">
+            <label>Mitindo na Nguo (hiari)</label>
+            <input type="text" id="pStyle" placeholder="Mfano: Dresses, Chic" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Huduma Anazofanya (hiari)</label>
+          <div class="checks">
+            <label><input type="checkbox" id="srvVideoCall" /> Video Call</label>
+            <label><input type="checkbox" id="srvMeetup" /> Kukutana</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="checks">
+            <label><input type="checkbox" id="pWantsFirstPriority" /> Ninaomba <strong>VIP / Gold</strong></label>
+            <label><input type="checkbox" id="pWantsVerified" /> Ninaomba <strong>✓ Bluetick</strong></label>
+            <label><input type="checkbox" id="pWantsBoost" /> Ninaomba <strong>🚀 Buti (Boost)</strong></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Maelezo Kamili ya Wasifu (hiari)</label>
+          <textarea id="pBio" rows="2" placeholder="Andika maelezo ya wasifu wako..."></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Picha ya Wasifu (yenye maadili)</label>
+            <input type="file" id="pPhoto" accept="image/*" />
+          </div>
+          <div class="field">
+            <label>Video ya Wasifu (MWISHO SEKUNDE 30 TU)</label>
+            <input type="file" id="pVideo" accept="video/*" onchange="validateVideoFile(this)" />
+            <div id="videoStatusText" class="muted">Urefu wa juu unaoruhusiwa: sekunde 30.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="checks">
+            <label>
+              <input type="checkbox" id="pConfirm18" required />
+              Ninathibitisha kuwa nina miaka 18+, sitatuma picha chafu zisizo na maadili, na nakubali masharti ya Wiki 1 Bure ya DirectBinti.com.
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="primary">Jiunge Sasa (Wiki 1 Bure)</button>
+          <button type="button" class="gold" onclick="closeModal('registerModal'); openModal('paymentSeparateModal');">Angalia Vifurushi, Bluetick &amp; Buti</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-backdrop">
+    <div class="modal" style="max-width: 940px;">
+      <div class="modal-head">
+        <h2>Paneli ya Admin Mkuu (Kiongozi) <span class="badge-blue">✓ Bluetick</span></h2>
+        <button class="small" onclick="closeModal('adminModal')">Funga</button>
+      </div>
+
+      <div id="adminStatsStrip" class="stats-strip"></div>
+
+      <div class="quick-strip">
+        <button id="admTabAll" class="chip-btn active" onclick="setAdminTab('all', this)">Walio-Join Wote</button>
+        <button id="admTabPaid" class="chip-btn" onclick="setAdminTab('paid', this)">Waliolipa Pesa</button>
+        <button id="admTabBoosted" class="chip-btn" onclick="setAdminTab('boosted', this)">Waliopewa Buti</button>
+        <button id="admTabBlue" class="chip-btn" onclick="setAdminTab('blue', this)">Wenye Bluetick</button>
+      </div>
+
+      <div class="admin-panel-box">
+        <h3 style="margin:0 0 8px; font-size:0.98rem;">Profile Yangu Binafsi (Kiongozi / Admin Mkuu)</h3>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+          <img id="adminPersonalPreview" class="admin-contact-photo" alt="Profile ya Admin" style="display:none;" />
+          <div>
+            <div><strong id="adminPersonalNameDisplay">Admin Mkuu</strong> <span class="badge-blue">✓ Bluetick</span></div>
+            <div class="muted">Mambo binafsi ya Admin Mkuu — yanaonekana kwako tu ukiwa ndani ya Admin. Password ya sasa: <strong id="currentAdminPassHint">1234</strong></div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>Jina la Profile Binafsi ya Admin</label>
+            <input type="text" id="adminPersonalNameInput" placeholder="Jina lako la Admin" />
+          </div>
+          <div class="field">
+            <label>Picha ya Admin Mkuu</label>
+            <input type="file" id="adminPhotoInput" accept="image/*" onchange="updateAdminPhoto(this.files[0])" />
+          </div>
+          <div class="field">
+            <label>Pakia / Badilisha Picha ya Logo ya Juu</label>
+            <input type="file" id="siteLogoInput" accept="image/*" onchange="updateSiteLogo(this.files[0])" />
+          </div>
+          <div class="field">
+            <label>Namba ya Admin ya Mawasiliano</label>
+            <input type="text" id="adminContactPhone" placeholder="0699493579" />
+          </div>
+          <div class="field">
+            <label>Namba ya Pili ya Admin</label>
+            <input type="text" id="adminContactPhone2" placeholder="0724789873" />
+          </div>
+          <div class="field">
+            <label>Badilisha Password ya Admin</label>
+            <input type="password" id="newAdminPasswordInput" placeholder="Weka password mpya..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Mambo Yangu Binafsi / Kumbukumbu ya Admin (Siri Yako)</label>
+          <textarea id="adminPersonalNotesInput" rows="2" placeholder="Andika mipango au mambo yako binafsi ya kusimamia..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="small ok" onclick="saveAdminPersonalProfile()">Hifadhi Profile Binafsi &amp; Namba</button>
+          <button class="small blue" onclick="changeAdminPassword()">Badilisha Password</button>
+          <button class="small" onclick="resetSiteLogo()">Tumia Logo Asili ya DirectBinti.com</button>
+        </div>
+      </div>
+
+      <div class="admin-panel-box">
+        <h3 style="margin:0 0 8px; font-size:0.95rem;">Chagua / Simamia Maadmin</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>Jina la Admin Msaidizi</label>
+            <input type="text" id="subAdminName" placeholder="Mfano: Msimamizi 1" />
+          </div>
+          <div class="field">
+            <label>Password / PIN ya Admin Msaidizi</label>
+            <input type="text" id="subAdminPass" placeholder="Mfano: 5678" />
+          </div>
+        </div>
+        <button class="small primary" onclick="addSubAdmin()">Ongeza Admin Mpya</button>
+        <div id="subAdminsList" style="margin-top:10px;"></div>
+      </div>
+
+      <h3 style="margin:14px 0 8px; font-size:0.98rem;">Ujumbe / Taarifa za Malipo Zilizotumwa Kwa Admin</h3>
+      <div id="adminMessagesList" style="margin-bottom:14px;"></div>
+
+      <h3 style="margin:14px 0 8px; font-size:0.98rem;">Orodha ya Walio-Join &amp; Waliolipa Pesa — Bluetick, Buti (Boost) &amp; Approve</h3>
+      <div id="adminList"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROFILES_KEY = 'directbinti_profiles_v28_front_open';
+    const LIKES_KEY = 'directbinti_liked_v28';
+    const ADMIN_CFG_KEY = 'directbinti_admin_cfg_v4';
+    const ADMIN_MSGS_KEY = 'directbinti_admin_msgs_v1';
+    const GIRL_CHATS_KEY = 'directbinti_girl_chats_v1';
+    const LANG_KEY = 'directbinti_lang_v2';
+    const MAX_VIDEO_SECONDS = 30;
+    const TRIAL_DAYS = 7;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+    const CURRENT_YEAR = new Date().getFullYear();
+
+    const MAINLAND_REGIONS = [
+      'Arusha', 'Dar es Salaam', 'Dodoma', 'Geita', 'Iringa',
+      'Kagera', 'Katavi', 'Kigoma', 'Kilimanjaro', 'Lindi',
+      'Manyara', 'Mara', 'Mbeya', 'Morogoro', 'Mtwara',
+      'Mwanza', 'Njombe', 'Pwani', 'Rukwa', 'Ruvuma',
+      'Shinyanga', 'Simiyu', 'Singida', 'Songwe', 'Tabora',
+      'Tanga'
+    ];
+
+    const ZANZIBAR_REGIONS = [
+      'Kaskazini Unguja', 'Kusini Unguja', 'Mjini Magharibi',
+      'Kaskazini Pemba', 'Kusini Pemba'
+    ];
+
+    function makePortraitPng(c1, c2, dressColor, poseStyle, hairStyle) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 640;
+      canvas.height = 520;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return '';
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 640, 520);
+      bgGrad.addColorStop(0, c1);
+      bgGrad.addColorStop(1, c2);
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 640, 520);
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.11)';
+      ctx.beginPath();
+      ctx.arc(510, 115, 118, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = dressColor;
+      ctx.beginPath();
+      if (poseStyle === 'offshoulder') {
+        ctx.moveTo(145, 520);
+        ctx.quadraticCurveTo(188, 295, 320, 295);
+        ctx.quadraticCurveTo(452, 295, 495, 520);
+      } else {
+        ctx.moveTo(165, 520);
+        ctx.quadraticCurveTo(205, 275, 320, 275);
+        ctx.quadraticCurveTo(435, 275, 475, 520);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = '#e59f71';
+      ctx.fillRect(294, 225, 52, 65);
+
+      ctx.fillStyle = '#140d1b';
+      if (hairStyle === 'bun') {
+        ctx.beginPath();
+        ctx.arc(320, 68, 44, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (hairStyle === 'long') {
+        ctx.beginPath();
+        ctx.ellipse(320, 175, 102, 116, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.arc(320, 145, 92, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = '#f2b88f';
+      ctx.beginPath();
+      ctx.ellipse(320, 158, 62, 74, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = '#140d1b';
+      ctx.beginPath();
+      ctx.arc(320, 128, 64, Math.PI, 0);
+      ctx.fill();
+
+      ctx.fillStyle = '#1b1122';
+      ctx.beginPath();
+      ctx.arc(296, 152, 5, 0, Math.PI * 2);
+      ctx.arc(344, 152, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = '#be123c';
+      ctx.lineWidth = 4.5;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(320, 182, 18, 0.2 * Math.PI, 0.8 * Math.PI);
+      ctx.stroke();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    let currentFilter = 'all';
+    let adminFilterTab = 'all';
+    let selectedRegions = [];
+    let currentLang = localStorage.getItem(LANG_KEY) || 'sw';
+    let validVideoFile = null;
+    let activeDetailId = null;
+    let activeGalleryIdx = 0;
+
+    const defaultAdminCfg = {
+      name: 'Admin Mkuu',
+      password: '1234',
+      subAdmins: [],
+      photo: '',
+      logoCustom: '',
+      personalNotes: '',
+      phone1: '0699493579',
+      phone2: '0724789873',
+      verified: true
+    };
+
+    const nowTs = Date.now();
+    // Wadada wengi wamechanganywa kwenye mikoa mbalimbali na wana wiki 1 bure mbele ya front page
+    const rawModels = [
+      ['Malkia', 24, 'Dar es Salaam', 'Sinza, Dar es Salaam', '255724789873', 4, 1, 'Model & Host', ['Video Call', 'Kukutana'], true, true, true, 1, 'GOLD / VIP (TSh 33,000/Mwezi)', 'Karibu kwa huduma nzuri na safi Sinza Dar es Salaam.', '#65a30d', '#182414', '#a3e635', 'offshoulder', 'short'],
+      ['Amina', 23, 'Dar es Salaam', 'Kinondoni, Dar es Salaam', '255714552800', 3, 1, 'Lifestyle Host', ['Video Call', 'Kukutana'], true, true, true, 1, 'SILVER (TSh 25,000/Mwezi)', 'Ninapenda mazungumzo ya wazi, muziki na ukarimu Kinondoni.', '#991b1b', '#271215', '#f87171', 'strap', 'long'],
+      ['Belinda', 29, 'Dar es Salaam', 'Ubungo, Dar es Salaam', '255741417990', 5, 1, 'Model & Host', ['Video Call', 'Kukutana'], true, true, true, 0, 'GOLD / VIP (TSh 33,000/Mwezi)', 'Mchangamfu, mpole na napenda ukarimu safi Ubungo Dar es Salaam.', '#831843', '#1f1d24', '#e11d48', 'offshoulder', 'bun'],
+      ['Cutepie', 26, 'Dar es Salaam', 'Kijitonyama, Dar es Salaam', '255686407328', 5, 1, 'Lifestyle Host', ['Video Call', 'Kukutana'], true, true, true, 0, 'SILVER (TSh 25,000/Mwezi)', 'Nipo Kijitonyama Dar es Salaam, napenda mazungumzo mazuri.', '#9d174d', '#18181b', '#f59e0b', 'strap', 'long'],
+      ['Neema', 24, 'Arusha', 'Sakina, Arusha', '255754310912', 3, 1, 'Hostess', ['Video Call', 'Kukutana'], false, true, false, 0, 'BRONZE (TSh 15,000/Mwezi)', 'Mrembo wa Arusha, mwenye ukarimu na tabasamu.', '#0f766e', '#18181b', '#10b981', 'offshoulder', 'short'],
+      ['Salma', 23, 'Mjini Magharibi', 'Stone Town, Zanzibar', '255777412098', 2, 0, 'Lifestyle Host', ['Video Call', 'Kukutana'], false, false, false, 0, 'BRONZE (TSh 15,000/Mwezi)', 'Mrembo wa Zanzibar (Mjini Magharibi), napenda utulivu.', '#b45309', '#18181b', '#f97316', 'strap', 'bun'],
+      ['Vanessa', 25, 'Dar es Salaam', 'Masaki, Dar es Salaam', '255754820114', 6, 1, 'VIP Companion', ['Video Call', 'Kukutana'], true, true, false, 0, 'GOLD / VIP (TSh 33,000/Mwezi)', 'Mrembo wa Masaki Dar es Salaam, napenda kampani safi.', '#be185d', '#111827', '#fb7185', 'offshoulder', 'long'],
+      ['Halima', 22, 'Mwanza', 'Nyamagana, Mwanza', '255762903411', 4, 0, 'Stylist', ['Video Call', 'Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Nipo Mwanza mjini, mchangamfu na ninayejali muda.', '#1d4ed8', '#0f172a', '#60a5fa', 'strap', 'short'],
+      ['Rehema', 27, 'Dodoma', 'Area D, Dodoma', '255713558920', 3, 1, 'Host', ['Video Call', 'Kukutana'], false, false, false, 0, 'BRONZE (TSh 15,000/Mwezi)', 'Nipo Dodoma, napenda mazungumzo ya wazi na heshima.', '#7e22ce', '#18181b', '#c084fc', 'offshoulder', 'bun'],
+      ['Aisha', 24, 'Mbeya', 'Forest, Mbeya', '255748112904', 5, 0, 'Model', ['Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Mrembo wa Mbeya, mwenye tabasamu la kuvutia.', '#047857', '#090d16', '#34d399', 'strap', 'long'],
+      ['Mariam', 26, 'Morogoro', 'Msamvu, Morogoro', '255655789321', 3, 1, 'Content Creator', ['Video Call', 'Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Nipo Morogoro, napenda ukarimu na story nzuri.', '#c2410c', '#18181b', '#fb923c', 'offshoulder', 'short'],
+      ['Shamim', 26, 'Kaskazini Unguja', 'Nungwi, Zanzibar', '255777410982', 4, 1, 'Beach Host', ['Video Call', 'Kukutana'], true, true, false, 0, 'GOLD / VIP (TSh 33,000/Mwezi)', 'Nipo Nungwi Zanzibar, napenda ufukwe na muda mzuri.', '#d97706', '#18181b', '#fbbf24', 'offshoulder', 'bun'],
+      ['Zuhura', 24, 'Kilimanjaro', 'Moshi Mjini, Kilimanjaro', '255755119023', 4, 1, 'Hostess', ['Video Call', 'Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Mrembo wa Moshi Kilimanjaro, napenda mazungumzo mazuri.', '#0369a1', '#0f172a', '#38bdf8', 'strap', 'long'],
+      ['Fatma', 25, 'Tanga', 'Ngamiani, Tanga', '255718442910', 3, 0, 'Lifestyle Host', ['Kukutana'], false, false, false, 0, 'BRONZE (TSh 15,000/Mwezi)', 'Nipo Tanga mjini, mkarimu na ninayependa kampani safi.', '#be123c', '#18181b', '#f43f5e', 'offshoulder', 'short'],
+      ['Grace', 23, 'Iringa', 'Gangilonga, Iringa', '255764889120', 4, 1, 'Model', ['Video Call', 'Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Mrembo wa Iringa, mchangamfu na mpenda utulivu.', '#4338ca', '#111827', '#818cf8', 'strap', 'bun'],
+      ['Nasra', 27, 'Kigoma', 'Ujiji, Kigoma', '255784552019', 3, 0, 'Host', ['Video Call', 'Kukutana'], false, false, false, 0, 'BRONZE (TSh 15,000/Mwezi)', 'Nipo Kigoma, napenda mazungumzo ya wazi na heshima.', '#b91c1c', '#18181b', '#fb7185', 'offshoulder', 'long'],
+      ['Husna', 22, 'Mtwara', 'Shangani, Mtwara', '255712664098', 4, 1, 'Content Host', ['Video Call', 'Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Mrembo wa Kusini (Mtwara), mwenye tabasamu tamu.', '#0f766e', '#090d16', '#2dd4bf', 'strap', 'short'],
+      ['Irene', 26, 'Shinyanga', 'Kambarage, Shinyanga', '255759330182', 3, 0, 'Stylist', ['Kukutana'], false, false, false, 0, 'BRONZE (TSh 15,000/Mwezi)', 'Nipo Shinyanga, napenda ukarimu na picha nzuri.', '#a21caf', '#18181b', '#e879f9', 'offshoulder', 'bun'],
+      ['Diana', 24, 'Tabora', 'Cheyo, Tabora', '255768901234', 4, 1, 'Lifestyle Host', ['Video Call', 'Kukutana'], false, true, false, 0, 'SILVER (TSh 25,000/Mwezi)', 'Nipo Tabora, mchangamfu na ninayejali muda.', '#b45309', '#18181b', '#facc15', 'strap', 'long'],
+      ['Mwajuma', 25, 'Pwani', 'Kibaha, Pwani', '255719883402', 5, 1, 'VIP Host', ['Video Call', 'Kukutana'], true, true, false, 0, 'GOLD / VIP (TSh 33,000/Mwezi)', 'Nipo Kibaha Pwani, karibu kwa mazungumzo mazuri.', '#9d174d', '#111827', '#f472b6', 'offshoulder', 'short']
+    ];
+
+    const seedProfiles = rawModels.map(([name, age, region, area, phone, photoCount, videoCount, job, services, firstPriority, verified, paid, boostCount, packageType, bio, c1, c2, dressColor, poseStyle, hairStyle], idx) => {
+      const mainPhoto = makePortraitPng(c1, c2, dressColor, poseStyle, hairStyle);
+      const altPhoto1 = makePortraitPng(c2, c1, dressColor, poseStyle === 'offshoulder' ? 'strap' : 'offshoulder', hairStyle === 'long' ? 'bun' : 'long');
+      const altPhoto2 = makePortraitPng('#18181b', c1, '#f43f5e', poseStyle, 'short');
+      return {
+        id: `seed-${idx + 1}`,
+        name,
+        birthYear: String(CURRENT_YEAR - age),
+        age: String(age),
+        gender: 'Female',
+        region,
+        area,
+        phone,
+        photoCount,
+        videoCount,
+        packageType,
+        job,
+        hobby: 'Muziki, Kusafiri & Mitindo',
+        style: dressColor,
+        services,
+        wantsFirstPriority: firstPriority,
+        firstPriority,
+        wantsVerified: verified,
+        verified,
+        boostCount,
+        likesCount: 12 + ((idx * 7) % 35),
+        banned: false,
+        createdAt: nowTs,
+        bio,
+        photo: mainPhoto,
+        gallery: [mainPhoto, altPhoto1, altPhoto2],
+        video: '',
+        status: 'approved',
+        paid,
+        isAd: firstPriority,
+        hasVideoAccess: true
+      };
+    });
+
+    function openDrawer() { document.getElementById('menuDrawerBackdrop').classList.add('open'); }
+    function closeDrawer() { document.getElementById('menuDrawerBackdrop').classList.remove('open'); }
+    function toggleRegionsPanel() {
+      const p = document.getElementById('regionsPanel');
+      p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function populateRegionSelect() {
+      const sel = document.getElementById('pRegion');
+      if (!sel) return;
+      const currentVal = sel.value;
+      const opts = ['<option value="">-- Chagua Mkoa --</option>'];
+      MAINLAND_REGIONS.forEach((r) => opts.push(`<option value="${r}">${r} (Bara)</option>`));
+      ZANZIBAR_REGIONS.forEach((r) => opts.push(`<option value="${r}">${r} (Zanzibar)</option>`));
+      sel.innerHTML = opts.join('');
+      if (currentVal) sel.value = currentVal;
+    }
+
+    function selectPackageForJoin(pkgName, wantVip, wantBlue) {
+      closeModal('paymentSeparateModal');
+      document.getElementById('pPackage').value = pkgName.startsWith('GOLD') ? 'GOLD / VIP (TSh 33,000/Mwezi)' : (pkgName.startsWith('SILVER') ? 'SILVER (TSh 25,000/Mwezi)' : 'BRONZE (TSh 15,000/Mwezi)');
+      document.getElementById('pWantsFirstPriority').checked = Boolean(wantVip);
+      document.getElementById('pWantsVerified').checked = Boolean(wantBlue);
+      openModal('registerModal');
+    }
+
+    function applyLanguage(lang) {
+      const rtl = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+      const sel = document.getElementById('langSelect');
+      const topSel = document.getElementById('topLangSelect');
+      if (sel) sel.value = lang;
+      if (topSel) topSel.value = lang;
+
+      const labels = {
+        sw: { post: '+ Jiunge / Tangazo', admin: 'Admin', all: 'Wote', prio: '★ VIP / Gold', ver: '✓ Bluetick', boost: '🚀 Waliopewa Buti', vid: 'Video Call', meet: 'Kukutana', liked: '♥ Niliowapenda', title: 'DirectBinti.com — Warembo, Vifurushi, Bluetick, Buti & Mikoa Yote', joinBtn: '+ Jiunge (Wiki 1 Bure)' },
+        en: { post: '+ Join / Post Ad', admin: 'Admin', all: 'All', prio: '★ VIP / Gold', ver: '✓ Bluetick', boost: '🚀 Boosted', vid: 'Video Call', meet: 'Meetup', liked: '♥ Liked', title: 'DirectBinti.com — Beauties, Packages, Bluetick, Boost & All Regions', joinBtn: '+ Join (1 Week Free)' },
+        fr: { post: '+ Rejoindre', admin: 'Admin', all: 'Tous', prio: '★ VIP', ver: '✓ Badge Bleu', boost: '🚀 Boostés', vid: 'Appel Vidéo', meet: 'Rencontre', liked: '♥ Aimés', title: 'DirectBinti.com — Profils, Forfaits, Badge Bleu & Boost', joinBtn: '+ Rejoindre (1 Semaine Libre)' },
+        es: { post: '+ Unirse', admin: 'Admin', all: 'Todos', prio: '★ VIP', ver: '✓ Verificado', boost: '🚀 Impulsados', vid: 'Videollamada', meet: 'Encuentro', liked: '♥ Me Gusta', title: 'DirectBinti.com — Perfiles, Planes, Verificado y Boost', joinBtn: '+ Unirse (1 Semana Gratis)' },
+        ar: { post: '+ انضم / إعلان', admin: 'إدارة', all: 'الكل', prio: '★ VIP', ver: '✓ موثق', boost: '🚀 معزز', vid: 'فيديو', meet: 'لقاء', liked: '♥ المفضلة', title: 'DirectBinti.com — ملفات تعريف، باقات، موثق وبوست', joinBtn: '+ انضم (أسبوع مجاني)' },
+        pt: { post: '+ Entrar', admin: 'Admin', all: 'Todos', prio: '★ VIP', ver: '✓ Azul', boost: '🚀 Impulsionados', vid: 'Chamada Vídeo', meet: 'Encontro', liked: '♥ Curtidos', title: 'DirectBinti.com — Perfis, Planos, Selo Azul e Boost', joinBtn: '+ Entrar (1 Semana Grátis)' },
+        zh: { post: '+ 加入 / 发布', admin: '管理', all: '全部', prio: '★ VIP', ver: '✓ 蓝标', boost: '🚀 助推', vid: '视频通话', meet: '见面', liked: '♥ 已喜欢', title: 'DirectBinti.com — 美女资料、套餐、蓝标与助推', joinBtn: '+ 加入（免费1周）' },
+        de: { post: '+ Mitmachen', admin: 'Admin', all: 'Alle', prio: '★ VIP', ver: '✓ Blauer Haken', boost: '🚀 Geboostet', vid: 'Videoanruf', meet: 'Treffen', liked: '♥ Gelikt', title: 'DirectBinti.com — Profile, Pakete, Blauer Haken & Boost', joinBtn: '+ Mitmachen (1 Woche Gratis)' }
+      }[lang] || { post: '+ Jiunge / Tangazo', admin: 'Admin', all: 'Wote', prio: '★ VIP / Gold', ver: '✓ Bluetick', boost: '🚀 Waliopewa Buti', vid: 'Video Call', meet: 'Kukutana', liked: '♥ Niliowapenda', title: 'DirectBinti.com — Warembo, Vifurushi, Bluetick, Buti & Mikoa Yote', joinBtn: '+ Jiunge (Wiki 1 Bure)' };
+
+      document.getElementById('tBtnPostAd').textContent = labels.post;
+      document.getElementById('tBtnAdminTop').textContent = labels.admin;
+      document.getElementById('tFAll').textContent = labels.all;
+      document.getElementById('tFPriority').textContent = labels.prio;
+      document.getElementById('tFVerified').textContent = labels.ver;
+      document.getElementById('tFBoosted').textContent = labels.boost;
+      document.getElementById('tFVideoCall').textContent = labels.vid;
+      document.getElementById('tFMeetup').textContent = labels.meet;
+      document.getElementById('tFLiked').textContent = labels.liked;
+      document.getElementById('tBannerTitle').textContent = labels.title;
+      document.getElementById('tBannerBtn').textContent = labels.joinBtn;
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem(LANG_KEY, lang);
+      applyLanguage(lang);
+    }
+
+    // Front page inaendelea kuonyesha wadada kwa Wiki 1 Bure kama kawaida isipokuwa kama Admin amefungia (banned)
+    function isAccountAutoLocked(p) {
+      return Boolean(p.banned);
+    }
+
+    function getTrialDaysLeft(p) {
+      if (p.paid) return 'Amelipa Pesa • Active';
+      const created = p.createdAt || Date.now();
+      const left = Math.ceil(TRIAL_DAYS - ((Date.now() - created) / DAY_MS));
+      return left > 0 ? `Wiki 1 Bure: Siku ${left} zimebaki` : 'Wiki 1 Bure (Inaendelea)';
+    }
+
+    function loadAdminCfg() {
+      try {
+        const raw = localStorage.getItem(ADMIN_CFG_KEY);
+        const merged = raw ? { ...defaultAdminCfg, ...JSON.parse(raw) } : { ...defaultAdminCfg };
+        if (!merged.password || !String(merged.password).trim()) {
+          merged.password = '1234';
+        }
+        return merged;
+      } catch {
+        return { ...defaultAdminCfg };
+      }
+    }
+
+    function saveAdminCfg(cfg) {
+      localStorage.setItem(ADMIN_CFG_KEY, JSON.stringify(cfg));
+      applyAdminAndLogoUI();
+    }
+
+    function openAdminDashboard() {
+      const cfg = loadAdminCfg();
+      closeModal('adminLoginModal');
+      document.getElementById('adminPersonalNameInput').value = cfg.name || 'Admin Mkuu';
+      document.getElementById('adminContactPhone').value = cfg.phone1 || '0699493579';
+      document.getElementById('adminContactPhone2').value = cfg.phone2 || '0724789873';
+      document.getElementById('adminPersonalNotesInput').value = cfg.personalNotes || '';
+      const passHint = document.getElementById('currentAdminPassHint');
+      if (passHint) passHint.textContent = cfg.password || '1234';
+      renderSubAdmins();
+      renderAdminMessages();
+      renderAdmin();
+      openModal('adminModal');
+    }
+
+    function quickLeaderEnter() {
+      document.getElementById('loginAdminPassword').value = '';
+      openAdminDashboard();
+    }
+
+    function applyAdminAndLogoUI() {
+      const cfg = loadAdminCfg();
+      const waDigits = cleanPhone(cfg.phone1 || '0699493579');
+      const telNum = (cfg.phone1 || '0699493579').trim();
+
+      const customLogoEl = document.getElementById('customLogoUploadImg');
+      const defaultSvgEl = document.getElementById('defaultLogoSvg');
+      if (cfg.logoCustom) {
+        customLogoEl.src = cfg.logoCustom;
+        customLogoEl.style.display = 'block';
+        defaultSvgEl.style.display = 'none';
+      } else {
+        customLogoEl.style.display = 'none';
+        defaultSvgEl.style.display = 'block';
+      }
+
+      const box = document.getElementById('adminDirectContactBox');
+      if (box) {
+        box.innerHTML = `Namba: <strong>${cfg.phone1 || '-'}</strong> (SARAH CHARLO — AIRTEL MONEY)${cfg.phone2 ? ' / <strong>' + cfg.phone2 + '</strong> (LOVENESS FUNDI — M-MPESA)' : ''}`;
+      }
+      const waBtn = document.getElementById('adminWaDirectBtn');
+      const callBtn = document.getElementById('adminCallDirectBtn');
+      if (waBtn && waDigits) waBtn.href = `https://wa.me/${waDigits}`;
+      if (callBtn && telNum) callBtn.href = `tel:${telNum}`;
+
+      const contactAdminPhoto = document.getElementById('contactModalAdminPhoto');
+      const contactAdminFallback = document.getElementById('contactModalAdminFallback');
+      const personalAdminPreview = document.getElementById('adminPersonalPreview');
+
+      if (cfg.photo) {
+        if (contactAdminPhoto) {
+          contactAdminPhoto.src = cfg.photo;
+          contactAdminPhoto.style.display = 'block';
+        }
+        if (contactAdminFallback) contactAdminFallback.style.display = 'none';
+        if (personalAdminPreview) {
+          personalAdminPreview.src = cfg.photo;
+          personalAdminPreview.style.display = 'block';
+        }
+      } else {
+        if (contactAdminPhoto) contactAdminPhoto.style.display = 'none';
+        if (contactAdminFallback) contactAdminFallback.style.display = 'flex';
+        if (personalAdminPreview) personalAdminPreview.style.display = 'none';
+      }
+
+      const nameDisp = document.getElementById('adminPersonalNameDisplay');
+      if (nameDisp) nameDisp.textContent = cfg.name || 'Admin Mkuu';
+    }
+
+    function submitAdminLogin(e) {
+      e.preventDefault();
+      const entered = document.getElementById('loginAdminPassword').value.trim();
+      const cfg = loadAdminCfg();
+      const mainPass = String(cfg.password || '1234').trim();
+      const allowedPasswords = ['1234', mainPass, ...(cfg.subAdmins || []).map((s) => String(s.pass || '').trim())];
+      if (allowedPasswords.includes(entered)) {
+        document.getElementById('loginAdminPassword').value = '';
+        openAdminDashboard();
+      } else {
+        alert('Password ya Admin si sahihi. Jaribu 1234 au password uliyoweka.');
+      }
+    }
+
+    function saveAdminPersonalProfile() {
+      const cfg = loadAdminCfg();
+      cfg.name = document.getElementById('adminPersonalNameInput').value.trim() || 'Admin Mkuu';
+      cfg.phone1 = document.getElementById('adminContactPhone').value.trim() || '0699493579';
+      cfg.phone2 = document.getElementById('adminContactPhone2').value.trim() || '0724789873';
+      cfg.personalNotes = document.getElementById('adminPersonalNotesInput').value;
+      saveAdminCfg(cfg);
+      alert('Profile yako binafsi na namba za mawasiliano zimehifadhiwa.');
+    }
+
+    function changeAdminPassword() {
+      const nextPass = document.getElementById('newAdminPasswordInput').value.trim();
+      if (!nextPass || nextPass.length < 2) {
+        alert('Weka password mpya.');
+        return;
+      }
+      const cfg = loadAdminCfg();
+      cfg.password = nextPass;
+      saveAdminCfg(cfg);
+      document.getElementById('newAdminPasswordInput').value = '';
+      const passHint = document.getElementById('currentAdminPassHint');
+      if (passHint) passHint.textContent = nextPass;
+      alert('Password ya Admin imebadilishwa.');
+    }
+
+    function updateAdminPhoto(file) {
+      if (!file) return;
+      readFileAsDataUrl(file).then((dataUrl) => {
+        const cfg = loadAdminCfg();
+        cfg.photo = dataUrl;
+        saveAdminCfg(cfg);
+        alert('Picha ya Admin imesasishwa.');
+      });
+    }
+
+    function updateSiteLogo(file) {
+      if (!file) return;
+      readFileAsDataUrl(file).then((dataUrl) => {
+        const cfg = loadAdminCfg();
+        cfg.logoCustom = dataUrl;
+        saveAdminCfg(cfg);
+        alert('Picha ya logo ya juu imesasishwa.');
+      });
+    }
+
+    function resetSiteLogo() {
+      const cfg = loadAdminCfg();
+      cfg.logoCustom = '';
+      saveAdminCfg(cfg);
+      alert('Logo asili ya DirectBinti.com imerejeshwa.');
+    }
+
+    function addSubAdmin() {
+      const name = document.getElementById('subAdminName').value.trim();
+      const pass = document.getElementById('subAdminPass').value.trim();
+      if (!name || !pass) {
+        alert('Weka jina na password/PIN ya Admin msaidizi.');
+        return;
+      }
+      const cfg = loadAdminCfg();
+      cfg.subAdmins = [...(cfg.subAdmins || []), { id: 'adm-' + Date.now(), name, pass }];
+      saveAdminCfg(cfg);
+      document.getElementById('subAdminName').value = '';
+      document.getElementById('subAdminPass').value = '';
+      renderSubAdmins();
+      alert('Admin mpya ameongezwa.');
+    }
+
+    function removeSubAdmin(id) {
+      const cfg = loadAdminCfg();
+      cfg.subAdmins = (cfg.subAdmins || []).filter((a) => a.id !== id);
+      saveAdminCfg(cfg);
+      renderSubAdmins();
+    }
+
+    function renderSubAdmins() {
+      const box = document.getElementById('subAdminsList');
+      const cfg = loadAdminCfg();
+      const list = cfg.subAdmins || [];
+      if (!list.length) {
+        box.innerHTML = '<div class="muted">Hakuna Maadmin wasaidizi walioongezwa bado.</div>';
+        return;
+      }
+      box.innerHTML = list.map((a) => `
+        <div class="admin-item-top" style="background:var(--card); padding:8px 10px; border-radius:8px; margin-bottom:6px;">
+          <div><strong>${a.name}</strong> — <span class="muted">PIN/Pass: ${a.pass}</span></div>
+          <button class="small danger" onclick="removeSubAdmin('${a.id}')">Ondoa</button>
+        </div>
+      `).join('');
+    }
+
+    function validateVideoFile(input) {
+      const statusEl = document.getElementById('videoStatusText');
+      validVideoFile = null;
+      const file = input.files && input.files[0];
+      if (!file) {
+        statusEl.textContent = 'Urefu wa juu unaoruhusiwa: sekunde 30.';
+        return;
+      }
+      const tempVideo = document.createElement('video');
+      tempVideo.preload = 'metadata';
+      const url = URL.createObjectURL(file);
+      tempVideo.onloadedmetadata = () => {
+        URL.revokeObjectURL(url);
+        const secs = tempVideo.duration || 0;
+        if (secs > MAX_VIDEO_SECONDS) {
+          input.value = '';
+          validVideoFile = null;
+          statusEl.innerHTML = `<span style="color:#fca5a5;">Video imekataliwa: ina sekunde ${Math.round(secs)} (zaidi ya sekunde 30).</span>`;
+          alert(`Video imekataliwa! Urefu wake ni sekunde ${Math.round(secs)}, wakati mwisho wa video ni sekunde 30 tu.`);
+        } else {
+          validVideoFile = file;
+          statusEl.innerHTML = `<span style="color:#6ee7b7;">Video imekubaliwa: urefu ni sekunde ${Math.round(secs)} (≤30s).</span>`;
+        }
+      };
+      tempVideo.onerror = () => {
+        URL.revokeObjectURL(url);
+        input.value = '';
+        validVideoFile = null;
+        statusEl.textContent = 'Imeshindikana kusoma video (max sekunde 30).';
+      };
+      tempVideo.src = url;
+    }
+
+    function renderRegionButtons() {
+      const mainlandBox = document.getElementById('mainlandRegionButtonsBox');
+      const zanzibarBox = document.getElementById('zanzibarRegionButtonsBox');
+      if (!mainlandBox || !zanzibarBox) return;
+
+      const allActive = selectedRegions.length === 0;
+      const allBtn = `<button type="button" class="reg-pill ${allActive ? 'active' : ''}" onclick="clearRegions()">Mikoa Yote</button>`;
+
+      mainlandBox.innerHTML = allBtn + MAINLAND_REGIONS.map((r) => {
+        const active = selectedRegions.includes(r);
+        return `<button type="button" class="reg-pill ${active ? 'active' : ''}" onclick="toggleRegion('${r}')">${r}</button>`;
+      }).join('');
+
+      zanzibarBox.innerHTML = ZANZIBAR_REGIONS.map((r) => {
+        const active = selectedRegions.includes(r);
+        return `<button type="button" class="reg-pill ${active ? 'active' : ''}" onclick="toggleRegion('${r}')">${r}</button>`;
+      }).join('');
+    }
+
+    function clearRegions() {
+      selectedRegions = [];
+      renderRegionButtons();
+      renderProfiles();
+    }
+
+    function toggleRegion(reg) {
+      const idx = selectedRegions.indexOf(reg);
+      if (idx >= 0) selectedRegions.splice(idx, 1);
+      else selectedRegions.push(reg);
+      renderRegionButtons();
+      renderProfiles();
+    }
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(ADMIN_MSGS_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMessages(msgs) {
+      localStorage.setItem(ADMIN_MSGS_KEY, JSON.stringify(msgs));
+    }
+
+    function sendMessageToAdmin(e) {
+      e.preventDefault();
+      const msgs = loadMessages();
+      msgs.unshift({
+        id: 'm-' + Date.now(),
+        sender: document.getElementById('mSender').value.trim(),
+        phone: document.getElementById('mPhone').value.trim(),
+        topic: document.getElementById('mTopic').value,
+        text: document.getElementById('mText').value.trim(),
+        time: new Date().toLocaleString()
+      });
+      saveMessages(msgs);
+      document.getElementById('adminMsgForm').reset();
+      closeModal('messageAdminModal');
+      alert('Ujumbe wako umetumwa kwa Admin.');
+    }
+
+    function loadGirlChats() {
+      try {
+        const raw = localStorage.getItem(GIRL_CHATS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveGirlChats(chats) {
+      localStorage.setItem(GIRL_CHATS_KEY, JSON.stringify(chats));
+    }
+
+    function sendGirlMessage(e, girlId, girlName, girlPhone) {
+      e.preventDefault();
+      const senderInput = document.getElementById('chatSenderName');
+      const textInput = document.getElementById('chatMsgInput');
+      const sendToWa = document.getElementById('chatSendWhatsappCheck').checked;
+      const sender = (senderInput.value || 'Mteja').trim();
+      const msgText = (textInput.value || '').trim();
+      if (!msgText) return;
+
+      const chats = loadGirlChats();
+      const thread = chats[girlId] || [];
+      thread.push({
+        from: 'me',
+        sender,
+        text: msgText,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      chats[girlId] = thread;
+      saveGirlChats(chats);
+
+      textInput.value = '';
+      openProfileDetail(girlId, activeGalleryIdx);
+
+      if (sendToWa && girlPhone) {
+        const waDigits = cleanPhone(girlPhone);
+        const fullMsg = encodeURIComponent(`Habari ${girlName}, mimi ni ${sender} (DirectBinti.com): ${msgText}`);
+        window.open(`https://wa.me/${waDigits}?text=${fullMsg}`, '_blank', 'noopener');
+      }
+    }
+
+    function loadLikes() {
+      try {
+        const raw = localStorage.getItem(LIKES_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function toggleLike(id) {
+      const likes = loadLikes();
+      const idx = likes.indexOf(id);
+      const added = idx < 0;
+      if (added) likes.push(id);
+      else likes.splice(idx, 1);
+      localStorage.setItem(LIKES_KEY, JSON.stringify(likes));
+
+      const list = loadProfiles().map((item) => {
+        if (item.id !== id) return item;
+        const curr = Number(item.likesCount || 0);
+        return { ...item, likesCount: Math.max(0, curr + (added ? 1 : -1)) };
+      });
+      saveProfiles(list);
+      renderProfiles();
+    }
+
+    function giveBoostToGirl(id) {
+      const list = loadProfiles().map((item) => {
+        if (item.id !== id) return item;
+        return { ...item, boostCount: Number(item.boostCount || 0) + 1 };
+      });
+      saveProfiles(list);
+      renderProfiles();
+      if (document.getElementById('adminModal').classList.contains('open')) {
+        renderAdmin();
+      }
+    }
+
+    function syncAgeFromBirthYear() {
+      const by = parseInt(document.getElementById('pBirthYear').value, 10);
+      if (!Number.isNaN(by) && by > 1920 && by <= CURRENT_YEAR) {
+        document.getElementById('pAge').value = CURRENT_YEAR - by;
+      }
+    }
+
+    function loadProfiles() {
+      const raw = localStorage.getItem(PROFILES_KEY);
+      if (!raw) {
+        localStorage.setItem(PROFILES_KEY, JSON.stringify(seedProfiles));
+        return [...seedProfiles];
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...seedProfiles];
+      } catch {
+        return [...seedProfiles];
+      }
+    }
+
+    function saveProfiles(list) {
+      localStorage.setItem(PROFILES_KEY, JSON.stringify(list));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function setFilter(f, btnEl) {
+      currentFilter = f;
+      document.querySelectorAll('.quick-strip .chip-btn').forEach((b) => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      renderProfiles();
+    }
+
+    function setAdminTab(tab, btnEl) {
+      adminFilterTab = tab;
+      ['admTabAll', 'admTabPaid', 'admTabBoosted', 'admTabBlue'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+      if (btnEl) btnEl.classList.add('active');
+      renderAdmin();
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result || '');
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+
+      const birthYearVal = parseInt(document.getElementById('pBirthYear').value, 10);
+      const ageVal = parseInt(document.getElementById('pAge').value, 10);
+      const confirmed18 = document.getElementById('pConfirm18').checked;
+
+      if (Number.isNaN(ageVal) || ageVal < 18 || (!Number.isNaN(birthYearVal) && (CURRENT_YEAR - birthYearVal) < 18) || !confirmed18) {
+        alert('Usajili ni kuanzia miaka 18+ pekee na unahitaji uthibitisho wa maadili na 18+.');
+        return;
+      }
+
+      const photoFile = document.getElementById('pPhoto').files[0];
+      const videoFile = validVideoFile || document.getElementById('pVideo').files[0];
+
+      const nameVal = document.getElementById('pName').value.trim();
+      const regionVal = document.getElementById('pRegion').value || 'Dar es Salaam';
+      const areaVal = document.getElementById('pArea').value.trim() || `${regionVal}, Tanzania`;
+      const uploadedPhoto = await readFileAsDataUrl(photoFile);
+      const photoData = uploadedPhoto || makePortraitPng('#701a75', '#18181b', '#e11d48', 'offshoulder', 'long');
+      const videoData = await readFileAsDataUrl(videoFile);
+
+      const services = [];
+      if (document.getElementById('srvVideoCall').checked) services.push('Video Call');
+      if (document.getElementById('srvMeetup').checked) services.push('Kukutana');
+
+      const wantsBoost = document.getElementById('pWantsBoost').checked;
+
+      const item = {
+        id: 'p-' + Date.now(),
+        name: nameVal,
+        birthYear: Number.isNaN(birthYearVal) ? '' : String(birthYearVal),
+        age: String(ageVal),
+        gender: document.getElementById('pGender').value,
+        region: regionVal,
+        area: areaVal,
+        phone: document.getElementById('pPhone').value.trim(),
+        photoCount: 1,
+        videoCount: videoData ? 1 : 0,
+        packageType: document.getElementById('pPackage').value,
+        job: document.getElementById('pJob').value.trim(),
+        hobby: document.getElementById('pHobby').value.trim(),
+        style: document.getElementById('pStyle').value.trim(),
+        services,
+        wantsFirstPriority: document.getElementById('pWantsFirstPriority').checked,
+        firstPriority: document.getElementById('pWantsFirstPriority').checked,
+        wantsVerified: document.getElementById('pWantsVerified').checked,
+        verified: false,
+        boostCount: wantsBoost ? 1 : 0,
+        likesCount: 1,
+        banned: false,
+        createdAt: Date.now(),
+        bio: document.getElementById('pBio').value.trim(),
+        photo: photoData,
+        gallery: [photoData],
+        video: videoData,
+        status: 'approved',
+        paid: false,
+        isAd: false,
+        hasVideoAccess: true
+      };
+
+      const list = loadProfiles();
+      list.unshift(item);
+      saveProfiles(list);
+
+      document.getElementById('profileForm').reset();
+      validVideoFile = null;
+      document.getElementById('videoStatusText').textContent = 'Urefu wa juu unaoruhusiwa: sekunde 30.';
+      closeModal('registerModal');
+      renderProfiles();
+      alert('Umejiunga kwa Wiki 1 (Siku 7) Bure kama kawaida na wasifu wako umeanza kuonekana mbele!');
+    }
+
+    function cleanPhone(phone) {
+      const digits = (phone || '').replace(/\D/g, '');
+      if (digits.startsWith('0') && digits.length === 10) return '255' + digits.slice(1);
+      return digits;
+    }
+
+    function openProfileDetail(id, galleryIdx = 0) {
+      const p = loadProfiles().find((item) => item.id === id);
+      if (!p) return;
+      activeDetailId = id;
+      activeGalleryIdx = galleryIdx;
+
+      const likes = loadLikes();
+      const isLiked = likes.includes(p.id);
+      const waNum = cleanPhone(p.phone);
+      const locationText = p.area || p.region || 'Tanzania';
+      const photos = (p.gallery && p.gallery.length)
+        ? p.gallery
+        : [p.photo || makePortraitPng('#831843', '#18181b', '#e11d48', 'offshoulder', 'long')];
+      const activeImg = photos[galleryIdx] || photos[0];
+
+      const detailParts = [
+        p.packageType ? `Kifurushi: ${p.packageType}` : '',
+        p.boostCount ? `Buti: ${p.boostCount}` : '',
+        p.job ? `Kazi: ${p.job}` : '',
+        p.hobby ? `Hobi: ${p.hobby}` : '',
+        p.style ? `Mtindo: ${p.style}` : '',
+        (p.services && p.services.length) ? `Huduma: ${p.services.join(', ')}` : ''
+      ].filter(Boolean);
+
+      const chats = loadGirlChats()[p.id] || [];
+      const threadHtml = chats.length
+        ? chats.map((c) => `
+            <div class="chat-bubble me">
+              <div><strong>${c.sender}</strong> <span class="muted">• ${c.time}</span></div>
+              <div>${c.text}</div>
+            </div>
+          `).join('')
+        : `<div class="muted">Tuma meseji ya kwanza kwa ${p.name} hapa chini au kupitia WhatsApp.</div>`;
+
+      document.getElementById('detailModalTitle').innerHTML = `${p.name}${p.age ? ', ' + p.age + 'y' : ''} ${p.verified ? '<span class="badge-blue">✓ Bluetick</span>' : ''} ${p.boostCount ? '<span class="badge-pkg">🚀 Buti x' + p.boostCount + '</span>' : ''}`;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div style="border-radius:14px;overflow:hidden;background:#0b0c0e;">
+          <img src="${activeImg}" alt="${p.name}" style="width:100%;max-height:360px;object-fit:cover;object-position:center 18%;display:block;" />
+        </div>
+
+        ${photos.length > 1 ? `
+          <div class="gallery-strip">
+            ${photos.map((src, idx) => `
+              <img src="${src}" alt="${p.name} ${idx + 1}" class="gallery-thumb ${idx === galleryIdx ? 'active' : ''}" onclick="openProfileDetail('${p.id}', ${idx})" />
+            `).join('')}
+          </div>
+        ` : ''}
+
+        ${(p.hasVideoAccess && p.video) ? `
+          <div style="margin-top:10px;">
+            <div class="muted" style="margin-bottom:4px;">Video ya ${p.name} (≤30s):</div>
+            <video src="${p.video}" controls playsinline style="width:100%;max-height:260px;border-radius:12px;background:#000;display:block;"></video>
+          </div>
+        ` : ''}
+
+        <div class="muted" style="margin-top:10px;">📍 ${locationText} • 📞 <strong>${p.phone || '-'}</strong> • ♥ ${p.likesCount || 0} Likes</div>
+        ${p.bio ? `<p style="margin:6px 0 6px;font-size:0.9rem;">${p.bio}</p>` : ''}
+        ${detailParts.length ? `<div class="muted" style="margin-bottom:10px;">${detailParts.join(' • ')}</div>` : ''}
+
+        <div class="actions">
+          <a class="btn-link primary" href="tel:${p.phone}">📞 Piga ${p.phone}</a>
+          ${waNum ? `<a class="btn-link ok" target="_blank" rel="noopener" href="https://wa.me/${waNum}">WhatsApp Moja Kwa Moja</a>` : ''}
+          <button class="small ${isLiked ? 'ok' : ''}" onclick="toggleLike('${p.id}'); openProfileDetail('${p.id}', ${galleryIdx});">${isLiked ? '♥ Nimependa' : '♡ Like'} (${p.likesCount || 0})</button>
+          <button class="small boost" onclick="giveBoostToGirl('${p.id}'); openProfileDetail('${p.id}', ${galleryIdx});">🚀 Mpe Buti (${p.boostCount || 0})</button>
+        </div>
+
+        <div class="chat-box">
+          <div style="font-weight:800;font-size:0.88rem;margin-bottom:6px;">💬 Uwanja wa Meseji — Tuma Meseji Kwa ${p.name}</div>
+          <div class="chat-thread">${threadHtml}</div>
+          <form onsubmit="sendGirlMessage(event, '${p.id}', '${p.name}', '${p.phone}')">
+            <div class="field">
+              <input type="text" id="chatSenderName" placeholder="Jina lako (hiari, mfano: Musa)" />
+            </div>
+            <div class="field">
+              <textarea id="chatMsgInput" rows="2" required placeholder="Andika meseji yako kwenda kwa ${p.name}..."></textarea>
+            </div>
+            <div class="field">
+              <div class="checks">
+                <label><input type="checkbox" id="chatSendWhatsappCheck" checked /> Fungua pia WhatsApp ya ${p.name} na meseji hii</label>
+              </div>
+            </div>
+            <button type="submit" class="primary small">Tuma Meseji</button>
+          </form>
+        </div>
+      `;
+      openModal('detailModal');
+    }
+
+    function renderProfiles() {
+      const grid = document.getElementById('profilesGrid');
+      const list = loadProfiles();
+      const likes = loadLikes();
+
+      let visible = list.filter((p) => p.status === 'approved' && !isAccountAutoLocked(p));
+
+      if (currentFilter === 'priority') {
+        visible = visible.filter((p) => p.firstPriority || (p.packageType || '').startsWith('GOLD'));
+      } else if (currentFilter === 'verified') {
+        visible = visible.filter((p) => p.verified);
+      } else if (currentFilter === 'boosted') {
+        visible = visible.filter((p) => Number(p.boostCount || 0) > 0);
+      } else if (currentFilter === 'videocall') {
+        visible = visible.filter((p) => (p.services || []).includes('Video Call'));
+      } else if (currentFilter === 'meetup') {
+        visible = visible.filter((p) => (p.services || []).includes('Kukutana'));
+      } else if (currentFilter === 'liked') {
+        visible = visible.filter((p) => likes.includes(p.id));
+      }
+
+      if (selectedRegions.length > 0) {
+        visible = visible.filter((p) => selectedRegions.includes(p.region || ''));
+      }
+
+      // Waliopewa Buti na VIP wanapanda juu zaidi huku wadada wote wakiendelea kuonekana mbele
+      visible.sort((a, b) => {
+        const bBoost = Number(b.boostCount || 0) - Number(a.boostCount || 0);
+        if (bBoost !== 0) return bBoost;
+        const pDiff = Number(Boolean(b.firstPriority)) - Number(Boolean(a.firstPriority));
+        if (pDiff !== 0) return pDiff;
+        return Number(Boolean(b.verified)) - Number(Boolean(a.verified));
+      });
+
+      if (!visible.length) {
+        grid.innerHTML = '<p class="muted" style="grid-column:1/-1;">Hakuna wasifu katika mkoa au chaguo hili bado — gusa "+ Jiunge / Tangazo" kuongeza.</p>';
+        return;
+      }
+
+      grid.innerHTML = visible.map((p) => {
+        const areaShort = (p.area || p.region || 'Tanzania').split(',')[0];
+        const imgSrc = p.photo || makePortraitPng('#831843', '#18181b', '#e11d48', 'offshoulder', 'long');
+        const waNum = cleanPhone(p.phone);
+        const isLiked = likes.includes(p.id);
+        const boostNum = Number(p.boostCount || 0);
+        const likesNum = Number(p.likesCount || 0);
+        const mediaTag = (p.hasVideoAccess && p.video) ? 'Video ≤30s' : `Picha (${p.photoCount || 3})`;
+        const trialTag = p.paid ? 'Amelipa • Active' : 'Wiki 1 Bure';
+        const pkgShort = (p.packageType || 'BRONZE').split(' ')[0];
+
+        return `
+          <article class="showcase-card ${p.firstPriority ? 'vip-glow' : ''} ${boostNum > 0 ? 'boosted-glow' : ''}">
+            <div class="photo-stage" onclick="openProfileDetail('${p.id}', 0)">
+              <img class="showcase-photo" src="${imgSrc}" alt="${p.name}" />
+              <span class="trial-pill-top">${trialTag}</span>
+              ${boostNum > 0 ? `<span class="boost-pill-top">🚀 Buti x${boostNum}</span>` : ''}
+              <span class="media-pill-bottom">${mediaTag}</span>
+            </div>
+
+            <div class="showcase-body">
+              <div class="showcase-top-row" onclick="openProfileDetail('${p.id}', 0)">
+                <h3 class="showcase-name">
+                  ${p.name}${p.age ? ', ' + p.age : ''}
+                  ${p.verified ? '<span class="badge-blue">✓ Bluetick</span>' : ''}
+                </h3>
+                <span class="showcase-area">${areaShort}</span>
+              </div>
+
+              <p class="showcase-bio" onclick="openProfileDetail('${p.id}', 0)">${p.bio || 'Gusa kuona profile kamili, picha, video, namba na kutuma meseji.'}</p>
+
+              <div class="showcase-badges">
+                <div class="badge-group">
+                  <span class="badge-pkg">${pkgShort}</span>
+                  ${p.firstPriority ? '<span class="badge-vip">★ VIP</span>' : ''}
+                </div>
+
+                <div class="card-quick-actions">
+                  <button type="button" class="btn-like-pill ${isLiked ? 'liked' : ''}" onclick="event.stopPropagation(); toggleLike('${p.id}');">${isLiked ? '♥' : '♡'} ${likesNum}</button>
+                  <button type="button" class="btn-boost-pill ${boostNum > 0 ? 'active-boost' : ''}" onclick="event.stopPropagation(); giveBoostToGirl('${p.id}');">🚀 Buti${boostNum > 0 ? ' ' + boostNum : ''}</button>
+                </div>
+              </div>
+
+              <div class="showcase-footer">
+                ${waNum
+                  ? `<a class="phone-wa-link" target="_blank" rel="noopener" href="https://wa.me/${waNum}" title="Bonyeza kwenda WhatsApp moja kwa moja">${p.phone || '-'}</a>`
+                  : `<span class="phone-wa-link">${p.phone || '-'}</span>`}
+                <div class="footer-btns">
+                  <a class="btn-call-card" href="tel:${p.phone}">Piga</a>
+                  ${waNum ? `<a class="btn-wa-card" target="_blank" rel="noopener" href="https://wa.me/${waNum}">WhatsApp</a>` : ''}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAdminMessages() {
+      const box = document.getElementById('adminMessagesList');
+      const msgs = loadMessages();
+      if (!msgs.length) {
+        box.innerHTML = '<p class="muted">Hakuna ujumbe uliotumwa kwa Admin bado.</p>';
+        return;
+      }
+      box.innerHTML = msgs.map((m) => `
+        <div class="admin-item">
+          <div class="admin-item-top">
+            <div><strong>${m.sender}</strong> (${m.phone}) • <span class="badge-pkg">${m.topic}</span></div>
+            <span class="muted">${m.time}</span>
+          </div>
+          <p class="muted" style="color:#e5e7eb;margin:4px 0;">${m.text}</p>
+          <div class="admin-btns">
+            <button class="small danger" onclick="deleteAdminMessage('${m.id}')">Futa Ujumbe</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteAdminMessage(id) {
+      saveMessages(loadMessages().filter((m) => m.id !== id));
+      renderAdminMessages();
+    }
+
+    function renderAdmin() {
+      const list = loadProfiles();
+      const paidCount = list.filter((x) => Boolean(x.paid)).length;
+      const boostedCount = list.filter((x) => Number(x.boostCount || 0) > 0).length;
+      const blueCount = list.filter((x) => Boolean(x.verified)).length;
+
+      const statsEl = document.getElementById('adminStatsStrip');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="stat-box"><div class="muted">Walio-Join Wote</div><div class="stat-num">${list.length}</div></div>
+          <div class="stat-box"><div class="muted">Waliolipa Pesa</div><div class="stat-num" style="color:#6ee7b7;">${paidCount}</div></div>
+          <div class="stat-box"><div class="muted">Waliopewa Buti</div><div class="stat-num" style="color:#e9d5ff;">${boostedCount}</div></div>
+          <div class="stat-box"><div class="muted">Wenye Bluetick</div><div class="stat-num" style="color:#93c5fd;">${blueCount}</div></div>
+        `;
+      }
+
+      let filteredList = list;
+      if (adminFilterTab === 'paid') {
+        filteredList = list.filter((x) => Boolean(x.paid));
+      } else if (adminFilterTab === 'boosted') {
+        filteredList = list.filter((x) => Number(x.boostCount || 0) > 0);
+      } else if (adminFilterTab === 'blue') {
+        filteredList = list.filter((x) => Boolean(x.verified));
+      }
+
+      const container = document.getElementById('adminList');
+      if (!filteredList.length) {
+        container.innerHTML = '<p class="muted">Hakuna akaunti katika kundi hili kwa sasa.</p>';
+        return;
+      }
+
+      container.innerHTML = filteredList.map((p) => {
+        const boostNum = Number(p.boostCount || 0);
+        const paidBadge = p.paid
+          ? '<span class="badge-vip" style="background:#059669;color:#fff;">Amelipa Pesa</span>'
+          : '<span class="badge-vip" style="background:#92400e;color:#fde68a;">Wiki 1 Bure</span>';
+
+        return `
+          <div class="admin-item">
+            <div class="admin-item-top">
+              <div>
+                <strong>${p.name}</strong> ${p.age ? '(' + p.age + 'y)' : ''} •
+                <span>${p.area || p.region || ''}</span> — <strong>${p.phone}</strong>
+              </div>
+              <div>
+                ${paidBadge}
+                ${boostNum > 0 ? `<span class="badge-pkg">🚀 Buti x${boostNum}</span>` : ''}
+                ${p.verified ? '<span class="badge-blue">✓ Bluetick</span>' : (p.wantsVerified ? '<span class="badge-pkg">Anaomba Bluetick</span>' : '')}
+                ${p.firstPriority ? '<span class="badge-vip">★ VIP</span>' : ''}
+              </div>
+            </div>
+
+            ${p.photo ? `
+              <div style="margin:6px 0;">
+                <img src="${p.photo}" alt="${p.name}" style="width:96px;height:124px;object-fit:cover;object-position:center 18%;border-radius:10px;border:1px solid var(--border);" />
+              </div>
+            ` : ''}
+
+            <div class="muted">
+              Kifurushi: <strong>${p.packageType || 'BRONZE (TSh 15,000/Mwezi)'}</strong> •
+              Hali: <strong>${getTrialDaysLeft(p)}</strong> •
+              Likes: <strong>${p.likesCount || 0}</strong>
+            </div>
+
+            ${p.bio ? `<div class="muted" style="color:#d1d5db;margin-top:4px;">${p.bio}</div>` : ''}
+
+            <div class="admin-btns">
+              <button class="small boost" onclick="giveBoostToGirl('${p.id}')">🚀 Mpe Buti (+1)</button>
+              <button class="small blue" onclick="adminToggleVerified('${p.id}')">${p.verified ? 'Ondoa Bluetick' : 'Weka Bluetick'}</button>
+              <button class="small ok" onclick="adminAcceptAndApprove('${p.id}')">Accept &amp; Amelipa Pesa</button>
+              <button class="small primary" onclick="adminToggleApprove('${p.id}')">${p.status === 'approved' ? 'Zuia Ukurasa' : 'Approve Wasifu'}</button>
+              <button class="small gold" onclick="adminToggleFirstPriority('${p.id}')">${p.firstPriority ? 'Ondoa VIP' : 'Weka VIP'}</button>
+              <button class="small danger" onclick="adminToggleBan('${p.id}')">${p.banned ? 'Fungua Akaunti' : 'Fungia'}</button>
+              <button class="small danger" onclick="adminDelete('${p.id}')">Futa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateItem(id, fn) {
+      const list = loadProfiles().map((item) => (item.id === id ? fn({ ...item }) : item));
+      saveProfiles(list);
+      renderAdmin();
+      renderProfiles();
+    }
+
+    function adminAcceptAndApprove(id) {
+      updateItem(id, (p) => {
+        p.status = 'approved';
+        p.paid = true;
+        p.banned = false;
+        p.createdAt = Date.now();
+        return p;
+      });
+    }
+
+    function adminToggleApprove(id) {
+      updateItem(id, (p) => {
+        p.status = p.status === 'approved' ? 'pending' : 'approved';
+        if (p.status === 'approved') p.banned = false;
+        return p;
+      });
+    }
+
+    function adminToggleVerified(id) {
+      updateItem(id, (p) => { p.verified = !p.verified; return p; });
+    }
+
+    function adminToggleFirstPriority(id) {
+      updateItem(id, (p) => { p.firstPriority = !p.firstPriority; return p; });
+    }
+
+    function adminToggleBan(id) {
+      updateItem(id, (p) => {
+        p.banned = !p.banned;
+        if (p.banned) p.status = 'pending';
+        return p;
+      });
+    }
+
+    function adminDelete(id) {
+      if (!confirm('Una uhakika unataka kufuta faili hili?')) return;
+      const list = loadProfiles().filter((p) => p.id !== id);
+      saveProfiles(list);
+      renderAdmin();
+      renderProfiles();
+    }
+
+    populateRegionSelect();
+    applyAdminAndLogoUI();
+    renderRegionButtons();
+    applyLanguage(currentLang);
+    renderProfiles();
+  </script>
+</body>
+</html>
