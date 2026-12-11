@@ -1,1 +1,875 @@
 
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirectBinti.com - Jukwaa la Wadada & Mawasiliano ya Moja kwa Moja</title>
+  <style>
+    :root {
+      --bg: #060b19;
+      --card: #101d3f;
+      --pink: #ff2e93;
+      --gold: #ffbe2e;
+      --blue: #2980ff;
+      --cyan: #38bdf8;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --ok: #10b981;
+      --lock: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #050916 0%, #0b142c 60%, #060b19 100%);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+    .banner {
+      background: rgba(255, 46, 147, 0.16);
+      border-bottom: 1px solid rgba(255, 190, 46, 0.3);
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    .banner strong { color: var(--gold); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(5, 9, 22, 0.92);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 900;
+      font-size: 1.35rem;
+    }
+
+    .logo-link .d { color: var(--cyan); }
+    .logo-link .b { color: var(--pink); }
+    .logo-link .c { color: var(--gold); font-size: 0.9rem; }
+
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button, .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-main { background: linear-gradient(90deg, var(--pink), var(--gold)); color: #070b14; }
+    .btn-alt { background: rgba(255, 255, 255, 0.1); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.2); }
+    .btn-adm { background: rgba(41, 128, 255, 0.22); color: var(--gold); border: 1px solid rgba(255, 190, 46, 0.45); }
+    .btn-ok { background: var(--ok); color: #042214; }
+    .btn-del { background: rgba(239, 68, 68, 0.2); color: #fecaca; border: 1px solid rgba(239, 68, 68, 0.45); }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+
+    .hero { text-align: center; padding: 34px 0 22px; }
+    .hero h1 { font-size: clamp(1.7rem, 4vw, 2.7rem); margin-bottom: 12px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { max-width: 760px; margin: 0 auto 20px; color: var(--muted); }
+    .hero-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-bottom: 30px; }
+
+    .box {
+      background: var(--card);
+      border: 1px solid rgba(255, 190, 46, 0.25);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .box h3 { color: var(--gold); margin-bottom: 8px; font-size: 1.05rem; }
+    .box p { color: var(--muted); font-size: 0.92rem; }
+
+    .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: #060b19;
+      color: var(--text);
+      font-size: 0.92rem;
+      font-family: inherit;
+    }
+
+    .toolbar input, .toolbar select { width: auto; min-width: 190px; }
+
+    .profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 18px; margin-bottom: 38px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 15px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .media { position: relative; height: 230px; background: #040711; }
+    .media img, .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    .tag-trial { background: var(--ok); color: #042214; }
+    .tag-paid { background: var(--gold); color: #090d16; }
+    .tag-lock { background: var(--lock); color: #fff; }
+
+    .media-switch { position: absolute; bottom: 8px; right: 8px; display: flex; gap: 5px; }
+    .media-switch button { padding: 4px 8px; font-size: 0.75rem; background: rgba(5, 9, 22, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .media-switch button.on { background: var(--gold); color: #070b14; }
+
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .card-name { font-size: 1.12rem; font-weight: 800; }
+    .card-place { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
+    .card-bio { font-size: 0.9rem; color: var(--muted); }
+
+    .card-contact {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .lock-box {
+      margin-top: auto;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px dashed rgba(248, 113, 113, 0.65);
+      text-align: center;
+    }
+
+    .lock-box p { font-size: 0.84rem; color: #fecaca; margin-bottom: 8px; }
+
+    .info-section { margin-bottom: 36px; }
+    .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 12px; }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 17, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 90;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: #0d1733;
+      border: 1px solid rgba(255, 190, 46, 0.35);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal.wide { max-width: 920px; }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-head h3 { color: var(--gold); font-size: 1.15rem; }
+
+    .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 5px; }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+
+    .pay-card {
+      background: #060b19;
+      border: 1px solid rgba(255, 190, 46, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .pay-card p { margin-bottom: 5px; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .stat { background: #060b19; border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px; }
+    .stat .v { font-size: 1.3rem; font-weight: 900; color: var(--gold); }
+    .stat .k { font-size: 0.78rem; color: var(--muted); }
+
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 8px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    th { color: var(--gold); background: #060b19; }
+
+    footer { text-align: center; padding: 22px 0 34px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 200;
+      background: #13224a;
+      border: 1px solid var(--gold);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 10px;
+      display: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <strong>WIKI 2 BURE (SIKU 14)</strong> — Wadada pakia picha, video & namba zako bure kwa siku 14. Baada ya hapo ni <strong>TZS 20,000 / mwezi</strong>.
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo-link">
+        <svg width="38" height="38" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="DirectBinti Logo">
+          <path d="M32 25L37 13L47 21L52 10L57 21L67 13L70 25H32Z" fill="#ffbe2e"/>
+          <path d="M50 84C50 84 19 64 19 40C19 29 28 22 37 22C43 22 48 25 50 30C52 25 57 22 63 22C72 22 81 29 81 40C81 64 50 84 50 84Z" stroke="#ff2e93" stroke-width="5" fill="rgba(255,46,147,0.15)"/>
+          <path d="M47 35C53 35 56 39 56 44C56 48 54 51 53 53C55 56 58 59 57 63C56 66 52 67 49 67C45 67 42 64 42 60C42 56 45 53 45 48C45 43 43 39 47 35Z" fill="#ffbe2e"/>
+          <path d="M23 72L45 50L55 59L81 25" stroke="#2980ff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M84 49C88 53 88 60 84 64" stroke="#ffbe2e" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span><span class="d">Direct</span><span class="b">Binti</span><span class="c">.com</span></span>
+      </a>
+
+      <div class="nav-btns">
+        <button class="btn-main" onclick="openModal('regModal')">+ Jisajili / Pakia</button>
+        <button class="btn-alt" onclick="openPay()">Lipia TZS 20,000</button>
+        <button class="btn-adm" onclick="openAdminGate()">Admin Mkuu</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Jukwaa la Wadada Kupakia <span>Picha, Video & Namba Zao</span></h1>
+      <p>
+        <strong>DirectBinti.com</strong> ni jukwaa kamili la mawasiliano ya moja kwa moja ambapo wadada wanaweka picha zao, video fupi, sehemu walipotokea, maelezo yao, na namba zao za simu/WhatsApp. Kila anayejisajili anapata <strong>wiki 2 (siku 14) za bure</strong>, kisha malipo ni <strong>TZS 20,000 kwa mwezi</strong>.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-main" onclick="openModal('regModal')">Jisajili / Pakia (Wiki 2 Bure)</button>
+        <button class="btn-alt" onclick="openPay()">Lipia TZS 20,000 / Mwezi</button>
+        <a href="#maelezo" class="btn btn-alt">Maelezo Kamili</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="box">
+          <h3>Wiki 2 Za Bure (Siku 14)</h3>
+          <p>Kila mdada anayejisajili anapata siku 14 za bure kuonekana na kupakia picha, video, na namba yake moja kwa moja.</p>
+        </div>
+        <div class="box">
+          <h3>Malipo ya TZS 20,000 / Mwezi</h3>
+          <p>Baada ya siku 14 za bure kuisha, akaunti inafungwa hadi alipie <strong>TZS 20,000</strong> kupitia Airtel Money au M-Pesa na kuthibitishwa.</p>
+        </div>
+        <div class="box">
+          <h3>Wewe Ndiyo Admin Mkuu</h3>
+          <p>Kupitia kitufe cha <strong>Admin Mkuu</strong>, unakagua malipo ya TZS 20,000, unafungua akaunti kwa siku 30, unafunga, au unafuta wasifu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="toolbar">
+      <input type="text" id="qInput" placeholder="Tafuta jina, sehemu, umri..." oninput="renderList()" />
+      <select id="qStatus" onchange="renderList()">
+        <option value="all">Akaunti Zote</option>
+        <option value="open">Zilizofunguliwa (Trial / Imelipiwa)</option>
+        <option value="locked">Zilizofungwa (Zimeisha Wiki 2)</option>
+      </select>
+    </div>
+    <div id="profilesWrap" class="profiles"></div>
+  </section>
+
+  <section id="maelezo" class="wrap info-section">
+    <div class="box">
+      <h3>Maelezo Kamili ya Jukwaa la DirectBinti.com</h3>
+      <p>
+        DirectBinti.com imetengenezwa ili wadada waweze kuwasilisha taarifa zao wazi na moja kwa moja kwa watumiaji wanaohitaji mawasiliano ya haraka.
+      </p>
+      <div class="info-grid">
+        <div class="box">
+          <h3>Taarifa za Kila Mdada</h3>
+          <p>Jina, umri, sehemu aliyotokea/anayoishi, maelezo binafsi, picha, video fupi, na namba ya simu/WhatsApp.</p>
+        </div>
+        <div class="box">
+          <h3>Kipindi cha Wiki 2 Bure</h3>
+          <p>Siku 14 za kwanza baada ya kujisajili ni bure kabisa ili mdada ajaribu jukwaa na kuonekana hewani.</p>
+        </div>
+        <div class="box">
+          <h3>Kifurushi cha TZS 20,000</h3>
+          <p>Siku 14 zikiisha, ada ya mwezi ni <strong>TZS 20,000</strong>. Malipo yakithibitishwa na Admin Mkuu, akaunti inafunguliwa kwa siku 30.</p>
+        </div>
+        <div class="box">
+          <h3>Namba za Malipo</h3>
+          <p><strong>Airtel Money:</strong> 0699493579 (Sarah Chalo)<br/><strong>Vodacom M-Pesa:</strong> 0724789893</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">DirectBinti.com — Jukwaa la Wadada & Mawasiliano ya Moja kwa Moja.</div>
+  </footer>
+
+  <div id="regModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Jisajili & Pakia Wasifu (Wiki 2 Bure)</h3>
+        <button class="btn-alt btn-sm" onclick="closeModal('regModal')">✕</button>
+      </div>
+      <form onsubmit="addProfile(event)">
+        <div class="row-2">
+          <div class="field">
+            <label>Jina *</label>
+            <input type="text" id="pName" required placeholder="Mfano: Farida" />
+          </div>
+          <div class="field">
+            <label>Umri *</label>
+            <input type="number" id="pAge" min="18" max="65" required placeholder="Mfano: 24" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Sehemu Aliyotokea / Eneo *</label>
+            <input type="text" id="pPlace" required placeholder="Mfano: Kariakoo, Dar es Salaam" />
+          </div>
+          <div class="field">
+            <label>Namba ya Simu / WhatsApp *</label>
+            <input type="text" id="pPhone" required placeholder="Mfano: 0712000111" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Maelezo Kamili *</label>
+          <textarea id="pBio" rows="3" required placeholder="Andika maelezo kamili kuhusu wewe na jinsi ya kuwasiliana nawe..."></textarea>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Picha (Hiari)</label>
+            <input type="file" id="pPhoto" accept="image/*" />
+          </div>
+          <div class="field">
+            <label>Video Fupi (Hiari)</label>
+            <input type="file" id="pVideo" accept="video/*" />
+          </div>
+        </div>
+        <div class="pay-card">
+          <p><strong>Wiki 2 Bure (Siku 14):</strong> Ukijisajili sasa, akaunti yako inakuwa wazi kwa siku 14. Baada ya hapo malipo ni <strong>TZS 20,000/mwezi</strong>.</p>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-alt" onclick="closeModal('regModal')">Funga</button>
+          <button type="submit" class="btn-main">Chapisha Wasifu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="payModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Lipia TZS 20,000 / Mwezi</h3>
+        <button class="btn-alt btn-sm" onclick="closeModal('payModal')">✕</button>
+      </div>
+      <div class="pay-card">
+        <p><strong>Kiasi:</strong> TZS 20,000 kwa mwezi (Siku 30)</p>
+        <p><strong>Airtel Money:</strong> 0699493579 (Sarah Chalo)</p>
+        <p><strong>Vodacom M-Pesa:</strong> 0724789893</p>
+      </div>
+      <form onsubmit="submitPay(event)">
+        <div class="field">
+          <label>Chagua Akaunti *</label>
+          <select id="payAcc" required></select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Mtandao *</label>
+            <select id="payNet" required>
+              <option value="Airtel Money (0699493579 - Sarah Chalo)">Airtel Money (0699493579 - Sarah Chalo)</option>
+              <option value="Vodacom M-Pesa (0724789893)">Vodacom M-Pesa (0724789893)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Namba Iliyotuma *</label>
+            <input type="text" id="payFrom" required placeholder="Mfano: 0765432100" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Transaction ID / Muamala *</label>
+          <input type="text" id="payCode" required placeholder="Mfano: MP261211.1255.C1122" />
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-alt" onclick="closeModal('payModal')">Funga</button>
+          <button type="submit" class="btn-main">Tuma Malipo</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="pinModal" class="modal-bg">
+    <div class="modal" style="max-width:400px;">
+      <div class="modal-head">
+        <h3>Admin Mkuu — PIN</h3>
+        <button class="btn-alt btn-sm" onclick="closeModal('pinModal')">✕</button>
+      </div>
+      <form onsubmit="checkPin(event)">
+        <div class="field">
+          <label>Weka PIN ya Admin Mkuu</label>
+          <input type="password" id="pinVal" required placeholder="PIN ya kuanzia: 1234" />
+          <div class="note">PIN ya kuanzia ni <strong>1234</strong>. Unaweza kuibadili ndani.</div>
+        </div>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn-alt" onclick="closeModal('pinModal')">Ghairi</button>
+          <button type="submit" class="btn-main">Ingia</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal-bg">
+    <div class="modal wide">
+      <div class="modal-head">
+        <h3>Jopo la Admin Mkuu — DirectBinti.com</h3>
+        <button class="btn-alt btn-sm" onclick="closeModal('adminModal')">✕</button>
+      </div>
+      <div id="admStats" class="stats-row"></div>
+      <div class="pay-card" style="display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
+        <strong>Badili PIN ya Admin:</strong>
+        <div style="display:flex; gap:6px;">
+          <input type="text" id="newPin" placeholder="PIN mpya" style="width:140px;" />
+          <button type="button" class="btn-alt btn-sm" onclick="saveNewPin()">Hifadhi PIN</button>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mdada</th>
+              <th>Eneo & Simu</th>
+              <th>Hali</th>
+              <th>Muamala</th>
+              <th>Hatua</th>
+            </tr>
+          </thead>
+          <tbody id="admBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_KEY = "db_binti_v3";
+    const PIN_KEY = "db_binti_pin_v3";
+    const DAY = 86400000;
+
+    const SEED = [
+      {
+        id: "u1",
+        name: "Amina",
+        age: 23,
+        place: "Kinondoni, Dar es Salaam",
+        phone: "0714 552 890",
+        bio: "Ninapenda mazungumzo ya wazi, muziki, na ukaribu. Wasiliana nami moja kwa moja.",
+        photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=800&q=80",
+        video: "",
+        created: Date.now() - 3 * DAY,
+        paidUntil: null,
+        locked: false,
+        claim: null
+      },
+      {
+        id: "u2",
+        name: "Neema",
+        age: 25,
+        place: "Arusha Mjini",
+        phone: "0768 309 412",
+        bio: "Mchangamfu na napenda kusafiri. Napatikana kwa simu na WhatsApp.",
+        photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
+        video: "",
+        created: Date.now() - 16 * DAY,
+        paidUntil: null,
+        locked: false,
+        claim: {
+          net: "Vodacom M-Pesa (0724789893)",
+          from: "0768309412",
+          code: "MP261211.0915.B4412",
+          at: new Date().toLocaleString("sw-TZ")
+        }
+      },
+      {
+        id: "u3",
+        name: "Rehema",
+        age: 22,
+        place: "Mwanza",
+        phone: "0682 771 605",
+        bio: "Napenda mitindo na marafiki wapya wenye heshima.",
+        photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=800&q=80",
+        video: "",
+        created: Date.now() - 20 * DAY,
+        paidUntil: Date.now() + 24 * DAY,
+        locked: false,
+        claim: null
+      }
+    ];
+
+    function loadDB() {
+      const raw = localStorage.getItem(DB_KEY);
+      if (!raw) {
+        localStorage.setItem(DB_KEY, JSON.stringify(SEED));
+        return [...SEED];
+      }
+      try { return JSON.parse(raw); } catch { return [...SEED]; }
+    }
+
+    function saveDB(list) { localStorage.setItem(DB_KEY, JSON.stringify(list)); }
+    function getPin() { return localStorage.getItem(PIN_KEY) || "1234"; }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function statusOf(u) {
+      const now = Date.now();
+      if (u.locked) return { mode: "locked", text: "Imefungwa", cls: "tag-lock" };
+      if (u.paidUntil && u.paidUntil > now) {
+        const d = Math.ceil((u.paidUntil - now) / DAY);
+        return { mode: "paid", text: `Imelipiwa • Siku ${d}`, cls: "tag-paid" };
+      }
+      const trialEnd = u.created + 14 * DAY;
+      if (trialEnd > now) {
+        const d = Math.ceil((trialEnd - now) / DAY);
+        return { mode: "trial", text: `Wiki 2 Bure • Siku ${d}`, cls: "tag-trial" };
+      }
+      return { mode: "locked", text: "Imefungwa (Lipia TZS 20,000)", cls: "tag-lock" };
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderList() {
+      const list = loadDB();
+      const q = document.getElementById("qInput").value.trim().toLowerCase();
+      const f = document.getElementById("qStatus").value;
+      const wrap = document.getElementById("profilesWrap");
+
+      const items = list.filter((u) => {
+        const st = statusOf(u);
+        if (f === "open" && st.mode === "locked") return false;
+        if (f === "locked" && st.mode !== "locked") return false;
+        if (!q) return true;
+        return u.name.toLowerCase().includes(q) || u.place.toLowerCase().includes(q) || u.bio.toLowerCase().includes(q) || String(u.age).includes(q);
+      });
+
+      wrap.innerHTML = items.map((u) => {
+        const st = statusOf(u);
+        const isLock = st.mode === "locked";
+        const digits = u.phone.replace(/\D/g, "");
+        const wa = digits.startsWith("0") ? "255" + digits.slice(1) : digits;
+
+        return `
+          <article class="card">
+            <div class="media">
+              <span class="tag ${st.cls}">${st.text}</span>
+              <img id="img_${u.id}" src="${u.photo}" alt="${esc(u.name)}" style="${isLock ? "filter:blur(10px) brightness(0.6);" : ""}" />
+              ${u.video && !isLock ? `<video id="vid_${u.id}" src="${u.video}" controls style="display:none;"></video>` : ""}
+              ${!isLock ? `
+                <div class="media-switch">
+                  <button type="button" class="on" onclick="setMedia('${u.id}','img',this)">Picha</button>
+                  ${u.video ? `<button type="button" onclick="setMedia('${u.id}','vid',this)">Video</button>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <div class="card-name">${esc(u.name)}, ${u.age}</div>
+                <div class="card-place">${esc(u.place)}</div>
+              </div>
+              ${isLock ? `
+                <div class="lock-box">
+                  <p>Wiki 2 za bure zimeisha. Lipia <strong>TZS 20,000/mwezi</strong> kufungua namba na maelezo.</p>
+                  <button type="button" class="btn-main btn-sm" onclick="openPay('${u.id}')">Lipia TZS 20,000</button>
+                </div>
+              ` : `
+                <p class="card-bio">${esc(u.bio)}</p>
+                <div class="card-contact">
+                  <strong>${esc(u.phone)}</strong>
+                  <div style="display:flex; gap:6px;">
+                    <a class="btn btn-alt btn-sm" href="tel:${digits}">Piga</a>
+                    <a class="btn btn-ok btn-sm" target="_blank" rel="noopener" href="https://wa.me/${wa}?text=${encodeURIComponent("Habari " + u.name + ", nimekuona DirectBinti.com")}">WhatsApp</a>
+                  </div>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function setMedia(id, type, btn) {
+      const img = document.getElementById("img_" + id);
+      const vid = document.getElementById("vid_" + id);
+      btn.parentElement.querySelectorAll("button").forEach((b) => b.classList.remove("on"));
+      btn.classList.add("on");
+      if (type === "vid" && vid) {
+        img.style.display = "none";
+        vid.style.display = "block";
+      } else {
+        if (vid) { vid.pause(); vid.style.display = "none"; }
+        img.style.display = "block";
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function openPay(selId = "") {
+      const list = loadDB();
+      document.getElementById("payAcc").innerHTML = list.map((u) => {
+        const st = statusOf(u);
+        return `<option value="${u.id}" ${u.id === selId ? "selected" : ""}>${esc(u.name)} (${esc(u.place)}) — ${st.text}</option>`;
+      }).join("");
+      openModal("payModal");
+    }
+
+    function openAdminGate() {
+      document.getElementById("pinVal").value = "";
+      openModal("pinModal");
+    }
+
+    function toDataURL(file) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = () => res(r.result);
+        r.onerror = rej;
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function addProfile(e) {
+      e.preventDefault();
+      const name = document.getElementById("pName").value.trim();
+      const age = parseInt(document.getElementById("pAge").value, 10);
+      const place = document.getElementById("pPlace").value.trim();
+      const phone = document.getElementById("pPhone").value.trim();
+      const bio = document.getElementById("pBio").value.trim();
+      const ph = document.getElementById("pPhoto").files[0];
+      const vd = document.getElementById("pVideo").files[0];
+
+      let photo = "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=800&q=80";
+      if (ph) {
+        if (ph.size > 2.5 * 1024 * 1024) { toast("Picha isizidi MB 2.5."); return; }
+        photo = await toDataURL(ph);
+      }
+
+      let video = "";
+      if (vd) {
+        if (vd.size > 6 * 1024 * 1024) { toast("Video isizidi MB 6."); return; }
+        video = await toDataURL(vd);
+      }
+
+      const list = loadDB();
+      list.unshift({
+        id: "u_" + Date.now(),
+        name, age, place, phone, bio, photo, video,
+        created: Date.now(),
+        paidUntil: null,
+        locked: false,
+        claim: null
+      });
+      saveDB(list);
+      e.target.reset();
+      closeModal("regModal");
+      renderList();
+      toast(`${name} amesajiliwa na kupata wiki 2 (siku 14) za bure.`);
+    }
+
+    function submitPay(e) {
+      e.preventDefault();
+      const id = document.getElementById("payAcc").value;
+      const net = document.getElementById("payNet").value;
+      const from = document.getElementById("payFrom").value.trim();
+      const code = document.getElementById("payCode").value.trim();
+
+      const list = loadDB();
+      const i = list.findIndex((x) => x.id === id);
+      if (i === -1) return;
+
+      list[i].claim = { net, from, code, at: new Date().toLocaleString("sw-TZ") };
+      saveDB(list);
+      e.target.reset();
+      closeModal("payModal");
+      toast("Malipo ya TZS 20,000 yametumwa kwa Admin Mkuu.");
+    }
+
+    function checkPin(e) {
+      e.preventDefault();
+      if (document.getElementById("pinVal").value.trim() !== getPin()) {
+        toast("PIN si sahihi (PIN ya kuanzia: 1234).");
+        return;
+      }
+      closeModal("pinModal");
+      renderAdmin();
+      openModal("adminModal");
+    }
+
+    function saveNewPin() {
+      const p = document.getElementById("newPin").value.trim();
+      if (p.length < 4) { toast("Weka PIN angalau tarakimu 4."); return; }
+      localStorage.setItem(PIN_KEY, p);
+      document.getElementById("newPin").value = "";
+      toast("PIN mpya imehifadhiwa.");
+    }
+
+    function renderAdmin() {
+      const list = loadDB();
+      let tr = 0, pd = 0, lk = 0, cl = 0;
+      list.forEach((u) => {
+        const m = statusOf(u).mode;
+        if (m === "trial") tr++;
+        else if (m === "paid") pd++;
+        else lk++;
+        if (u.claim) cl++;
+      });
+
+      document.getElementById("admStats").innerHTML = `
+        <div class="stat"><div class="v">${list.length}</div><div class="k">Jumla</div></div>
+        <div class="stat"><div class="v">${tr}</div><div class="k">Wiki 2 Bure</div></div>
+        <div class="stat"><div class="v">${pd}</div><div class="k">Wamelipa TZS 20,000</div></div>
+        <div class="stat"><div class="v">${lk}</div><div class="k">Wamefungwa</div></div>
+        <div class="stat"><div class="v">${cl}</div><div class="k">Madai ya Malipo</div></div>
+      `;
+
+      document.getElementById("admBody").innerHTML = list.map((u) => {
+        const st = statusOf(u);
+        const cHtml = u.claim
+          ? `<div style="font-size:0.78rem; color:#fde68a;">${esc(u.claim.net)}<br/>Simu: ${esc(u.claim.from)}<br/>ID: ${esc(u.claim.code)}</div>`
+          : `<span style="color:var(--muted);">Hakuna</span>`;
+
+        return `
+          <tr>
+            <td><strong>${esc(u.name)}</strong> (${u.age})</td>
+            <td>${esc(u.place)}<br/><span style="color:var(--muted);">${esc(u.phone)}</span></td>
+            <td><span class="tag ${st.cls}" style="position:static;">${st.text}</span></td>
+            <td>${cHtml}</td>
+            <td>
+              <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn-ok btn-sm" onclick="approvePay('${u.id}')">Thibitisha TZS 20,000</button>
+                <button type="button" class="btn-alt btn-sm" onclick="toggleLock('${u.id}')">${st.mode === "locked" ? "Fungua" : "Funga"}</button>
+                <button type="button" class="btn-del btn-sm" onclick="delAcc('${u.id}')">Futa</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function approvePay(id) {
+      const list = loadDB();
+      const i = list.findIndex((x) => x.id === id);
+      if (i === -1) return;
+      const base = list[i].paidUntil && list[i].paidUntil > Date.now() ? list[i].paidUntil : Date.now();
+      list[i].paidUntil = base + 30 * DAY;
+      list[i].locked = false;
+      list[i].claim = null;
+      saveDB(list);
+      renderList();
+      renderAdmin();
+      toast(`Malipo ya ${list[i].name} yamethibitishwa (+30 siku).`);
+    }
+
+    function toggleLock(id) {
+      const list = loadDB();
+      const i = list.findIndex((x) => x.id === id);
+      if (i === -1) return;
+      const st = statusOf(list[i]);
+      if (st.mode === "locked") {
+        list[i].locked = false;
+        list[i].created = Date.now();
+      } else {
+        list[i].locked = true;
+      }
+      saveDB(list);
+      renderList();
+      renderAdmin();
+      toast(`Hali ya ${list[i].name} imebadilishwa.`);
+    }
+
+    function delAcc(id) {
+      const list = loadDB();
+      const target = list.find((x) => x.id === id);
+      if (!target || !confirm(`Futa wasifu wa ${target.name}?`)) return;
+      saveDB(list.filter((x) => x.id !== id));
+      renderList();
+      renderAdmin();
+      toast(`Wasifu wa ${target.name} umefutwa.`);
+    }
+
+    renderList();
+  </script>
+</body>
+</html>
