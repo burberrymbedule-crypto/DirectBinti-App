@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirectBinti.com</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg:#120d16; --card:#1e1626; --ink:#fff; --muted:#c4b8d1; --acc:#e11d74; --gold:#f5b82e; }
+    body.t1 { --bg:#190f0a; --card:#291911; --acc:#f97316; --gold:#fbbf24; }
+    body.t2 { --bg:#08101c; --card:#101e33; --acc:#0ea5e9; --gold:#facc15; }
+    body.t3 { --bg:#141007; --card:#241c0c; --acc:#d97706; --gold:#fde047; }
+    body.t4 { --bg:#081712; --card:#102920; --acc:#10b981; --gold:#fbbf24; }
+    body.f1 { font-family: Georgia, serif; }
+    body.f2 { font-family: "Courier New", monospace; }
+    body.f3 { font-family: "Trebuchet MS", sans-serif; }
+    body.f4 { font-family: "Arial Black", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:14px; background:var(--bg); color:var(--ink); font-family:system-ui,sans-serif; }
+    .box { background:var(--card); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:14px; margin-bottom:12px; }
+    .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    button, input, select, textarea { padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.18); background:#100c14; color:#fff; font:inherit; }
+    button { background:var(--acc); border:none; font-weight:700; cursor:pointer; }
+    button.gold { background:var(--gold); color:#111; }
+    button.sec { background:#2b2236; }
+    button.del { background:#dc2626; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid rgba(255,255,255,.14); border-radius:14px; padding:10px; }
+    .card.vip { border:2px solid var(--gold); }
+    .card img, .card video { width:100%; height:190px; object-fit:cover; border-radius:10px; margin-bottom:8px; background:#000; }
+    .muted { color:var(--muted); font-size:.85rem; }
+    .modal { display:none; position:fixed; inset:0; background:rgba(0,0,0,.78); align-items:center; justify-content:center; padding:14px; z-index:99; }
+    .modal.open { display:flex; }
+    .panel { background:var(--card); border:1px solid rgba(255,255,255,.2); border-radius:14px; padding:16px; width:100%; max-width:420px; display:grid; gap:9px; max-height:90vh; overflow:auto; }
+    #adminBox, #alertBox { display:none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <strong style="font-size:1.2rem">DirectBinti.com</strong>
+        <div class="muted" id="statusTxt">Inaunganisha na Supabase...</div>
+      </div>
+      <div class="row">
+        <button type="button" onclick="openM('joinM')">+ Join Now</button>
+        <button type="button" class="gold" onclick="openM('payM')">Malipo 10,015</button>
+        <button type="button" class="sec" onclick="openM('styleM')">Themes &amp; Fonts</button>
+        <button type="button" class="sec" onclick="toggleAdm()">Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="box" id="alertBox" style="border-color:var(--gold)"></div>
+
+  <div class="box">
+    <strong>Wiki 2 Bure (14 Days Free Trial)</strong>
+    <div class="muted">Baada ya siku 14 akaunti hujifunga hadi malipo ya TZS 10,015 yathibitishwe (Airtel 0699493579 Sarah Chalo / M-Pesa 0724789893).</div>
+  </div>
+
+  <div class="row" style="margin-bottom:12px">
+    <input id="qInp" oninput="draw()" placeholder="Tafuta jina au eneo..." style="flex:1" />
+    <select id="rSel" onchange="draw()">
+      <option value="">Mikoa Yote</option>
+      <option>Dar es Salaam</option>
+      <option>Arusha</option>
+      <option>Mwanza</option>
+      <option>Dodoma</option>
+      <option>Mbeya</option>
+    </select>
+  </div>
+
+  <h3>VIP Gold Showcase</h3>
+  <div class="grid" id="vipG"></div>
+
+  <h3>All Profiles</h3>
+  <div class="grid" id="allG"></div>
+
+  <div class="box" id="adminBox" style="margin-top:16px">
+    <h3>Admin Panel</h3>
+    <div id="admList"></div>
+    <div style="margin-top:12px;display:grid;gap:8px">
+      <strong>Mambo / Sheria za Admin</strong>
+      <textarea id="notesTxt" rows="4"></textarea>
+      <button type="button" onclick="saveNotes()">Hifadhi Mambo ya Admin</button>
+    </div>
+  </div>
+
+  <div class="modal" id="joinM">
+    <form class="panel" onsubmit="addProf(event)">
+      <h3>Jiunge (Wiki 2 Bure)</h3>
+      <input name="name" placeholder="Jina" required />
+      <input name="age" type="number" min="18" value="22" required />
+      <input name="region" value="Dar es Salaam" placeholder="Mkoa" required />
+      <input name="area" value="Ubungo" placeholder="Eneo" required />
+      <input name="phone" placeholder="WhatsApp (07...)" required />
+      <textarea name="bio" rows="2" placeholder="Maelezo"></textarea>
+      <input name="photo" type="file" accept="image/*" required />
+      <input name="video" type="file" accept="video/*" />
+      <div class="row">
+        <button type="submit" id="subBtn">Tuma</button>
+        <button type="button" class="sec" onclick="closeM()">Funga</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="payM">
+    <form class="panel" onsubmit="sendPay(event)">
+      <h3>Malipo — TZS 10,015</h3>
+      <div class="muted">Airtel Money: <strong>0699493579</strong> (Sarah Chalo)<br/>M-Pesa: <strong>0724789893</strong></div>
+      <input name="wa" placeholder="Namba yako ya WhatsApp" required />
+      <input name="ref" placeholder="Namba ya muamala (Transaction ID)" required />
+      <div class="row">
+        <button type="submit" class="gold">Tuma Muamala</button>
+        <button type="button" class="sec" onclick="closeM()">Funga</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="styleM">
+    <div class="panel">
+      <h3>Themes (5) &amp; Fonts (5)</h3>
+      <label class="muted">Theme:</label>
+      <select id="tSel" onchange="setT(this.value)">
+        <option value="">1. Rose Velvet</option>
+        <option value="t1">2. Sunset Amber</option>
+        <option value="t2">3. Midnight Blue</option>
+        <option value="t3">4. Royal Gold</option>
+        <option value="t4">5. Emerald Luxe</option>
+      </select>
+      <label class="muted">Font:</label>
+      <select id="fSel" onchange="setF(this.value)">
+        <option value="">1. System Sans</option>
+        <option value="f1">2. Georgia Serif</option>
+        <option value="f2">3. Courier Mono</option>
+        <option value="f3">4. Trebuchet</option>
+        <option value="f4">5. Arial Black</option>
+      </select>
+      <button type="button" class="sec" onclick="closeM()">Funga</button>
+    </div>
+  </div>
+
+  <script>
+    const URL_SB = 'https://azmpfmlkhaikdufmokma.supabase.co';
+    const KEY_SB = 'sb_publishable_6I7dGqspGNEA6KoP061uxg_s4-b6OOc';
+    const sb = window.supabase ? window.supabase.createClient(URL_SB, KEY_SB) : null;
+    const TRIAL_MS = 14 * 86400000;
+    let items = [];
+
+    function openM(id) { closeM(); document.getElementById(id).classList.add('open'); }
+    function closeM() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); }
+    function toggleAdm() {
+      const b = document.getElementById('adminBox');
+      b.style.display = b.style.display === 'block' ? 'none' : 'block';
+    }
+    function setT(v) { document.body.className = [v, localStorage.getItem('db_f') || ''].filter(Boolean).join(' '); localStorage.setItem('db_t', v); }
+    function setF(v) { document.body.className = [localStorage.getItem('db_t') || '', v].filter(Boolean).join(' '); localStorage.setItem('db_f', v); }
+    function notify(msg) { const a = document.getElementById('alertBox'); a.textContent = msg; a.style.display = 'block'; }
+    function saveNotes() { localStorage.setItem('db_notes', document.getElementById('notesTxt').value); notify('Mambo ya Admin yamehifadhiwa.'); }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+    function statusOf(p) {
+      if (p.paid) return { locked:false, tag:'VIP PAID' };
+      const left = Math.ceil((TRIAL_MS - (Date.now() - Number(p.created_at || Date.now()))) / 86400000);
+      if (left <= 0) return { locked:true, tag:'LOCKED (Lipa 10,015)' };
+      return { locked:false, tag:'Trial: siku ' + left };
+    }
+
+    function cardUI(p) {
+      const st = statusOf(p);
+      const vip = Boolean((p.first_priority || p.paid) && !st.locked);
+      const med = p.video ? `<video src="${esc(p.video)}" controls playsinline></video>` : `<img src="${esc(p.photo)}" alt="${esc(p.name)}"/>`;
+      const btn = st.locked
+        ? `<button class="gold" style="width:100%" onclick="openM('payM')">Imefungwa — Lipa 10,015</button>`
+        : `<a href="https://wa.me/${String(p.phone||'').replace(/\D/g,'').replace(/^0/,'255')}" target="_blank"><button style="width:100%;background:#25D366;color:#052611">WhatsApp: ${esc(p.phone)}</button></a>`;
+      return `<div class="card ${vip?'vip':''}">${med}<div><strong>${esc(p.name)}</strong>, ${esc(p.age)} ${p.verified?'✓':''} <span class="muted">(${esc(st.tag)})</span></div><div class="muted">${esc(p.region)} • ${esc(p.area)}</div><div class="muted" style="margin-bottom:8px">${esc(p.bio)}</div>${btn}</div>`;
+    }
+
+    function draw() {
+      const q = (document.getElementById('qInp').value || '').toLowerCase().trim();
+      const r = document.getElementById('rSel').value;
+      const list = items.filter(p => !p.banned && (!r || p.region === r) && (!q || (p.name + p.area + p.region + p.bio).toLowerCase().includes(q)));
+      const vips = list.filter(p => (p.first_priority || p.paid) && !statusOf(p).locked);
+      document.getElementById('vipG').innerHTML = vips.length ? vips.map(cardUI).join('') : '<div class="muted">Hakuna VIP sasa.</div>';
+      document.getElementById('allG').innerHTML = list.length ? list.map(cardUI).join('') : '<div class="muted">Hakuna profiles.</div>';
+      document.getElementById('admList').innerHTML = items.map(p => `<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1)"><div><strong>${esc(p.name)}</strong> (${esc(p.phone)}) — <span class="muted">${esc(statusOf(p).tag)}</span></div><div class="row"><button class="gold" onclick="upd('${p.id}',{paid:${!p.paid},first_priority:${!p.paid},created_at:${Date.now()}})">${p.paid?'Ondoa Paid':'Thibitisha Malipo'}</button><button class="sec" onclick="upd('${p.id}',{verified:${!p.verified}})">Verify</button><button class="gold" onclick="upd('${p.id}',{first_priority:${!p.first_priority}})">VIP</button><button class="sec" onclick="upd('${p.id}',{banned:${!p.banned}})">${p.banned?'Unban':'Ban'}</button><button class="del" onclick="delP('${p.id}')">Futa</button></div></div>`).join('');
+    }
+
+    async function upFile(file, folder) {
+      const path = folder + '/' + Date.now() + '_' + file.name.replace(/\s+/g, '_');
+      const r = await sb.storage.from('profile-photos').upload(path, file);
+      if (r.error) throw r.error;
+      return sb.storage.from('profile-photos').getPublicUrl(path).data.publicUrl;
+    }
+
+    async function loadP() {
+      if (!sb) { document.getElementById('statusTxt').textContent = 'Kivinjari hakijapakia Supabase JS.'; return; }
+      const { data, error } = await sb.from('profiles').select('*').order('created_at', { ascending:false });
+      if (error) { document.getElementById('statusTxt').textContent = 'Supabase: ' + error.message; return; }
+      items = data || [];
+      document.getElementById('statusTxt').textContent = 'Imeunganishwa (' + items.length + ')';
+      draw();
+    }
+
+    async function addProf(e) {
+      e.preventDefault();
+      if (!sb) return;
+      const btn = document.getElementById('subBtn'); btn.disabled = true; btn.textContent = 'Inapakia...';
+      try {
+        const fd = new FormData(e.target);
+        const pf = fd.get('photo'), vf = fd.get('video');
+        const photo = (pf && pf.size) ? await upFile(pf, 'photos') : '';
+        const video = (vf && vf.size) ? await upFile(vf, 'videos') : '';
+        const row = { id:'p_'+Date.now(), created_at:Date.now(), name:fd.get('name').trim(), age:fd.get('age'), region:fd.get('region').trim(), area:fd.get('area').trim(), phone:fd.get('phone').trim(), bio:fd.get('bio').trim(), photo, video, verified:false, first_priority:false, paid:false, banned:false, status:'approved' };
+        const ins = await sb.from('profiles').insert([row]);
+        if (ins.error) throw ins.error;
+        e.target.reset(); closeM(); await loadP(); notify('Mpya amejiunga: ' + row.name);
+      } catch (err) { alert('Hitilafu: ' + err.message); }
+      finally { btn.disabled = false; btn.textContent = 'Tuma'; }
+    }
+
+    function sendPay(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      closeM(); e.target.reset();
+      notify('Malipo 10,015: ' + fd.get('wa') + ' | Ref: ' + fd.get('ref'));
+      alert('Umetumwa! Admin atafungua akaunti yako.');
+    }
+
+    async function upd(id, obj) { await sb.from('profiles').update(obj).eq('id', id); await loadP(); }
+    async function delP(id) { await sb.from('profiles').delete().eq('id', id); await loadP(); }
+
+    document.getElementById('notesTxt').value = localStorage.getItem('db_notes') || 'Sheria za DirectBinti.com:\n1. Wiki 2 bure (siku 14).\n2. Baada ya siku 14 malipo ni TZS 10,015.\n3. Airtel 0699493579 (Sarah Chalo) / M-Pesa 0724789893.';
+    setT(localStorage.getItem('db_t') || '');
+    setF(localStorage.getItem('db_f') || '');
+    document.getElementById('tSel').value = localStorage.getItem('db_t') || '';
+    document.getElementById('fSel').value = localStorage.getItem('db_f') || '';
+    loadP();
+    if (sb) sb.channel('db-rt').on('postgres_changes', { event:'*', schema:'public', table:'profiles' }, loadP).subscribe();
+  </script>
+</body>
+</html>
