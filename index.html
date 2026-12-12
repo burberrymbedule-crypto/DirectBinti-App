@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DirectBinti.com — VIP Gold Showcase &amp; Wadada wa Afrika</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #07040e;
+      --surface: #120c20;
+      --surface-2: #1b1230;
+      --surface-3: #261942;
+      --text: #fcfaff;
+      --muted: #c2b6de;
+      --pink: #ec4899;
+      --rose: #f43f5e;
+      --violet: #8b5cf6;
+      --cyan: #38bdf8;
+      --gold: #f59e0b;
+      --gold-2: #fde68a;
+      --ok: #10b981;
+      --danger: #ef4444;
+      --border: rgba(255, 255, 255, 0.13);
+      --app-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body.theme-emerald {
+      --bg: #05120e; --surface: #0c211b; --surface-2: #123027; --surface-3: #194236;
+      --pink: #10b981; --violet: #059669;
+    }
+    body.theme-royal {
+      --bg: #060b19; --surface: #0e1730; --surface-2: #152246; --surface-3: #1d2f5e;
+      --pink: #3b82f6; --violet: #6366f1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--app-font);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(236, 72, 153, 0.22), transparent 40%),
+        radial-gradient(circle at 90% 6%, rgba(245, 158, 11, 0.18), transparent 38%),
+        radial-gradient(circle at 50% 65%, rgba(139, 92, 246, 0.12), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .font-sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .font-serif { font-family: Georgia, "Times New Roman", serif; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-cursive { font-family: "Brush Script MT", "Segoe Script", cursive; }
+    .font-display { font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 16px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.25), rgba(139, 92, 246, 0.22)), var(--surface);
+      border: 1px solid var(--border); border-radius: 24px; padding: 16px 18px; margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .brand-row { display: flex; align-items: center; gap: 14px; }
+    .logo-badge {
+      width: 62px; height: 62px; border-radius: 18px; flex-shrink: 0;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6 52%, #f59e0b);
+      display: grid; place-items: center; font-weight: 900; font-size: 21px; color: #fff;
+      box-shadow: 0 8px 26px rgba(236, 72, 153, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .brand-title {
+      font-size: 30px; font-weight: 900; margin: 0 0 3px 0; letter-spacing: -0.4px;
+      background: linear-gradient(90deg, #fff, #fbcfe8, var(--gold-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .top-cover-card {
+      position: relative; border-radius: 24px; overflow: hidden;
+      min-height: 300px; max-height: 400px; margin-bottom: 16px;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45); background: #090512;
+    }
+    .top-cover-card img {
+      width: 100%; height: 370px; object-fit: cover; object-position: center 20%; display: block;
+      animation: coverZoom 11s ease-in-out infinite alternate;
+    }
+    @keyframes coverZoom {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    .top-cover-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(7, 4, 14, 0.90) 0%, rgba(7, 4, 14, 0.62) 48%, rgba(7, 4, 14, 0.28) 100%);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 20px;
+    }
+    .cover-logo-bar {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(18, 12, 32, 0.82); border: 1px solid rgba(245, 158, 11, 0.55);
+      padding: 8px 14px; border-radius: 999px; width: fit-content; backdrop-filter: blur(6px);
+    }
+    .cover-logo-mini {
+      width: 30px; height: 30px; border-radius: 999px;
+      background: linear-gradient(135deg, #ec4899, #f59e0b);
+      color: #120816; font-weight: 900; font-size: 12px; display: grid; place-items: center;
+    }
+    .cover-headline { max-width: 640px; }
+    .cover-headline h2 { font-size: 28px; font-weight: 900; margin-bottom: 6px; color: #fff; }
+    @media (max-width: 640px) {
+      .top-cover-card, .top-cover-card img { min-height: 270px; height: 290px; }
+      .cover-headline h2 { font-size: 21px; }
+    }
+
+    .stats-strip {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px;
+    }
+    @media (max-width: 820px) { .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 13px 15px;
+    }
+    .stat-num { font-size: 22px; font-weight: 900; color: var(--gold-2); }
+
+    .spotlight-box {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.16), rgba(245, 158, 11, 0.14)), var(--surface);
+      border: 1px solid rgba(236, 72, 153, 0.4); border-radius: 20px; padding: 14px 16px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; margin-bottom: 16px;
+    }
+    .vip-board {
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.17), rgba(18, 12, 32, 0.98));
+      border: 1.5px solid rgba(245, 158, 11, 0.65); border-radius: 24px; padding: 18px; margin-bottom: 18px;
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.12);
+    }
+    .vip-board-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 12px;
+    }
+    @media (max-width: 1050px) { .vip-board-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .vip-board-grid { grid-template-columns: 1fr; } }
+
+    .profiles-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 14px; margin-top: 12px;
+    }
+    .pkg-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 12px;
+    }
+    .pkg-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 18px; padding: 15px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .pkg-card.gold {
+      border-color: var(--gold);
+      background: linear-gradient(165deg, rgba(245, 158, 11, 0.16), var(--surface-2));
+    }
+    .price-tag { font-size: 20px; font-weight: 800; color: var(--gold-2); margin: 6px 0; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .filters-bar { display: grid; grid-template-columns: 2fr repeat(6, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 1120px) { .filters-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .filters-bar { grid-template-columns: 1fr; } }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip-btn {
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .chip-btn.active {
+      background: linear-gradient(90deg, var(--pink), var(--violet)); border-color: transparent; color: #fff;
+    }
+
+    h1, h2, h3, h4, p { margin: 0 0 8px 0; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    button, input, select, textarea {
+      font-family: inherit; font-size: 13.5px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); padding: 9px 11px;
+    }
+    input, select, textarea { width: 100%; }
+    textarea { min-height: 80px; resize: vertical; }
+    button { cursor: pointer; font-weight: 700; width: auto; transition: transform 0.12s ease, opacity 0.12s ease; }
+    button:hover { opacity: 0.94; transform: translateY(-1px); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-pink { background: linear-gradient(90deg, var(--pink), var(--violet)); border: none; color: #fff; }
+    .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); border: none; color: #140e02; }
+    .btn-ok { background: var(--ok); border: none; color: #052116; }
+    .btn-danger { background: var(--danger); border: none; color: #fff; }
+    .btn-mini { padding: 7px 9px; font-size: 12px; border-radius: 10px; }
+    .btn-fav { background: var(--surface-3); border: 1px solid rgba(236, 72, 153, 0.45); color: #fbcfe8; }
+    .btn-fav.saved { background: rgba(236, 72, 153, 0.25); border-color: var(--pink); color: #fff; }
+    .btn-wa {
+      background: #16a34a; color: #fff; text-decoration: none; padding: 7px 10px;
+      border-radius: 10px; font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center;
+    }
+    .btn-call {
+      background: #2563eb; color: #fff; text-decoration: none; padding: 7px 10px;
+      border-radius: 10px; font-weight: 700; font-size: 12.5px; display: inline-flex; align-items: center;
+    }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+    }
+    .card.is-vip {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.13), var(--surface));
+    }
+    .media-box { position: relative; background: #06040b; aspect-ratio: 4 / 3; overflow: hidden; }
+    .media-box img, .media-box video {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+    }
+
+    .new-pill {
+      position: absolute; top: 10px; right: 10px;
+      background: linear-gradient(90deg, #ec4899, #f43f5e); color: #fff;
+      font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; z-index: 3;
+    }
+    .vip-slot-tag {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(245, 158, 11, 0.96); color: #130d01;
+      font-size: 11px; font-weight: 900; padding: 4px 10px; border-radius: 999px; z-index: 3;
+    }
+    .online-dot {
+      position: absolute; bottom: 10px; left: 10px; z-index: 3;
+      background: rgba(16, 185, 129, 0.92); color: #052116;
+      font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    }
+
+    .card-body { padding: 13px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+    .badges-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .badge.verified { border-color: var(--cyan); color: #7dd3fc; background: rgba(56, 189, 248, 0.12); }
+    .badge.vip { border-color: var(--gold); color: var(--gold-2); background: rgba(245, 158, 11, 0.14); }
+    .badge.paid { border-color: var(--ok); color: #6ee7b7; background: rgba(16, 185, 129, 0.14); }
+    .badge.new { border-color: #f472b6; color: #fbcfe8; background: rgba(236, 72, 153, 0.18); }
+
+    .auto-bio-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px; font-size: 12.5px;
+    }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.84);
+      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 80;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      max-width: 740px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 18px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 580px) { .two-col { grid-template-columns: 1fr; } }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+    .admin-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-bottom: 10px;
+    }
+    .right { margin-left: auto; }
+    .site-footer {
+      text-align: center; padding: 20px 12px 28px; color: var(--muted); font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand-row">
+        <div class="logo-badge" aria-label="DirectBinti Logo">DB</div>
+        <div>
+          <h1 class="brand-title">DirectBinti.com</h1>
+          <p id="statusText" class="muted">Inaunganisha na Supabase...</p>
+          <p class="muted">Kujiunga ni <strong>Bure Wiki 2 (Siku 14)</strong> — Wadada 100 wa kwanza bure! Baada ya siku 14 malipo huanza au omba siku 2 ziada.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <select id="topFontSwitcher" onchange="applyTopFont()" style="width:auto;" title="Badili Font">
+          <option value="font-sans">Font: Sans</option>
+          <option value="font-serif">Font: Serif</option>
+          <option value="font-cursive">Font: Cursive</option>
+          <option value="font-mono">Font: Mono</option>
+          <option value="font-display">Font: Display</option>
+        </select>
+        <button class="btn-pink" onclick="openJoinModal('Wiki 2 Bure (Siku 14)')">+ Jiunge Sasa</button>
+        <button class="btn-gold" onclick="openPayModal()">Malipo &amp; Siku 2</button>
+        <button onclick="openSafetyModal()">Masharti &amp; Usalama</button>
+        <button onclick="openFeedbackModal()">Maoni / Ripoti</button>
+        <button onclick="openSettingsModal()">Settings</button>
+        <button class="btn-ok" onclick="openAdminModal()">Admin Pekee</button>
+      </div>
+    </div>
+
+    <div class="top-cover-card">
+      <img
+        src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+        alt="Direct Binti Glam African Lady Makeup"
+        loading="eager"
+      />
+      <div class="top-cover-overlay">
+        <div class="cover-logo-bar">
+          <span class="cover-logo-mini">DB</span>
+          <strong style="color:#fde68a;font-size:13px;letter-spacing:0.4px;">DIRECT BINTI • AFRIKA</strong>
+        </div>
+
+        <div class="cover-headline">
+          <h2>Direct Binti — Wadada wa Kiafrika Wenye Mvuto na Hadhi</h2>
+          <p class="muted" style="color:#f5effc;">
+            Wadada, warembo, mashangazi, na mabinti wa Kiafrika kutoka Tanzania, Kenya, Uganda, Nigeria, Ghana na kwingineko.
+          </p>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn-pink" onclick="openJoinModal('Wiki 2 Bure (Siku 14)')">Jiunge Bure Wiki 2</button>
+            <button class="btn-gold" onclick="openJoinModal('GOLD / VIP - TSh 33,000 / Mwezi')">Chagua VIP Gold</button>
+            <button onclick="copyPayDetails()">Nakili Namba za Malipo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-strip">
+      <div class="stat-box">
+        <div class="muted">Jumla ya Wadada wa Afrika</div>
+        <div id="statTotalLadies" class="stat-num">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="muted">VIP Gold Showcase</div>
+        <div id="statVipCount" class="stat-num">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="muted">Nafasi za Bure Zilizobaki</div>
+        <div id="statFreeLeft" class="stat-num">100</div>
+      </div>
+      <div class="stat-box">
+        <div class="muted">Waliohifadhiwa (Favorites)</div>
+        <div id="statFavCount" class="stat-num">0</div>
+      </div>
+    </div>
+
+    <div id="dailySpotlightBox" class="spotlight-box"></div>
+
+    <div class="vip-board">
+      <div class="row">
+        <div>
+          <h2 id="vipBoardTitle">VIP Gold Showcase — Wadada Wakuu (3 - 4 VIP)</h2>
+          <p class="muted">Sehemu maalum ya juu yenye wadada watatu hadi wanne wa VIP Gold waliowekwa na Admin.</p>
+        </div>
+        <span class="badge vip right">VIP GOLD SHOWCASE</span>
+      </div>
+      <div id="vipBoardGrid" class="vip-board-grid"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Vifurushi, Wiki 2 Bure &amp; Wadada 100 wa Kwanza</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <span class="muted">
+          Malipo: <strong>0699493579 SARAH CHARLO (AIRTEL MONEY)</strong> &amp; <strong>0724789873 LOVENESS FUNDI (MPESA)</strong>.
+        </span>
+        <button class="btn-mini" onclick="copySinglePay('Airtel Money: 0699493579 (SARAH CHARLO)')">Nakili Airtel</button>
+        <button class="btn-mini" onclick="copySinglePay('M-Pesa: 0724789873 (LOVENESS FUNDI)')">Nakili M-Pesa</button>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg-card">
+          <div>
+            <span class="badge paid">WIKI 2 BURE (SIKU 14)</span>
+            <div class="price-tag">BURE <span class="muted">/ Siku 14 (100 wa Kwanza)</span></div>
+            <p class="muted">• Kujiunga bure wiki 2<br />• Picha, Video, Nyota &amp; Hobbies<br />• Baada ya siku 14 lipa au omba siku 2</p>
+          </div>
+          <button class="btn-ok" onclick="openJoinModal('Wiki 2 Bure (Siku 14)')">Jiunge Bure Wiki 2</button>
+        </div>
+        <div class="pkg-card">
+          <div>
+            <span class="badge">BRONZE</span>
+            <div class="price-tag">TSh 15,000 <span class="muted">/ Mwezi</span></div>
+            <p class="muted">• Wasifu Kamili, Picha &amp; Video<br />• WhatsApp + Simu<br />• Siku 30</p>
+          </div>
+          <button class="btn-pink" onclick="openJoinModal('BRONZE - TSh 15,000 / Mwezi')">Chagua Bronze</button>
+        </div>
+        <div class="pkg-card">
+          <div>
+            <span class="badge verified">SILVER</span>
+            <div class="price-tag">TSh 25,000 <span class="muted">/ Mwezi</span></div>
+            <p class="muted">• Maelezo ya Kina, Kazi &amp; Hobbies<br />• WhatsApp + Simu + Social<br />• Siku 30</p>
+          </div>
+          <button class="btn-pink" onclick="openJoinModal('SILVER - TSh 25,000 / Mwezi')">Chagua Silver</button>
+        </div>
+        <div class="pkg-card gold">
+          <div>
+            <span class="badge vip">GOLD / VIP</span>
+            <div class="price-tag">TSh 33,000 <span class="muted">/ Mwezi</span></div>
+            <p class="muted">• Nafasi Kwenye VIP Gold Showcase<br />• Picha, Video &amp; Beji ya VIP<br />• Siku 30</p>
+          </div>
+          <button class="btn-gold" onclick="openJoinModal('GOLD / VIP - TSh 33,000 / Mwezi')">Chagua Gold / VIP</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="filters-bar">
+        <input id="qInput" type="text" placeholder="Tafuta jina, nyota, mkoa, eneo, hobby..." oninput="renderDirectory()" />
+        <select id="kindFilter" onchange="renderDirectory()">
+          <option value="">Aina Zote za Wadada</option>
+          <option value="Mdada">Mdada</option>
+          <option value="Mrembo">Mrembo</option>
+          <option value="Mshangazi">Mshangazi</option>
+          <option value="Binti Mrembo">Binti Mrembo</option>
+          <option value="Dada wa Mjini">Dada wa Mjini</option>
+        </select>
+        <select id="countryFilter" onchange="onCountryFilterChange()">
+          <option value="">Nchi Zote za Afrika</option>
+        </select>
+        <select id="regionFilter" onchange="renderDirectory()">
+          <option value="">Mikoa / Miji Yote</option>
+        </select>
+        <select id="ageFilter" onchange="renderDirectory()">
+          <option value="">Umri Wote</option>
+          <option value="18-23">18 - 23 yrs</option>
+          <option value="24-29">24 - 29 yrs</option>
+          <option value="30+">30+ yrs</option>
+        </select>
+        <select id="zodiacFilter" onchange="renderDirectory()">
+          <option value="">Nyota Zote</option>
+          <option value="Aries">Aries</option><option value="Taurus">Taurus</option><option value="Gemini">Gemini</option>
+          <option value="Cancer">Cancer</option><option value="Leo">Leo</option><option value="Virgo">Virgo</option>
+          <option value="Libra">Libra</option><option value="Scorpio">Scorpio</option><option value="Sagittarius">Sagittarius</option>
+          <option value="Capricorn">Capricorn</option><option value="Aquarius">Aquarius</option><option value="Pisces">Pisces</option>
+        </select>
+        <select id="sortFilter" onchange="renderDirectory()">
+          <option value="newest">Wapya Kwanza</option>
+          <option value="vip">VIP Kwanza</option>
+          <option value="name">Kwa Jina (A-Z)</option>
+        </select>
+      </div>
+
+      <div class="chip-row">
+        <span class="muted" style="align-self:center;">Mikoa Maarufu:</span>
+        <button class="chip-btn" onclick="quickRegion('Dar es Salaam')">Dar es Salaam</button>
+        <button class="chip-btn" onclick="quickRegion('Arusha')">Arusha</button>
+        <button class="chip-btn" onclick="quickRegion('Mwanza')">Mwanza</button>
+        <button class="chip-btn" onclick="quickRegion('Dodoma')">Dodoma</button>
+        <button class="chip-btn" onclick="quickRegion('Nairobi')">Nairobi</button>
+        <button class="chip-btn" onclick="quickRegion('Zanzibar Mjini Magharibi')">Zanzibar</button>
+      </div>
+
+      <div class="chip-row">
+        <button id="chipAll" class="chip-btn active" onclick="setQuickBadge('all')">Wote</button>
+        <button id="chipVerified" class="chip-btn" onclick="setQuickBadge('verified')">✓ Blue Tick</button>
+        <button id="chipNew" class="chip-btn" onclick="setQuickBadge('new')">Wapya (NEW)</button>
+        <button id="chipFavs" class="chip-btn" onclick="setQuickBadge('favs')">♥ Waliohifadhiwa (<span id="chipFavNum">0</span>)</button>
+        <button class="chip-btn" onclick="resetAllFilters()">Safisha Vichujio</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 id="allProfilesTitle">Wadada Wengi wa Afrika — All Profiles</h2>
+      <p class="muted">Chagua wasifu wowote kuona picha, video, nyota, hobbies, kuhifadhi, kushiriki, kuripoti au kuwasiliana.</p>
+      <div id="allProfilesGrid" class="profiles-grid"></div>
+    </div>
+
+    <div class="site-footer">
+      <strong>DirectBinti.com</strong> • Wadada, Warembo &amp; Mashangazi wa Afrika • Malipo: Airtel 0699493579 (Sarah Charlo) &amp; M-Pesa 0724789873 (Loveness Fundi).
+    </div>
+  </div>
+
+  <!-- Join Modal -->
+  <div id="joinModal" class="modal-bg" onclick="if(event.target===this)closeModal('joinModal')">
+    <div class="modal">
+      <h3>Jiunge DirectBinti.com (Chagua Kiotomatiki)</h3>
+      <p class="muted">Chagua kwa urahisi na ubonyeze kitufe cha kujaza wasifu kiotomatiki kama mdada anavyojieleza.</p>
+      <form id="joinForm" onsubmit="handleJoinSubmit(event)">
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" class="btn-ok" onclick="autoFillLadyBio()">Jaza Wasifu wa Mdada Kiotomatiki</button>
+          <button type="button" onclick="autoFillSampleContact()">Jaza Namba &amp; Mitandao Mfano</button>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Aina ya Mdada</label>
+            <select id="fKind" onchange="autoFillLadyBio()">
+              <option value="Mdada">Mdada</option>
+              <option value="Mrembo">Mrembo</option>
+              <option value="Mshangazi">Mshangazi</option>
+              <option value="Binti Mrembo">Binti Mrembo</option>
+              <option value="Dada wa Mjini">Dada wa Mjini</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Jina Lako</label>
+            <input id="fName" type="text" required placeholder="Mfano: Zuri / Mshangazi Tunu" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Umri (Chagua)</label>
+            <select id="fAge"></select>
+          </div>
+          <div class="field">
+            <label>Lugha Baada ya Kujiunga</label>
+            <select id="fLang">
+              <option value="sw">Kiswahili</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Mwezi wa Kuzaliwa (Nyota Otomatiki)</label>
+            <select id="fBirthMonth" onchange="previewZodiac()">
+              <option value="1">Januari</option><option value="2">Februari</option><option value="3">Machi</option>
+              <option value="4">Aprili</option><option value="5">Mei</option><option value="6">Juni</option>
+              <option value="7">Julai</option><option value="8">Agosti</option><option value="9">Septemba</option>
+              <option value="10">Oktoba</option><option value="11">Novemba</option><option value="12">Desemba</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nyota (Zodiac)</label>
+            <input id="fZodiacPreview" type="text" readonly />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Nchi (Afrika)</label>
+            <select id="fCountry" onchange="populateJoinRegions()"></select>
+          </div>
+          <div class="field">
+            <label>Mkoa / Mji</label>
+            <select id="fRegion" onchange="populateJoinAreas()" required></select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Eneo / Mtaa (Kulingana na Mkoa)</label>
+            <select id="fAreaSelect" onchange="syncAreaFromSelect()"></select>
+            <input id="fAreaCustom" type="text" placeholder="Au andika eneo jingine" style="margin-top:6px;" />
+          </div>
+          <div class="field">
+            <label>Kifurushi</label>
+            <select id="fPackage">
+              <option value="Wiki 2 Bure (Siku 14)">Wiki 2 Bure (Siku 14)</option>
+              <option value="BRONZE - TSh 15,000 / Mwezi">BRONZE - TSh 15,000 / Mwezi</option>
+              <option value="SILVER - TSh 25,000 / Mwezi">SILVER - TSh 25,000 / Mwezi</option>
+              <option value="GOLD / VIP - TSh 33,000 / Mwezi">GOLD / VIP - TSh 33,000 / Mwezi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Kodi Namba &amp; Simu</label>
+            <div class="row" style="gap:6px;">
+              <input id="fCountryCode" type="text" value="+255" style="max-width:78px;" />
+              <input id="fPhone" type="text" required placeholder="712345678" style="flex:1;" />
+            </div>
+          </div>
+          <div class="field">
+            <label>WhatsApp</label>
+            <input id="fWhatsapp" type="text" required placeholder="+255712345678" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Hobbies (Chagua)</label>
+            <select id="fHobbiesPreset" onchange="applyHobbyPreset()">
+              <option value="">-- Chagua Hobby --</option>
+              <option value="Muziki, Kusafiri &amp; Mitindo">Muziki, Kusafiri &amp; Mitindo</option>
+              <option value="Kupika, Filamu &amp; Utulivu">Kupika, Filamu &amp; Utulivu</option>
+              <option value="Mazoezi, Dansi &amp; Picha">Mazoezi, Dansi &amp; Picha</option>
+              <option value="Kusoma, Kahawa &amp; Mazungumzo">Kusoma, Kahawa &amp; Mazungumzo</option>
+            </select>
+            <input id="fHobbies" type="text" placeholder="Hobbies" style="margin-top:6px;" />
+          </div>
+          <div class="field">
+            <label>Tabia (Chagua)</label>
+            <select id="fTraitsPreset" onchange="applyTraitPreset()">
+              <option value="">-- Chagua Tabia --</option>
+              <option value="Mcheshi, mkarimu na mwaminifu">Mcheshi, mkarimu na mwaminifu</option>
+              <option value="Mpole, msikivu na mchangamfu">Mpole, msikivu na mchangamfu</option>
+              <option value="Mwenye mvuto, makini na rafiki">Mwenye mvuto, makini na rafiki</option>
+            </select>
+            <input id="fTraits" type="text" placeholder="Tabia" style="margin-top:6px;" />
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label>Kazi (Chagua)</label>
+            <select id="fOccupationPreset" onchange="applyOccupationPreset()">
+              <option value="">-- Chagua Kazi --</option>
+              <option value="Mjasiriamali">Mjasiriamali</option>
+              <option value="Mwanamitindo &amp; Content Creator">Mwanamitindo &amp; Content Creator</option>
+              <option value="Mwanafunzi wa Chuo">Mwanafunzi wa Chuo</option>
+              <option value="Mfanyabiashara">Mfanyabiashara</option>
+            </select>
+            <input id="fOccupation" type="text" placeholder="Kazi" style="margin-top:6px;" />
+          </div>
+          <div class="field">
+            <label>Font ya Wasifu</label>
+            <select id="fFont">
+              <option value="font-sans">Sans</option><option value="font-serif">Serif</option>
+              <option value="font-cursive">Cursive</option><option value="font-mono">Mono</option><option value="font-display">Display</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="field"><label>Instagram (Hiari)</label><input id="fInstagram" type="text" placeholder="@jina" /></div>
+          <div class="field"><label>TikTok (Hiari)</label><input id="fTiktok" type="text" placeholder="@jina" /></div>
+        </div>
+
+        <div class="field">
+          <label>Wasifu Wako (Bio)</label>
+          <textarea id="fBio" required placeholder="Bonyeza 'Jaza Wasifu wa Mdada Kiotomatiki' au andika hapa..."></textarea>
+        </div>
+
+        <div class="two-col">
+          <div class="field"><label>Picha ya Wasifu (Max 10MB)</label><input id="fPhoto" type="file" accept="image/*" /></div>
+          <div class="field"><label>Video ya Wasifu (Max 30MB)</label><input id="fVideo" type="file" accept="video/*" /></div>
+        </div>
+
+        <div class="admin-box">
+          <strong>Malipo &amp; Maombi</strong>
+          <p class="muted">Malipo: <strong>0699493579 SARAH CHARLO (AIRTEL MONEY)</strong> / <strong>0724789873 LOVENESS FUNDI (MPESA)</strong>.</p>
+          <input id="fPayRef" type="text" placeholder="Kumbukumbu ya malipo (hiari kwa wiki 2 bure)" style="margin-bottom:8px;" />
+          <div class="row">
+            <label class="muted" style="display:flex;align-items:center;gap:6px;"><input id="fReqVerified" type="checkbox" style="width:auto;" /> Omba Blue Tick</label>
+            <label class="muted" style="display:flex;align-items:center;gap:6px;"><input id="fReqVip" type="checkbox" style="width:auto;" /> Omba VIP Showcase</label>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="joinSubmitBtn" type="submit" class="btn-pink">Kamilisha Usajili</button>
+          <button type="button" onclick="closeModal('joinModal')">Funga</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment & Extra 2 Days Modal -->
+  <div id="payModal" class="modal-bg" onclick="if(event.target===this)closeModal('payModal')">
+    <div class="modal">
+      <h3>Malipo, Wiki 2 Bure &amp; Ombi la Siku 2 Ziada</h3>
+      <div class="admin-box">
+        <p><strong>AIRTEL MONEY:</strong> 0699493579 — SARAH CHARLO</p>
+        <p><strong>MPESA:</strong> 0724789873 — LOVENESS FUNDI</p>
+        <p class="muted">Kujiunga ni <strong>Bure Wiki 2 (Siku 14)</strong> na <strong>wadada 100 wa kwanza</strong> bure. Baada ya siku 14 unaweza kuomba <strong>Siku 2 za ziada</strong>.</p>
+        <div class="row" style="margin-top:6px;">
+          <button class="btn-mini" onclick="copySinglePay('0699493579 SARAH CHARLO (AIRTEL MONEY)')">Nakili Airtel</button>
+          <button class="btn-mini" onclick="copySinglePay('0724789873 LOVENESS FUNDI (MPESA)')">Nakili M-Pesa</button>
+          <button class="btn-mini" onclick="copyPayDetails()">Nakili Zote</button>
+        </div>
+      </div>
+      <div class="admin-box">
+        <strong>Omba Siku 2 za Ziada</strong>
+        <div class="field" style="margin-top:8px;">
+          <label>Namba ya Simu ya Wasifu Wako</label>
+          <input id="extra2Phone" type="text" placeholder="Mfano: 0712345678" />
+        </div>
+        <button class="btn-ok" onclick="requestExtraTwoDays()">Omba Siku 2 Ziada</button>
+        <p id="extra2StatusMsg" class="muted" style="margin-top:8px;"></p>
+      </div>
+      <button onclick="closeModal('payModal')">Funga</button>
+    </div>
+  </div>
+
+  <!-- Safety & Rules Modal -->
+  <div id="safetyModal" class="modal-bg" onclick="if(event.target===this)closeModal('safetyModal')">
+    <div class="modal">
+      <h3>Masharti, Heshima na Usalama — DirectBinti.com</h3>
+      <div class="admin-box">
+        <p>1. <strong>Heshima ya Kwanza:</strong> Tumia lugha ya staha na heshima unapowasiliana na wadada au watumiaji wengine.</p>
+        <p>2. <strong>Tahadhari ya Malipo:</strong> Malipo ya vifurushi hufanyika kupitia namba rasmi zilizotajwa pekee (Airtel 0699493579 Sarah Charlo / M-Pesa 0724789873 Loveness Fundi).</p>
+        <p>3. <strong>Usalama Binafsi:</strong> Usitume nywila au taarifa nyeti zisizohitajika; tumia kitufe cha <strong>Ripoti</strong> ukiona wasifu unaokiuka taratibu.</p>
+      </div>
+      <button onclick="closeModal('safetyModal')">Nimeelewa — Funga</button>
+    </div>
+  </div>
+
+  <!-- Feedback / Report Modal -->
+  <div id="feedbackModal" class="modal-bg" onclick="if(event.target===this)closeModal('feedbackModal')">
+    <div class="modal">
+      <h3>Maoni au Ripoti / Malalamiko</h3>
+      <form onsubmit="submitFeedback(event)">
+        <div class="two-col">
+          <div class="field"><label>Jina Lako (Hiari)</label><input id="fbName" type="text" /></div>
+          <div class="field">
+            <label>Aina</label>
+            <select id="fbCategory">
+              <option value="Maoni">Maoni</option>
+              <option value="Malalamiko">Malalamiko ya Huduma / Profile</option>
+              <option value="Ripoti Wasifu">Ripoti Wasifu</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label>Mdada Husika (Kama ni malalamiko / ripoti)</label><input id="fbTarget" type="text" /></div>
+        <div class="field"><label>Ujumbe</label><textarea id="fbMessage" required></textarea></div>
+        <div class="row"><button type="submit" class="btn-pink">Tuma</button><button type="button" onclick="closeModal('feedbackModal')">Funga</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-bg" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="modal">
+      <h3>Settings — Lugha na Muonekano</h3>
+      <div class="field">
+        <label>Lugha (Language)</label>
+        <select id="langSelect" onchange="applyLanguage()"><option value="sw">Kiswahili</option><option value="en">English</option></select>
+      </div>
+      <div class="field">
+        <label>Mandhari (Theme)</label>
+        <select id="themeSelect" onchange="applyTheme()">
+          <option value="">Violet Night</option><option value="theme-emerald">Emerald Luxury</option><option value="theme-royal">Royal Sapphire</option>
+        </select>
+      </div>
+      <button onclick="closeModal('settingsModal')">Funga</button>
+    </div>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="detailModal" class="modal-bg" onclick="if(event.target===this)closeModal('detailModal')">
+    <div id="detailContent" class="modal"></div>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="adminModal" class="modal-bg" onclick="if(event.target===this)closeModal('adminModal')">
+    <div class="modal" style="max-width:920px;">
+      <div class="row"><h3>Admin Panel &amp; Wasaidizi wa Miamala</h3><button class="right" onclick="closeModal('adminModal')">Funga</button></div>
+      <div id="adminAuthBox">
+        <p class="muted">PIN ya Admin (Default: <strong>2026</strong>) au PIN ya msaidizi.</p>
+        <div class="row">
+          <input id="adminPinInput" type="password" placeholder="PIN ya Admin" style="max-width:220px;" />
+          <button class="btn-ok" onclick="adminLogin()">Ingia Admin</button>
+        </div>
+      </div>
+      <div id="adminDashBox" style="display:none;">
+        <div class="admin-box">
+          <div class="row">
+            <input id="newPinField" type="text" placeholder="Badili PIN Kuu" style="max-width:200px;" />
+            <button onclick="changeAdminPin()">Hifadhi PIN</button>
+            <button class="right" onclick="adminLogout()">Toka Admin</button>
+          </div>
+          <p id="adminMetrics" class="muted" style="margin-top:8px;"></p>
+        </div>
+        <div class="admin-box">
+          <strong>Ongeza Admin Msaidizi</strong>
+          <div class="two-col" style="margin-top:8px;">
+            <input id="staffName" type="text" placeholder="Jina la msaidizi" />
+            <input id="staffPhone" type="text" placeholder="Simu" />
+          </div>
+          <div class="two-col" style="margin-top:8px;">
+            <input id="staffPin" type="text" placeholder="PIN ya msaidizi" />
+            <input id="staffRole" type="text" placeholder="Jukumu (mfano Miamala)" />
+          </div>
+          <div class="row" style="margin-top:8px;"><button class="btn-ok" onclick="addAssistantAdmin()">+ Ongeza Msaidizi</button></div>
+          <div id="staffList" style="margin-top:8px;"></div>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button onclick="setAdminView('all')">Wote</button>
+          <button onclick="setAdminView('requests')">Requests &amp; Siku 2</button>
+          <button onclick="setAdminView('payment')">Malipo &amp; Ref</button>
+          <button onclick="setAdminView('bluetick')">Blue Tick</button>
+          <button onclick="setAdminView('vipboard')">VIP Showcase (3-4)</button>
+          <button onclick="setAdminView('feedback')">Maoni &amp; Ripoti</button>
+        </div>
+        <input id="adminSearchInput" type="text" placeholder="Tafuta..." oninput="renderAdminWorkspace()" style="margin-bottom:10px;" />
+        <div id="adminWorkspace"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SB_URL = "https://azmpfmlkhaikdufmokma.supabase.co";
+    const SB_KEY = "sb_publishable_6I7dGqspGNEA6KoP061uxg_s4-b6OOc";
+    const MEDIA_BUCKET = "profile-photos";
+    const FREE_FIRST_CAP = 100;
+    const db = window.supabase.createClient(SB_URL, SB_KEY);
+
+    const DEMO_LADIES = [
+      {
+        id: "lady_1", created_at: Date.now() - 3600000, profile_kind: "Mshangazi",
+        name: "Mshangazi Tunu", age: "31", birth_month: 8, zodiac: "Leo / Virgo",
+        country_code: "+255", country: "Tanzania", region: "Dar es Salaam", area: "Masaki",
+        phone: "712002201", whatsapp: "+255712002201", preferred_lang: "sw",
+        package_name: "GOLD / VIP - TSh 33,000 / Mwezi", payment_ref: "VIP-DAR-01",
+        hobbies: "Muziki, Kusafiri & Mitindo", traits: "Mcheshi, mkarimu na mwaminifu",
+        occupation: "Mjasiriamali", font_style: "font-sans",
+        photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: true, vip_rank: 1, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Dar es Salaam, napenda maisha ya utulivu, ukarimu na mazungumzo yenye furaha."
+      },
+      {
+        id: "lady_2", created_at: Date.now() - 7200000, profile_kind: "Mrembo",
+        name: "Wanjiku Luxe", age: "24", birth_month: 5, zodiac: "Taurus / Gemini",
+        country_code: "+254", country: "Kenya", region: "Nairobi", area: "Westlands",
+        phone: "722002202", whatsapp: "+254722002202", preferred_lang: "en",
+        package_name: "GOLD / VIP - TSh 33,000 / Mwezi", payment_ref: "VIP-NBO-02",
+        hobbies: "Mazoezi, Dansi & Picha", traits: "Mwenye mvuto, makini na rafiki",
+        occupation: "Mwanamitindo & Content Creator", font_style: "font-serif",
+        photo: "https://images.unsplash.com/photo-1523824921871-d6f1a15151f1?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: true, vip_rank: 2, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Nairobi Westlands, napenda mitindo, safari na kampuni nzuri yenye heshima."
+      },
+      {
+        id: "lady_3", created_at: Date.now() - 10800000, profile_kind: "Mshangazi",
+        name: "Mshangazi Salma", age: "29", birth_month: 10, zodiac: "Libra / Scorpio",
+        country_code: "+255", country: "Tanzania", region: "Arusha", area: "Njiro",
+        phone: "754002203", whatsapp: "+255754002203", preferred_lang: "sw",
+        package_name: "GOLD / VIP - TSh 33,000 / Mwezi", payment_ref: "VIP-ARS-03",
+        hobbies: "Kusoma, Kahawa & Mazungumzo", traits: "Mpole, msikivu na mchangamfu",
+        occupation: "Mfanyabiashara", font_style: "font-display",
+        photo: "https://images.unsplash.com/photo-1509967419530-da38b4704bc6?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: true, vip_rank: 3, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Arusha, napenda utulivu, kujali na mawasiliano ya moja kwa moja."
+      },
+      {
+        id: "lady_4", created_at: Date.now() - 14400000, profile_kind: "Binti Mrembo",
+        name: "Neema Glam", age: "22", birth_month: 7, zodiac: "Cancer / Leo",
+        country_code: "+255", country: "Tanzania", region: "Dar es Salaam", area: "Sinza",
+        phone: "713002204", whatsapp: "+255713002204", preferred_lang: "sw",
+        package_name: "GOLD / VIP - TSh 33,000 / Mwezi", payment_ref: "VIP-DAR-04",
+        hobbies: "Muziki, Kusafiri & Mitindo", traits: "Mcheshi, mkarimu na mwaminifu",
+        occupation: "Mwanamitindo & Content Creator", font_style: "font-sans",
+        photo: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: true, vip_rank: 4, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Sinza Dar, napenda furaha, muziki na watu makini."
+      },
+      {
+        id: "lady_5", created_at: Date.now() - 18000000, profile_kind: "Mdada",
+        name: "Halima K", age: "21", birth_month: 2, zodiac: "Aquarius / Pisces",
+        country_code: "+255", country: "Tanzania", region: "Mwanza", area: "Rock City",
+        phone: "768002205", whatsapp: "+255768002205", preferred_lang: "sw",
+        package_name: "SILVER - TSh 25,000 / Mwezi", payment_ref: "SLV-MWZ-05",
+        hobbies: "Kupika, Filamu & Utulivu", traits: "Mpole, msikivu na mchangamfu",
+        occupation: "Mjasiriamali", font_style: "font-sans",
+        photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: false, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Mwanza, napenda kupika, filamu na mazungumzo matamu."
+      },
+      {
+        id: "lady_6", created_at: Date.now() - 21600000, profile_kind: "Dada wa Mjini",
+        name: "Aisha B", age: "24", birth_month: 4, zodiac: "Aries / Taurus",
+        country_code: "+255", country: "Tanzania", region: "Dodoma", area: "Area D",
+        phone: "714002206", whatsapp: "+255714002206", preferred_lang: "sw",
+        package_name: "BRONZE - TSh 15,000 / Mwezi", payment_ref: "BRZ-DOD-06",
+        hobbies: "Kusoma, Kahawa & Mazungumzo", traits: "Mcheshi, mkarimu na mwaminifu",
+        occupation: "Mwanafunzi wa Chuo", font_style: "font-cursive",
+        photo: "https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Dodoma, mchangamfu na napenda marafiki wenye nia njema."
+      },
+      {
+        id: "lady_7", created_at: Date.now() - 25200000, profile_kind: "Mrembo",
+        name: "Amaka N", age: "23", birth_month: 6, zodiac: "Gemini / Cancer",
+        country_code: "+234", country: "Nigeria", region: "Lagos", area: "Lekki",
+        phone: "803002207", whatsapp: "+234803002207", preferred_lang: "en",
+        package_name: "SILVER - TSh 25,000 / Mwezi", payment_ref: "SLV-LAG-07",
+        hobbies: "Mazoezi, Dansi & Picha", traits: "Mwenye mvuto, makini na rafiki",
+        occupation: "Mjasiriamali", font_style: "font-serif",
+        photo: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: false, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi, napenda picha, safari, muziki na utulivu."
+      },
+      {
+        id: "lady_8", created_at: Date.now() - 28800000, profile_kind: "Mshangazi",
+        name: "Mshangazi Doreen", age: "32", birth_month: 11, zodiac: "Scorpio / Sagittarius",
+        country_code: "+255", country: "Tanzania", region: "Dar es Salaam", area: "Mikocheni",
+        phone: "784002208", whatsapp: "+255784002208", preferred_lang: "sw",
+        package_name: "SILVER - TSh 25,000 / Mwezi", payment_ref: "SLV-DAR-08",
+        hobbies: "Muziki, Kusafiri & Mitindo", traits: "Mcheshi, mkarimu na mwaminifu",
+        occupation: "Mfanyabiashara", font_style: "font-sans",
+        photo: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Mikocheni, napenda kampuni ya heshima na mazungumzo ya wazi."
+      },
+      {
+        id: "lady_9", created_at: Date.now() - 32400000, profile_kind: "Mdada",
+        name: "Nakato R", age: "22", birth_month: 3, zodiac: "Pisces / Aries",
+        country_code: "+256", country: "Uganda", region: "Kampala", area: "Kololo",
+        phone: "772002209", whatsapp: "+256772002209", preferred_lang: "en",
+        package_name: "Wiki 2 Bure (Siku 14)", payment_ref: "",
+        hobbies: "Kupika, Filamu & Utulivu", traits: "Mpole, msikivu na mchangamfu",
+        occupation: "Mwanafunzi wa Chuo", font_style: "font-sans",
+        photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: false, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Kampala, napenda filamu, muziki na kujifunza mambo mapya."
+      },
+      {
+        id: "lady_10", created_at: Date.now() - 36000000, profile_kind: "Binti Mrembo",
+        name: "Khadija M", age: "25", birth_month: 9, zodiac: "Virgo / Libra",
+        country_code: "+255", country: "Tanzania", region: "Zanzibar Mjini Magharibi", area: "Stone Town",
+        phone: "777002210", whatsapp: "+255777002210", preferred_lang: "sw",
+        package_name: "BRONZE - TSh 15,000 / Mwezi", payment_ref: "BRZ-ZNZ-10",
+        hobbies: "Kusoma, Kahawa & Mazungumzo", traits: "Mcheshi, mkarimu na mwaminifu",
+        occupation: "Mjasiriamali", font_style: "font-serif",
+        photo: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Zanzibar, napenda ukarimu, utulivu na safari."
+      },
+      {
+        id: "lady_11", created_at: Date.now() - 39600000, profile_kind: "Dada wa Mjini",
+        name: "Efua L", age: "24", birth_month: 12, zodiac: "Sagittarius / Capricorn",
+        country_code: "+233", country: "Ghana", region: "Accra", area: "Osu",
+        phone: "244002211", whatsapp: "+233244002211", preferred_lang: "en",
+        package_name: "Wiki 2 Bure (Siku 14)", payment_ref: "",
+        hobbies: "Muziki, Kusafiri & Mitindo", traits: "Mwenye mvuto, makini na rafiki",
+        occupation: "Mjasiriamali", font_style: "font-sans",
+        photo: "https://images.unsplash.com/photo-1502823403499-6ccfcf4fb453?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: false, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi, napenda tabasamu, muziki na mawasiliano mazuri."
+      },
+      {
+        id: "lady_12", created_at: Date.now() - 43200000, profile_kind: "Mshangazi",
+        name: "Mshangazi Nadia", age: "30", birth_month: 1, zodiac: "Capricorn / Aquarius",
+        country_code: "+254", country: "Kenya", region: "Mombasa", area: "Nyali",
+        phone: "720002212", whatsapp: "+254720002212", preferred_lang: "en",
+        package_name: "SILVER - TSh 25,000 / Mwezi", payment_ref: "SLV-MBA-12",
+        hobbies: "Mazoezi, Dansi & Picha", traits: "Mcheshi, mkarimu na mwaminifu",
+        occupation: "Mfanyabiashara", font_style: "font-display",
+        photo: "https://images.unsplash.com/photo-1524250506787-8c54c19a3858?auto=format&fit=crop&w=900&q=80",
+        video: "", verified: true, first_priority: false, vip_rank: 999, paid: true, banned: false, status: "active",
+        bio: "Mimi mdada mrembo mshangazi wa Mombasa Nyali, napenda ufukwe, furaha na heshima."
+      }
+    ];
+
+    const COUNTRY_CODES = {
+      "Tanzania": "+255", "Kenya": "+254", "Uganda": "+256", "Rwanda": "+250",
+      "Nigeria": "+234", "Ghana": "+233", "South Africa": "+27", "Ethiopia": "+251"
+    };
+
+    const COUNTRY_REGIONS = {
+      "Tanzania": [
+        "Dar es Salaam", "Arusha", "Mwanza", "Dodoma", "Mbeya", "Morogoro",
+        "Tanga", "Kilimanjaro", "Zanzibar Mjini Magharibi", "Unguja Kaskazini",
+        "Unguja Kusini", "Pemba Kaskazini", "Pemba Kusini", "Kagera", "Kigoma",
+        "Shinyanga", "Tabora", "Ruvuma", "Iringa", "Njombe", "Mara", "Mtwara",
+        "Lindi", "Singida", "Pwani", "Geita", "Simiyu", "Katavi", "Rukwa", "Manyara"
+      ],
+      "Kenya": ["Nairobi", "Mombasa", "Kisumu", "Nakuru", "Eldoret"],
+      "Uganda": ["Kampala", "Entebbe", "Jinja", "Mbarara"],
+      "Rwanda": ["Kigali", "Musanze"],
+      "Nigeria": ["Lagos", "Abuja", "Port Harcourt"],
+      "Ghana": ["Accra", "Kumasi", "Takoradi"],
+      "South Africa": ["Johannesburg", "Cape Town", "Durban"],
+      "Ethiopia": ["Addis Ababa", "Hawassa"]
+    };
+
+    const REGION_AREAS = {
+      "Dar es Salaam": ["Ubungo", "Sinza", "Kinondoni", "Ilala", "Temeke", "Kigamboni", "Mikocheni", "Masaki"],
+      "Arusha": ["Njiro", "Sakina", "Sekei", "Unga Ltd", "Kaloleni"],
+      "Mwanza": ["Nyamagana", "Ilemela", "Rock City", "Kirumba"],
+      "Dodoma": ["Area D", "Nkuhungu", "Chang'ombe", "Kisasa"],
+      "Mbeya": ["Mbalizi", "Uyole", "Meta", "Forest"],
+      "Nairobi": ["Westlands", "Kilimani", "Karen", "CBD", "South B"],
+      "Mombasa": ["Nyali", "Bamburi", "Likoni"],
+      "Kampala": ["Kololo", "Nakasero", "Ntinda"],
+      "Lagos": ["Lekki", "Victoria Island", "Ikeja"],
+      "Accra": ["Osu", "East Legon", "Cantonments"]
+    };
+
+    let dbProfiles = [];
+    let allFeedback = [];
+    let allStaff = [];
+    let favIds = new Set(JSON.parse(localStorage.getItem("db_fav_ids") || "[]"));
+    let quickBadge = "all";
+    let adminLoggedIn = false;
+    let adminView = "all";
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function computeZodiac(m) {
+      const month = Number(m) || 1;
+      const z = {
+        1: "Capricorn / Aquarius", 2: "Aquarius / Pisces", 3: "Pisces / Aries",
+        4: "Aries / Taurus", 5: "Taurus / Gemini", 6: "Gemini / Cancer",
+        7: "Cancer / Leo", 8: "Leo / Virgo", 9: "Virgo / Libra",
+        10: "Libra / Scorpio", 11: "Scorpio / Sagittarius", 12: "Sagittarius / Capricorn"
+      };
+      return z[month] || "Capricorn";
+    }
+
+    function previewZodiac() {
+      document.getElementById("fZodiacPreview").value = computeZodiac(document.getElementById("fBirthMonth").value);
+    }
+
+    function populateAgeDropdown() {
+      const sel = document.getElementById("fAge");
+      const ages = [];
+      for (let a = 18; a <= 45; a++) ages.push(`<option value="${a}">${a} yrs</option>`);
+      sel.innerHTML = ages.join("");
+      sel.value = "24";
+    }
+
+    function isNewProfile(p) {
+      const created = Number(p.created_at || 0);
+      if (!created) return false;
+      return (Date.now() - created) <= (7 * 24 * 60 * 60 * 1000);
+    }
+
+    function isCompleteProfile(p) {
+      return Boolean(p.bio && p.hobbies && p.traits && p.occupation && (p.photo || p.video));
+    }
+
+    function formatWa(p) {
+      let digits = String(p.whatsapp || p.phone || "").replace(/[^0-9]/g, "");
+      if (digits.startsWith("0") && digits.length >= 9) digits = "255" + digits.slice(1);
+      const txt = encodeURIComponent(`Habari ${p.name}, nimeona wasifu wako kwenye DirectBinti.com na ningependa kuzungumza nawe.`);
+      return `https://wa.me/${digits}?text=${txt}`;
+    }
+
+    function formatTel(p) {
+      const code = (p.country_code || "").replace(/[^0-9+]/g, "");
+      const num = String(p.phone || "").replace(/[^0-9]/g, "");
+      return `tel:${num.startsWith("+") ? num : (code + num.replace(/^0+/, ""))}`;
+    }
+
+    function shareProfileWa(id) {
+      const p = getCombinedProfiles().find(x => x.id === id);
+      if (!p) return;
+      const msg = encodeURIComponent(`Angalia wasifu wa ${p.name} (${p.region || "Afrika"}) kwenye DirectBinti.com: ${window.location.href}`);
+      window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+    }
+
+    function reportProfile(name) {
+      document.getElementById("fbCategory").value = "Ripoti Wasifu";
+      document.getElementById("fbTarget").value = name;
+      document.getElementById("feedbackModal").classList.add("open");
+    }
+
+    function copyNumberById(id) {
+      const p = getCombinedProfiles().find(x => x.id === id);
+      if (!p) return;
+      const full = `${p.country_code || "+255"}${String(p.phone || "").replace(/^0+/, "")}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).catch(() => {});
+      alert("Namba imenakiliwa: " + full);
+    }
+
+    function copySinglePay(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).catch(() => {});
+      alert("Imenakiliwa: " + text);
+    }
+
+    function copyPayDetails() {
+      const info = "Airtel Money: 0699493579 (SARAH CHARLO) | M-Pesa: 0724789873 (LOVENESS FUNDI)";
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(info).catch(() => {});
+      alert("Namba za malipo:\n" + info);
+    }
+
+    function toggleFavorite(id) {
+      if (favIds.has(id)) favIds.delete(id);
+      else favIds.add(id);
+      localStorage.setItem("db_fav_ids", JSON.stringify([...favIds]));
+      renderDirectory();
+    }
+
+    function setQuickBadge(mode) {
+      quickBadge = mode;
+      ["all", "verified", "new", "favs"].forEach(m => {
+        const el = document.getElementById("chip" + m.charAt(0).toUpperCase() + m.slice(1));
+        if (el) el.classList.toggle("active", m === mode);
+      });
+      renderDirectory();
+    }
+
+    function quickRegion(reg) {
+      document.getElementById("regionFilter").value = reg;
+      renderDirectory();
+    }
+
+    function resetAllFilters() {
+      document.getElementById("qInput").value = "";
+      document.getElementById("kindFilter").value = "";
+      document.getElementById("countryFilter").value = "";
+      onCountryFilterChange();
+      document.getElementById("ageFilter").value = "";
+      document.getElementById("zodiacFilter").value = "";
+      document.getElementById("sortFilter").value = "newest";
+      setQuickBadge("all");
+    }
+
+    function initCountryDropdowns() {
+      const countries = Object.keys(COUNTRY_REGIONS);
+      document.getElementById("countryFilter").innerHTML =
+        `<option value="">Nchi Zote za Afrika</option>` +
+        countries.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      const fCountry = document.getElementById("fCountry");
+      fCountry.innerHTML = countries.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+      fCountry.value = "Tanzania";
+    }
+
+    function onCountryFilterChange() {
+      const c = document.getElementById("countryFilter").value;
+      const list = c ? (COUNTRY_REGIONS[c] || []) : Object.values(COUNTRY_REGIONS).flat();
+      document.getElementById("regionFilter").innerHTML =
+        `<option value="">Mikoa / Miji Yote</option>` +
+        list.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+      renderDirectory();
+    }
+
+    function populateJoinRegions() {
+      const c = document.getElementById("fCountry").value;
+      document.getElementById("fCountryCode").value = COUNTRY_CODES[c] || "+255";
+      const regs = COUNTRY_REGIONS[c] || ["Mji Mkuu"];
+      document.getElementById("fRegion").innerHTML = regs.map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join("");
+      populateJoinAreas();
+    }
+
+    function populateJoinAreas() {
+      const reg = document.getElementById("fRegion").value;
+      const areas = REGION_AREAS[reg] || [reg + " Kati", reg + " Kusini", reg + " Kaskazini"];
+      document.getElementById("fAreaSelect").innerHTML = areas.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+      syncAreaFromSelect();
+    }
+
+    function syncAreaFromSelect() {
+      document.getElementById("fAreaCustom").value = document.getElementById("fAreaSelect").value;
+    }
+
+    function applyHobbyPreset() { const v = document.getElementById("fHobbiesPreset").value; if (v) document.getElementById("fHobbies").value = v; }
+    function applyTraitPreset() { const v = document.getElementById("fTraitsPreset").value; if (v) document.getElementById("fTraits").value = v; }
+    function applyOccupationPreset() { const v = document.getElementById("fOccupationPreset").value; if (v) document.getElementById("fOccupation").value = v; }
+
+    function autoFillSampleContact() {
+      const rand = Math.floor(100000 + Math.random() * 899999);
+      const code = document.getElementById("fCountryCode").value || "+255";
+      if (!document.getElementById("fName").value) document.getElementById("fName").value = "Mshangazi Rehema";
+      document.getElementById("fPhone").value = "71" + rand;
+      document.getElementById("fWhatsapp").value = code + "71" + rand;
+      document.getElementById("fInstagram").value = "@directbinti_tz";
+      document.getElementById("fTiktok").value = "@directbinti_tz";
+    }
+
+    function autoFillLadyBio() {
+      const kind = document.getElementById("fKind").value;
+      const region = document.getElementById("fRegion").value;
+      const zodiac = document.getElementById("fZodiacPreview").value;
+      if (!document.getElementById("fHobbies").value) document.getElementById("fHobbies").value = "Muziki, Kusafiri & Mitindo";
+      if (!document.getElementById("fTraits").value) document.getElementById("fTraits").value = "Mcheshi, mkarimu na mwaminifu";
+      if (!document.getElementById("fOccupation").value) document.getElementById("fOccupation").value = "Mjasiriamali";
+      document.getElementById("fBio").value =
+        `Mimi mdada mrembo mshangazi (${kind}), nipo ${region} (${zodiac}). Ninapenda mazungumzo yenye furaha, uaminifu na kuunganishwa na watu makini kwenye DirectBinti.com.`;
+    }
+
+    function openJoinModal(pkg = "Wiki 2 Bure (Siku 14)") {
+      document.getElementById("fPackage").value = pkg;
+      previewZodiac();
+      populateJoinRegions();
+      autoFillLadyBio();
+      document.getElementById("joinModal").classList.add("open");
+    }
+
+    function openPayModal() { document.getElementById("payModal").classList.add("open"); }
+    function openSafetyModal() { document.getElementById("safetyModal").classList.add("open"); }
+    function openFeedbackModal() { document.getElementById("feedbackModal").classList.add("open"); }
+    function openSettingsModal() { document.getElementById("settingsModal").classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function applyTopFont() {
+      const cls = document.getElementById("topFontSwitcher").value;
+      localStorage.setItem("db_top_font", cls);
+      document.body.classList.remove("font-sans", "font-serif", "font-cursive", "font-mono", "font-display");
+      document.body.classList.add(cls);
+    }
+
+    function applyTheme() {
+      const th = document.getElementById("themeSelect").value;
+      localStorage.setItem("db_theme_choice", th);
+      document.body.classList.remove("theme-emerald", "theme-royal");
+      if (th) document.body.classList.add(th);
+    }
+
+    function applyLanguage() {
+      const lang = document.getElementById("langSelect").value;
+      localStorage.setItem("db_lang_choice", lang);
+      const en = lang === "en";
+      document.getElementById("vipBoardTitle").textContent = en ? "VIP Gold Showcase — Top 3-4 VIP Ladies" : "VIP Gold Showcase — Wadada Wakuu (3 - 4 VIP)";
+      document.getElementById("allProfilesTitle").textContent = en ? "All African Ladies — Profiles" : "Wadada Wengi wa Afrika — All Profiles";
+    }
+
+    function restoreUiPrefs() {
+      const f = localStorage.getItem("db_top_font") || "font-sans";
+      const t = localStorage.getItem("db_theme_choice") || "";
+      const l = localStorage.getItem("db_lang_choice") || "sw";
+      document.getElementById("topFontSwitcher").value = f;
+      document.getElementById("themeSelect").value = t;
+      document.getElementById("langSelect").value = l;
+      document.body.classList.add(f);
+      if (t) document.body.classList.add(t);
+      applyLanguage();
+    }
+
+    function getMainAdminPin() { return localStorage.getItem("db_main_admin_pin") || "2026"; }
+
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
+      if (adminLoggedIn) {
+        document.getElementById("adminAuthBox").style.display = "none";
+        document.getElementById("adminDashBox").style.display = "block";
+        renderAdminWorkspace();
+      }
+    }
+
+    function adminLogin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      const staffMatch = allStaff.find(s => String(s.staff_pin || "").trim() === pin);
+      if (pin !== getMainAdminPin() && !staffMatch) return alert("PIN ya Admin si sahihi.");
+      adminLoggedIn = true;
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminAuthBox").style.display = "none";
+      document.getElementById("adminDashBox").style.display = "block";
+      renderAdminWorkspace();
+    }
+
+    function adminLogout() {
+      adminLoggedIn = false;
+      document.getElementById("adminDashBox").style.display = "none";
+      document.getElementById("adminAuthBox").style.display = "block";
+    }
+
+    function changeAdminPin() {
+      const v = document.getElementById("newPinField").value.trim();
+      if (v.length < 4) return alert("PIN iwe angalau herufi/namba 4.");
+      localStorage.setItem("db_main_admin_pin", v);
+      document.getElementById("newPinField").value = "";
+      alert("PIN imebadilishwa.");
+    }
+
+    function setAdminView(v) { adminView = v; renderAdminWorkspace(); }
+
+    async function addAssistantAdmin() {
+      const name = document.getElementById("staffName").value.trim();
+      const phone = document.getElementById("staffPhone").value.trim();
+      const pin = document.getElementById("staffPin").value.trim();
+      const role = document.getElementById("staffRole").value.trim() || "Msaidizi wa Miamala";
+      if (!name || !pin) return alert("Weka jina na PIN ya msaidizi.");
+      const { error } = await db.from("admin_staff").insert([{ id: "st_" + Date.now(), created_at: Date.now(), staff_name: name, staff_phone: phone, staff_pin: pin, role }]);
+      if (error) return alert("Hitilafu: " + error.message);
+      document.getElementById("staffName").value = "";
+      document.getElementById("staffPhone").value = "";
+      document.getElementById("staffPin").value = "";
+      document.getElementById("staffRole").value = "";
+      await refreshData();
+      alert("Msaidizi ameongezwa.");
+    }
+
+    async function deleteAssistantAdmin(id) {
+      const { error } = await db.from("admin_staff").delete().eq("id", id);
+      if (error) return alert("Hitilafu: " + error.message);
+      await refreshData();
+    }
+
+    async function uploadMediaFile(file, folder, maxMb) {
+      if (!file) return "";
+      if (file.size > maxMb * 1024 * 1024) {
+        throw new Error(`Faili ni kubwa mno. Kiwango cha juu ni ${maxMb}MB.`);
+      }
+      const clean = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}_${clean}`;
+      const { error } = await db.storage.from(MEDIA_BUCKET).upload(filePath, file, { upsert: false });
+      if (error) throw new Error("Upload imeshindwa: " + error.message);
+      const { data } = db.storage.from(MEDIA_BUCKET).getPublicUrl(filePath);
+      return data?.publicUrl || "";
+    }
+
+    async function handleJoinSubmit(e) {
+      e.preventDefault();
+      const nameVal = document.getElementById("fName").value.trim();
+      const phoneVal = document.getElementById("fPhone").value.trim();
+      const waVal = document.getElementById("fWhatsapp").value.trim();
+      const bioVal = document.getElementById("fBio").value.trim();
+      if (!nameVal || !phoneVal || !waVal || !bioVal) {
+        return alert("Tafadhali jaza jina, namba ya simu, WhatsApp, na wasifu (bio).");
+      }
+
+      const btn = document.getElementById("joinSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "Inahifadhi...";
+
+      try {
+        const photoUrl = await uploadMediaFile(document.getElementById("fPhoto").files[0], "photos", 10);
+        const videoUrl = await uploadMediaFile(document.getElementById("fVideo").files[0], "videos", 30);
+        const m = Number(document.getElementById("fBirthMonth").value) || 1;
+        const pkg = document.getElementById("fPackage").value;
+        const ref = document.getElementById("fPayRef").value.trim();
+        const area = (document.getElementById("fAreaCustom").value || document.getElementById("fAreaSelect").value || "").trim();
+        const isFree = pkg.includes("Wiki 2 Bure") || dbProfiles.length < FREE_FIRST_CAP;
+
+        const row = {
+          id: "db_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          created_at: Date.now(),
+          profile_kind: document.getElementById("fKind").value,
+          name: nameVal,
+          age: String(document.getElementById("fAge").value).trim(),
+          birth_month: m,
+          zodiac: computeZodiac(m),
+          country_code: document.getElementById("fCountryCode").value.trim() || "+255",
+          country: document.getElementById("fCountry").value,
+          region: document.getElementById("fRegion").value,
+          area,
+          phone: phoneVal,
+          whatsapp: waVal,
+          preferred_lang: document.getElementById("fLang").value,
+          package_name: isFree && !ref ? "Wiki 2 Bure (Siku 14)" : pkg,
+          payment_ref: ref,
+          hobbies: document.getElementById("fHobbies").value.trim(),
+          traits: document.getElementById("fTraits").value.trim(),
+          occupation: document.getElementById("fOccupation").value.trim(),
+          instagram: document.getElementById("fInstagram").value.trim(),
+          tiktok: document.getElementById("fTiktok").value.trim(),
+          font_style: document.getElementById("fFont").value,
+          bio: bioVal,
+          photo: photoUrl,
+          video: videoUrl,
+          verified: false,
+          first_priority: false,
+          vip_rank: pkg.includes("GOLD / VIP") ? 4 : 999,
+          paid: Boolean(ref) || isFree,
+          banned: false,
+          status: "active",
+          req_verified: document.getElementById("fReqVerified").checked,
+          req_vip: document.getElementById("fReqVip").checked || pkg.includes("GOLD / VIP"),
+          req_payment: !Boolean(ref) && !isFree,
+          req_extra_2days: false,
+          extra_2days_approved: false
+        };
+
+        const { error } = await db.from("profiles").insert([row]);
+        if (error) throw new Error(error.message);
+
+        document.getElementById("joinForm").reset();
+        populateAgeDropdown();
+        populateJoinRegions();
+        previewZodiac();
+        closeModal("joinModal");
+        await refreshData();
+        alert("Usajili umekamilika na wasifu wako umeingia hewani!");
+      } catch (err) {
+        alert("Hitilafu: " + (err.message || err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kamilisha Usajili";
+      }
+    }
+
+    async function requestExtraTwoDays() {
+      const phone = document.getElementById("extra2Phone").value.trim().replace(/[^0-9]/g, "");
+      if (!phone) return alert("Weka namba ya simu.");
+      const target = dbProfiles.find(p => String(p.phone || "").replace(/[^0-9]/g, "").includes(phone));
+      if (!target) return alert("Wasifu haujapatikana kwenye hifadhidata.");
+      const { error } = await db.from("profiles").update({ req_extra_2days: true }).eq("id", target.id);
+      if (error) return alert("Hitilafu: " + error.message);
+      document.getElementById("extra2StatusMsg").textContent = `Ombi la siku 2 za ziada kwa ${target.name} limetumwa kwa Admin.`;
+      document.getElementById("extra2Phone").value = "";
+      await refreshData();
+    }
+
+    async function submitFeedback(e) {
+      e.preventDefault();
+      const { error } = await db.from("feedback").insert([{
+        id: "fb_" + Date.now(), created_at: Date.now(),
+        sender_name: document.getElementById("fbName").value.trim() || "Mgeni",
+        category: document.getElementById("fbCategory").value,
+        target_profile: document.getElementById("fbTarget").value.trim(),
+        message: document.getElementById("fbMessage").value.trim(),
+        resolved: false
+      }]);
+      if (error) return alert("Hitilafu: " + error.message);
+      e.target.reset();
+      closeModal("feedbackModal");
+      await refreshData();
+      alert("Ujumbe umetumwa.");
+    }
+
+    function getCombinedProfiles() {
+      const dbIds = new Set(dbProfiles.map(x => x.id));
+      return [...dbProfiles, ...DEMO_LADIES.filter(d => !dbIds.has(d.id))];
+    }
+
+    async function refreshData() {
+      const st = document.getElementById("statusText");
+      const pRes = await db.from("profiles").select("*").order("created_at", { ascending: false });
+      if (pRes.error) {
+        st.textContent = "Supabase: " + pRes.error.message;
+        renderDirectory();
+        return;
+      }
+      dbProfiles = pRes.data || [];
+
+      const fRes = await db.from("feedback").select("*").order("created_at", { ascending: false });
+      allFeedback = fRes.error ? [] : (fRes.data || []);
+
+      const sRes = await db.from("admin_staff").select("*").order("created_at", { ascending: false });
+      allStaff = sRes.error ? [] : (sRes.data || []);
+
+      const remainingFree = Math.max(0, FREE_FIRST_CAP - dbProfiles.length);
+      st.textContent = `Imeunganishwa (${getCombinedProfiles().length} wadada wa Afrika | Bure zilizobaki: ${remainingFree}/${FREE_FIRST_CAP})`;
+
+      renderDirectory();
+      if (adminLoggedIn) renderAdminWorkspace();
+    }
+
+    function renderSpotlight(combined) {
+      const activeList = combined.filter(p => !p.banned && p.status !== "hidden");
+      if (!activeList.length) {
+        document.getElementById("dailySpotlightBox").innerHTML = "";
+        return;
+      }
+      const dayIdx = Math.floor(Date.now() / 86400000) % activeList.length;
+      const spot = activeList[dayIdx];
+      document.getElementById("dailySpotlightBox").innerHTML = `
+        <div>
+          <span class="badge new">ANAYEPENDEZWA ZAIDI LEO</span>
+          <strong style="font-size:16px;margin-left:6px;">${esc(spot.name)} (${esc(spot.age)})</strong>
+          <div class="muted">${esc(spot.region || "")}, ${esc(spot.country || "Tanzania")} • ${esc(spot.zodiac || "")}</div>
+        </div>
+        <div class="row">
+          <a class="btn-wa" href="${formatWa(spot)}" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="btn-mini" onclick="openDetail('${esc(spot.id)}')">Fungua Wasifu</button>
+        </div>
+      `;
+    }
+
+    function renderCard(p, vipSlot = null) {
+      const fCls = p.font_style || "font-sans";
+      const isNew = isNewProfile(p);
+      const isFav = favIds.has(p.id);
+      const isComplete = isCompleteProfile(p);
+      const zodiac = p.zodiac || computeZodiac(p.birth_month);
+
+      const mediaHtml = p.video
+        ? `<video src="${esc(p.video)}" controls playsinline preload="metadata"></video>`
+        : (p.photo
+            ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy" />`
+            : `<div style="padding:26px;text-align:center;" class="muted">Hakuna Picha / Video</div>`);
+
+      return `
+        <div class="card ${fCls} ${p.first_priority ? "is-vip" : ""}">
+          <div class="media-box">
+            ${vipSlot !== null ? `<span class="vip-slot-tag">VIP #${vipSlot + 1}</span>` : ""}
+            ${isNew ? `<span class="new-pill">NEW</span>` : ""}
+            <span class="online-dot">● Active</span>
+            ${mediaHtml}
+          </div>
+          <div class="card-body">
+            <div><strong>${esc(p.name)}</strong> <span class="muted">(${esc(p.age)})</span></div>
+            <div class="muted">${esc(p.area || "")}, ${esc(p.region || "")} • ${esc(p.country || "Tanzania")}</div>
+            <div class="badges-row">
+              <span class="badge">${esc(p.profile_kind || "Mdada")}</span>
+              <span class="badge vip">${esc(p.package_name || "Wiki 2 Bure")}</span>
+              ${isComplete ? `<span class="badge paid">★ Kamili</span>` : ""}
+              ${isNew ? `<span class="badge new">NEW</span>` : ""}
+              ${p.verified ? `<span class="badge verified">✓ Blue Tick</span>` : ""}
+              ${p.first_priority ? `<span class="badge vip">VIP Gold</span>` : ""}
+            </div>
+            <div class="auto-bio-box">
+              <div><strong>Nyota:</strong> ${esc(zodiac)}</div>
+              ${p.traits ? `<div><strong>Tabia:</strong> ${esc(p.traits)}</div>` : ""}
+              ${p.hobbies ? `<div><strong>Hobbies:</strong> ${esc(p.hobbies)}</div>` : ""}
+              ${p.occupation ? `<div><strong>Kazi:</strong> ${esc(p.occupation)}</div>` : ""}
+              <div><strong>Simu:</strong> ${esc(p.country_code || "+255")} ${esc(p.phone || "-")}</div>
+            </div>
+            <p class="muted">${esc(p.bio || "")}</p>
+            <div class="row">
+              <a class="btn-wa" href="${formatWa(p)}" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn-call" href="${formatTel(p)}">Piga</a>
+              <button class="btn-mini btn-fav ${isFav ? "saved" : ""}" onclick="toggleFavorite('${esc(p.id)}')">${isFav ? "♥" : "♡"}</button>
+              <button class="btn-mini" onclick="copyNumberById('${esc(p.id)}')">Nakili</button>
+              <button class="btn-mini" onclick="shareProfileWa('${esc(p.id)}')">Shiriki</button>
+              <button class="btn-mini" onclick="reportProfile('${esc(p.name)}')">Ripoti</button>
+              <button class="btn-mini" onclick="openDetail('${esc(p.id)}')">Fungua</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDirectory() {
+      const combined = getCombinedProfiles();
+      renderSpotlight(combined);
+
+      const q = (document.getElementById("qInput").value || "").toLowerCase().trim();
+      const kind = document.getElementById("kindFilter").value;
+      const country = document.getElementById("countryFilter").value;
+      const region = document.getElementById("regionFilter").value;
+      const ageRange = document.getElementById("ageFilter").value;
+      const zodiacSel = document.getElementById("zodiacFilter").value;
+      const sortBy = document.getElementById("sortFilter").value;
+
+      let visible = combined.filter(p => {
+        if (p.banned || p.status === "hidden") return false;
+        if (kind && (p.profile_kind || "Mdada") !== kind) return false;
+        if (country && (p.country || "Tanzania") !== country) return false;
+        if (region && p.region !== region) return false;
+        const ageNum = Number(p.age || 0);
+        if (ageRange === "18-23" && (ageNum < 18 || ageNum > 23)) return false;
+        if (ageRange === "24-29" && (ageNum < 24 || ageNum > 29)) return false;
+        if (ageRange === "30+" && ageNum < 30) return false;
+        if (zodiacSel && !String(p.zodiac || "").toLowerCase().includes(zodiacSel.toLowerCase())) return false;
+        if (quickBadge === "verified" && !p.verified) return false;
+        if (quickBadge === "new" && !isNewProfile(p)) return false;
+        if (quickBadge === "favs" && !favIds.has(p.id)) return false;
+        if (q) {
+          const hay = [p.name, p.profile_kind || "", p.region, p.area, p.country || "", p.zodiac || "", p.traits || "", p.hobbies || "", p.occupation || "", p.bio || ""].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sortBy === "vip") {
+        visible = visible.sort((a, b) => (b.first_priority ? 1 : 0) - (a.first_priority ? 1 : 0) || (b.created_at - a.created_at));
+      } else if (sortBy === "name") {
+        visible = visible.sort((a, b) => String(a.name || "").localeCompare(String(b.name || "")));
+      } else {
+        visible = visible.sort((a, b) => (b.created_at || 0) - (a.created_at || 0));
+      }
+
+      const vipTop = visible
+        .filter(p => p.first_priority)
+        .sort((a, b) => (Number(a.vip_rank || 999) - Number(b.vip_rank || 999)) || (b.created_at - a.created_at))
+        .slice(0, 4);
+
+      const vipIds = new Set(vipTop.map(x => x.id));
+      const others = visible.filter(p => !vipIds.has(p.id));
+
+      document.getElementById("statTotalLadies").textContent = String(combined.length);
+      document.getElementById("statVipCount").textContent = String(vipTop.length);
+      document.getElementById("statFreeLeft").textContent = String(Math.max(0, FREE_FIRST_CAP - dbProfiles.length));
+      document.getElementById("statFavCount").textContent = String(favIds.size);
+      document.getElementById("chipFavNum").textContent = String(favIds.size);
+
+      document.getElementById("vipBoardGrid").innerHTML = vipTop.length
+        ? vipTop.map((p, i) => renderCard(p, i)).join("")
+        : `<p class="muted">Hakuna VIP kwenye showcase sasa.</p>`;
+
+      document.getElementById("allProfilesGrid").innerHTML = others.length
+        ? others.map(p => renderCard(p, null)).join("")
+        : `<p class="muted">Hakuna wadada wengine sasa.</p>`;
+    }
+
+    function openDetail(id) {
+      const p = getCombinedProfiles().find(x => x.id === id);
+      if (!p) return;
+      const fCls = p.font_style || "font-sans";
+      const zodiac = p.zodiac || computeZodiac(p.birth_month);
+
+      document.getElementById("detailContent").innerHTML = `
+        <div class="${fCls}">
+          <h3>${esc(p.name)} (${esc(p.age)}) — <span class="muted">${esc(p.profile_kind || "Mdada")}</span></h3>
+          <p class="muted">${esc(p.area || "")}, ${esc(p.region || "")} — ${esc(p.country || "Tanzania")}</p>
+          <div class="badges-row" style="margin-bottom:10px;">
+            <span class="badge vip">${esc(p.package_name || "Wiki 2 Bure")}</span>
+            ${isNewProfile(p) ? `<span class="badge new">NEW</span>` : ""}
+            ${p.verified ? `<span class="badge verified">✓ Blue Tick</span>` : ""}
+            ${p.first_priority ? `<span class="badge vip">VIP Gold</span>` : ""}
+          </div>
+          ${p.photo ? `<div class="field"><img src="${esc(p.photo)}" alt="${esc(p.name)}" style="width:100%;max-height:360px;object-fit:cover;object-position:center 20%;border-radius:14px;" /></div>` : ""}
+          ${p.video ? `<div class="field"><label>Video</label><video src="${esc(p.video)}" controls playsinline style="width:100%;max-height:360px;border-radius:14px;background:#000;"></video></div>` : ""}
+          <div class="auto-bio-box" style="margin-bottom:10px;">
+            <div><strong>Nyota:</strong> ${esc(zodiac)}</div>
+            <div><strong>Tabia:</strong> ${esc(p.traits || "-")}</div>
+            <div><strong>Hobbies:</strong> ${esc(p.hobbies || "-")}</div>
+            <div><strong>Kazi:</strong> ${esc(p.occupation || "-")}</div>
+            <div><strong>Simu:</strong> ${esc(p.country_code || "+255")} ${esc(p.phone || "-")} | <strong>WhatsApp:</strong> ${esc(p.whatsapp || p.phone || "-")}</div>
+          </div>
+          <p><strong>Wasifu:</strong> ${esc(p.bio || "-")}</p>
+          <div class="row" style="margin-top:12px;">
+            <a class="btn-wa" href="${formatWa(p)}" target="_blank" rel="noopener">Chat WhatsApp</a>
+            <a class="btn-call" href="${formatTel(p)}">Piga Simu</a>
+            <button onclick="shareProfileWa('${esc(p.id)}')">Shiriki</button>
+            <button onclick="closeModal('detailModal')">Funga</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    async function patchRow(id, patch) {
+      if (id.startsWith("lady_")) {
+        const idx = DEMO_LADIES.findIndex(x => x.id === id);
+        if (idx >= 0) DEMO_LADIES[idx] = { ...DEMO_LADIES[idx], ...patch };
+        renderDirectory();
+        if (adminLoggedIn) renderAdminWorkspace();
+        return;
+      }
+      const { error } = await db.from("profiles").update(patch).eq("id", id);
+      if (error) return alert("Hitilafu: " + error.message);
+      await refreshData();
+    }
+
+    async function removeRow(id) {
+      if (!confirm("Futa wasifu huu?")) return;
+      if (id.startsWith("lady_")) {
+        const idx = DEMO_LADIES.findIndex(x => x.id === id);
+        if (idx >= 0) DEMO_LADIES.splice(idx, 1);
+        renderDirectory();
+        if (adminLoggedIn) renderAdminWorkspace();
+        return;
+      }
+      const { error } = await db.from("profiles").delete().eq("id", id);
+      if (error) return alert("Hitilafu: " + error.message);
+      await refreshData();
+    }
+
+    async function toggleFeedback(id, resolved) {
+      const { error } = await db.from("feedback").update({ resolved: !resolved }).eq("id", id);
+      if (error) return alert("Hitilafu: " + error.message);
+      await refreshData();
+    }
+
+    function renderAdminWorkspace() {
+      const combined = getCombinedProfiles();
+      const q = (document.getElementById("adminSearchInput").value || "").toLowerCase().trim();
+      const paidCnt = combined.filter(p => p.paid).length;
+      const vipCnt = combined.filter(p => p.first_priority).length;
+      const verReqCnt = combined.filter(p => p.req_verified && !p.verified).length;
+      const extra2Cnt = combined.filter(p => p.req_extra_2days).length;
+
+      document.getElementById("adminMetrics").textContent =
+        `Wadada: ${combined.length} | Active/Paid: ${paidCnt} | VIP: ${vipCnt} | Blue Tick Req: ${verReqCnt} | Maombi Siku 2: ${extra2Cnt} | Maoni/Ripoti: ${allFeedback.length}`;
+
+      document.getElementById("staffList").innerHTML = allStaff.length
+        ? allStaff.map(s => `
+            <div class="row" style="margin-top:6px;">
+              <span class="badge">${esc(s.staff_name)} (${esc(s.role || "Msaidizi")})</span>
+              <span class="muted">Simu: ${esc(s.staff_phone || "-")} | PIN: ${esc(s.staff_pin)}</span>
+              <button class="btn-danger" onclick="deleteAssistantAdmin('${esc(s.id)}')">Ondoa</button>
+            </div>
+          `).join("")
+        : `<p class="muted" style="margin-top:6px;">Hakuna msaidizi wa ziada bado.</p>`;
+
+      const ws = document.getElementById("adminWorkspace");
+      if (adminView === "feedback") {
+        const list = allFeedback.filter(f => !q || `${f.sender_name} ${f.category} ${f.target_profile} ${f.message}`.toLowerCase().includes(q));
+        ws.innerHTML = list.length ? list.map(f => `
+          <div class="admin-box">
+            <div class="row">
+              <strong>${esc(f.sender_name || "Mgeni")}</strong>
+              <span class="badge vip">${esc(f.category || "Maoni")}</span>
+              ${f.target_profile ? `<span class="badge new">Target: ${esc(f.target_profile)}</span>` : ""}
+              <span class="badge ${f.resolved ? "paid" : "new"}">${f.resolved ? "Imeshughulikiwa" : "Mpya"}</span>
+            </div>
+            <p style="margin-top:6px;">${esc(f.message || "")}</p>
+            <button class="btn-ok" onclick="toggleFeedback('${esc(f.id)}', ${Boolean(f.resolved)})">${f.resolved ? "Fungua Tena" : "Weka Imeshughulikiwa"}</button>
+          </div>
+        `).join("") : `<p class="muted">Hakuna maoni au ripoti.</p>`;
+        return;
+      }
+
+      const rows = combined.filter(p => {
+        if (adminView === "payment" && !p.paid && !p.req_payment && !p.payment_ref) return false;
+        if (adminView === "bluetick" && !p.req_verified && !p.verified) return false;
+        if (adminView === "vipboard" && !p.first_priority && !p.req_vip) return false;
+        if (adminView === "requests" && !p.req_verified && !p.req_vip && !p.req_payment && !p.req_extra_2days) return false;
+        if (q) {
+          const blob = `${p.name} ${p.phone || ""} ${p.region || ""} ${p.package_name || ""} ${p.payment_ref || ""}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      ws.innerHTML = rows.length ? rows.map(p => {
+        const hidden = Boolean(p.banned || p.status === "hidden");
+        return `
+          <div class="admin-box">
+            <div><strong>${esc(p.name)}</strong> (${esc(p.age)}) [${esc(p.profile_kind || "Mdada")}] — ${esc(p.region)}, ${esc(p.country || "Tanzania")}</div>
+            <div class="badges-row" style="margin:6px 0;">
+              <span class="badge vip">${esc(p.package_name || "Wiki 2 Bure")}</span>
+              ${p.payment_ref ? `<span class="badge paid">Ref: ${esc(p.payment_ref)}</span>` : ""}
+              <span class="badge ${p.paid ? "paid" : ""}">${p.paid ? "Active/Paid" : "Anahitaji Kulipa"}</span>
+              <span class="badge ${p.verified ? "verified" : ""}">${p.verified ? "✓ Blue Tick" : "No Blue Tick"}</span>
+              <span class="badge ${p.first_priority ? "vip" : ""}">${p.first_priority ? `VIP #${p.vip_rank || 1}` : "Sio VIP"}</span>
+              <span class="badge">${hidden ? "Amefichwa" : "Yupo Hewani"}</span>
+              ${p.req_extra_2days ? `<span class="badge new">Ameomba Siku 2</span>` : ""}
+            </div>
+            <div class="row">
+              <button class="btn-ok" onclick="patchRow('${esc(p.id)}', { paid: ${!p.paid}, req_payment: false, status: 'active' })">${p.paid ? "Ondoa Malipo" : "Thibitisha Malipo"}</button>
+              <button onclick="patchRow('${esc(p.id)}', { verified: ${!p.verified}, req_verified: false })">${p.verified ? "Ondoa Blue Tick" : "Weka Blue Tick"}</button>
+              <button class="btn-gold" onclick="patchRow('${esc(p.id)}', { first_priority: ${!p.first_priority}, vip_rank: ${!p.first_priority ? 1 : 999}, req_vip: false })">${p.first_priority ? "Ondoa VIP" : "Weka VIP"}</button>
+              <button onclick="patchRow('${esc(p.id)}', { first_priority: true, vip_rank: 1 })">#1</button>
+              <button onclick="patchRow('${esc(p.id)}', { first_priority: true, vip_rank: 2 })">#2</button>
+              <button onclick="patchRow('${esc(p.id)}', { first_priority: true, vip_rank: 3 })">#3</button>
+              <button onclick="patchRow('${esc(p.id)}', { first_priority: true, vip_rank: 4 })">#4</button>
+              ${p.req_extra_2days ? `
+                <button class="btn-ok" onclick="patchRow('${esc(p.id)}', { req_extra_2days: false, extra_2days_approved: true, paid: true, status: 'active' })">Ruhusu Siku 2</button>
+                <button class="btn-danger" onclick="patchRow('${esc(p.id)}', { req_extra_2days: false, extra_2days_approved: false })">Kataa Siku 2</button>
+              ` : ""}
+              <button onclick="patchRow('${esc(p.id)}', { status: '${hidden ? "active" : "hidden"}', banned: ${hidden ? false : p.banned} })">${hidden ? "Mweke Hewani" : "Mtoe Hewani"}</button>
+              <button class="btn-danger" onclick="removeRow('${esc(p.id)}')">Futa</button>
+            </div>
+          </div>
+        `;
+      }).join("") : `<p class="muted">Hakuna rekodi hapa.</p>`;
+    }
+
+    populateAgeDropdown();
+    initCountryDropdowns();
+    onCountryFilterChange();
+    populateJoinRegions();
+    previewZodiac();
+    restoreUiPrefs();
+    refreshData();
+  </script>
+</body>
+</html>
